@@ -1,0 +1,45 @@
+{
+ "_about": "Diet words -> one of veg | jain | eggetarian | nonveg. Anything else is INVALID_DIET.",
+ "cases": [
+  {
+   "input": "veg",
+   "diet": "veg"
+  },
+  {
+   "input": "Vegetarian",
+   "diet": "veg"
+  },
+  {
+   "input": "jain",
+   "diet": "jain"
+  },
+  {
+   "input": "JAIN",
+   "diet": "jain"
+  },
+  {
+   "input": "eggetarian",
+   "diet": "eggetarian"
+  },
+  {
+   "input": "eggitarian",
+   "diet": "eggetarian"
+  },
+  {
+   "input": "nonveg",
+   "diet": "nonveg"
+  },
+  {
+   "input": "non-veg",
+   "diet": "nonveg"
+  },
+  {
+   "input": "Non Veg",
+   "diet": "nonveg"
+  },
+  {
+   "input": "Non-Vegetarian",
+   "diet": "nonveg"
+  }
+ ]
+}

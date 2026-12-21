@@ -1,0 +1,268 @@
+{
+ "_about": "Profile allergen words -> canonical dataset allergens. 'unverified' words are kept and shown as a warning because the dataset cannot check them. 'nuts' blocks both peanut and tree_nut.",
+ "cases": [
+  {
+   "input": [
+    "peanut"
+   ],
+   "known": [
+    "peanut"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "Peanuts"
+   ],
+   "known": [
+    "peanut"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "groundnut"
+   ],
+   "known": [
+    "peanut"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "moongphali"
+   ],
+   "known": [
+    "peanut"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "nuts"
+   ],
+   "known": [
+    "peanut",
+    "tree_nut"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "nut"
+   ],
+   "known": [
+    "peanut",
+    "tree_nut"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "tree nuts"
+   ],
+   "known": [
+    "tree_nut"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "tree_nut"
+   ],
+   "known": [
+    "tree_nut"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "cashew"
+   ],
+   "known": [
+    "tree_nut"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "kaju",
+    "badam"
+   ],
+   "known": [
+    "tree_nut"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "milk"
+   ],
+   "known": [
+    "dairy"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "Lactose"
+   ],
+   "known": [
+    "dairy"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "paneer"
+   ],
+   "known": [
+    "dairy"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "ghee"
+   ],
+   "known": [
+    "dairy"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "wheat"
+   ],
+   "known": [
+    "gluten"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "maida"
+   ],
+   "known": [
+    "gluten"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "eggs"
+   ],
+   "known": [
+    "egg"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "anda"
+   ],
+   "known": [
+    "egg"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "soya"
+   ],
+   "known": [
+    "soy"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "tofu"
+   ],
+   "known": [
+    "soy"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "prawns"
+   ],
+   "known": [
+    "shellfish"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "shrimp"
+   ],
+   "known": [
+    "shellfish"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "jhinga"
+   ],
+   "known": [
+    "shellfish"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "crab"
+   ],
+   "known": [
+    "shellfish"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "sesame"
+   ],
+   "known": [],
+   "unverified": [
+    "sesame"
+   ]
+  },
+  {
+   "input": [
+    "mustard",
+    "peanut"
+   ],
+   "known": [
+    "peanut"
+   ],
+   "unverified": [
+    "mustard"
+   ]
+  },
+  {
+   "input": [
+    " Dairy "
+   ],
+   "known": [
+    "dairy"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [
+    "GLUTEN"
+   ],
+   "known": [
+    "gluten"
+   ],
+   "unverified": []
+  },
+  {
+   "input": [],
+   "known": [],
+   "unverified": []
+  }
+ ]
+}

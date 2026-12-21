@@ -1,0 +1,14 @@
+target/
+*.class
+.idea/
+.vscode/
+*.iml
+node_modules/
+frontend/dist/
+.env
+*.log
+__pycache__/
+.pytest_cache/
+evals/results/*.tmp
+.claude/settings.local.json
+.mcp.json

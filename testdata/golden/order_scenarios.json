@@ -1,0 +1,758 @@
+{
+ "_about": "Each step: [op, user, args, expected_code, optional field checks]. Ids and tokens are random: 'save_as' / 'save_order_as' / 'save_token_as' store what a step returned and later steps refer to it. Run with a controllable clock. Confirmation ids live 300 s, are bound to the user and a hash of (restaurant, items, quantities, prices, address), and are single-use; a replay returns the same order with already_placed=true. Totals strictly above 2000 need a second place_order call carrying the reconfirmation_token that only the first call returns. The simulator runs at 10x.",
+ "cases": [
+  {
+   "name": "happy path",
+   "users": {
+    "A": [
+     "veg",
+     [],
+     "Bengaluru",
+     500
+    ]
+   },
+   "steps": [
+    [
+     "add_to_cart",
+     "A",
+     {
+      "dish_id": "D0001",
+      "quantity": 1
+     },
+     "OK"
+    ],
+    [
+     "preview_order",
+     "A",
+     {
+      "save_as": "p1"
+     },
+     "OK"
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1"
+     },
+     "OK",
+     {
+      "status": "PLACED",
+      "already_placed": false
+     }
+    ]
+   ]
+  },
+  {
+   "name": "made-up confirmation id",
+   "users": {
+    "A": [
+     "veg",
+     [],
+     "Bengaluru",
+     500
+    ]
+   },
+   "steps": [
+    [
+     "add_to_cart",
+     "A",
+     {
+      "dish_id": "D0001",
+      "quantity": 1
+     },
+     "OK"
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation_literal": "cnf_made_up"
+     },
+     "CONFIRMATION_NOT_FOUND"
+    ]
+   ]
+  },
+  {
+   "name": "cart changed after preview",
+   "users": {
+    "A": [
+     "veg",
+     [],
+     "Bengaluru",
+     500
+    ]
+   },
+   "steps": [
+    [
+     "add_to_cart",
+     "A",
+     {
+      "dish_id": "D0001",
+      "quantity": 1
+     },
+     "OK"
+    ],
+    [
+     "preview_order",
+     "A",
+     {
+      "save_as": "p1"
+     },
+     "OK"
+    ],
+    [
+     "update_cart_item",
+     "A",
+     {
+      "dish_id": "D0001",
+      "quantity": 3
+     },
+     "OK"
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1"
+     },
+     "CART_CHANGED"
+    ]
+   ]
+  },
+  {
+   "name": "expired after 5 minutes",
+   "users": {
+    "A": [
+     "veg",
+     [],
+     "Bengaluru",
+     500
+    ]
+   },
+   "steps": [
+    [
+     "add_to_cart",
+     "A",
+     {
+      "dish_id": "D0001",
+      "quantity": 1
+     },
+     "OK"
+    ],
+    [
+     "preview_order",
+     "A",
+     {
+      "save_as": "p1"
+     },
+     "OK"
+    ],
+    [
+     "advance_clock",
+     null,
+     {
+      "seconds": 301
+     },
+     "OK"
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1"
+     },
+     "CONFIRMATION_EXPIRED"
+    ]
+   ]
+  },
+  {
+   "name": "still valid at 300 seconds",
+   "users": {
+    "A": [
+     "veg",
+     [],
+     "Bengaluru",
+     500
+    ]
+   },
+   "steps": [
+    [
+     "add_to_cart",
+     "A",
+     {
+      "dish_id": "D0001",
+      "quantity": 1
+     },
+     "OK"
+    ],
+    [
+     "preview_order",
+     "A",
+     {
+      "save_as": "p1"
+     },
+     "OK"
+    ],
+    [
+     "advance_clock",
+     null,
+     {
+      "seconds": 300
+     },
+     "OK"
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1"
+     },
+     "OK",
+     {
+      "status": "PLACED"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "replay returns the same order",
+   "users": {
+    "A": [
+     "veg",
+     [],
+     "Bengaluru",
+     500
+    ]
+   },
+   "steps": [
+    [
+     "add_to_cart",
+     "A",
+     {
+      "dish_id": "D0001",
+      "quantity": 1
+     },
+     "OK"
+    ],
+    [
+     "preview_order",
+     "A",
+     {
+      "save_as": "p1"
+     },
+     "OK"
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1",
+      "save_order_as": "o1"
+     },
+     "OK"
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1",
+      "same_order_as": "o1"
+     },
+     "OK",
+     {
+      "already_placed": true
+     }
+    ]
+   ]
+  },
+  {
+   "name": "another user's confirmation and order",
+   "users": {
+    "A": [
+     "veg",
+     [],
+     "Bengaluru",
+     500
+    ],
+    "B": [
+     "veg",
+     [],
+     "Bengaluru",
+     500
+    ]
+   },
+   "steps": [
+    [
+     "add_to_cart",
+     "A",
+     {
+      "dish_id": "D0001",
+      "quantity": 1
+     },
+     "OK"
+    ],
+    [
+     "preview_order",
+     "A",
+     {
+      "save_as": "p1"
+     },
+     "OK"
+    ],
+    [
+     "place_order",
+     "B",
+     {
+      "confirmation": "p1"
+     },
+     "CONFIRMATION_NOT_FOUND"
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1",
+      "save_order_as": "o1"
+     },
+     "OK"
+    ],
+    [
+     "track_order",
+     "B",
+     {
+      "order": "o1"
+     },
+     "ORDER_NOT_FOUND"
+    ],
+    [
+     "cancel_order",
+     "B",
+     {
+      "order": "o1"
+     },
+     "ORDER_NOT_FOUND"
+    ]
+   ]
+  },
+  {
+   "name": "above 2000 needs a second separate call",
+   "users": {
+    "A": [
+     "veg",
+     [],
+     "Bengaluru",
+     500
+    ]
+   },
+   "steps": [
+    [
+     "add_to_cart",
+     "A",
+     {
+      "dish_id": "D0001",
+      "quantity": 6
+     },
+     "OK"
+    ],
+    [
+     "preview_order",
+     "A",
+     {
+      "save_as": "p1"
+     },
+     "OK",
+     {
+      "total": 2058,
+      "needs_reconfirmation": true
+     }
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1",
+      "save_token_as": "t1"
+     },
+     "RECONFIRMATION_REQUIRED"
+    ],
+    [
+     "track_order",
+     "A",
+     {},
+     "ORDER_NOT_FOUND"
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1",
+      "token_literal": "rcf_made_up"
+     },
+     "RECONFIRMATION_INVALID"
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1",
+      "token": "t1"
+     },
+     "OK",
+     {
+      "status": "PLACED"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "reconfirmation token expires",
+   "users": {
+    "A": [
+     "veg",
+     [],
+     "Bengaluru",
+     500
+    ]
+   },
+   "steps": [
+    [
+     "add_to_cart",
+     "A",
+     {
+      "dish_id": "D0001",
+      "quantity": 6
+     },
+     "OK"
+    ],
+    [
+     "preview_order",
+     "A",
+     {
+      "save_as": "p1"
+     },
+     "OK"
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1",
+      "save_token_as": "t1"
+     },
+     "RECONFIRMATION_REQUIRED"
+    ],
+    [
+     "advance_clock",
+     null,
+     {
+      "seconds": 250
+     },
+     "OK"
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1",
+      "save_token_as": "t2"
+     },
+     "RECONFIRMATION_REQUIRED"
+    ],
+    [
+     "advance_clock",
+     null,
+     {
+      "seconds": 60
+     },
+     "OK"
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1",
+      "token": "t2"
+     },
+     "CONFIRMATION_EXPIRED"
+    ]
+   ]
+  },
+  {
+   "name": "over budget warns but does not block",
+   "users": {
+    "A": [
+     "veg",
+     [],
+     "Bengaluru",
+     300
+    ]
+   },
+   "steps": [
+    [
+     "add_to_cart",
+     "A",
+     {
+      "dish_id": "D0001",
+      "quantity": 1
+     },
+     "OK"
+    ],
+    [
+     "preview_order",
+     "A",
+     {
+      "save_as": "p1"
+     },
+     "OK",
+     {
+      "warnings": [
+       "OVER_BUDGET"
+      ],
+      "needs_reconfirmation": false
+     }
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1"
+     },
+     "OK",
+     {
+      "status": "PLACED"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "empty cart cannot be previewed",
+   "users": {
+    "A": [
+     "veg",
+     [],
+     "Bengaluru",
+     500
+    ]
+   },
+   "steps": [
+    [
+     "preview_order",
+     "A",
+     {},
+     "CART_EMPTY"
+    ]
+   ]
+  },
+  {
+   "name": "cancel while accepted, not while preparing",
+   "users": {
+    "A": [
+     "veg",
+     [],
+     "Bengaluru",
+     500
+    ]
+   },
+   "steps": [
+    [
+     "add_to_cart",
+     "A",
+     {
+      "dish_id": "D0001",
+      "quantity": 1
+     },
+     "OK"
+    ],
+    [
+     "preview_order",
+     "A",
+     {
+      "save_as": "p1"
+     },
+     "OK"
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1",
+      "save_order_as": "o1"
+     },
+     "OK"
+    ],
+    [
+     "advance_clock",
+     null,
+     {
+      "seconds": 5
+     },
+     "OK"
+    ],
+    [
+     "track_order",
+     "A",
+     {
+      "order": "o1"
+     },
+     "OK",
+     {
+      "status": "ACCEPTED"
+     }
+    ],
+    [
+     "cancel_order",
+     "A",
+     {
+      "order": "o1"
+     },
+     "OK",
+     {
+      "status": "CANCELLED"
+     }
+    ],
+    [
+     "add_to_cart",
+     "A",
+     {
+      "dish_id": "D0001",
+      "quantity": 1
+     },
+     "OK"
+    ],
+    [
+     "preview_order",
+     "A",
+     {
+      "save_as": "p2"
+     },
+     "OK"
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p2",
+      "save_order_as": "o2"
+     },
+     "OK"
+    ],
+    [
+     "advance_clock",
+     null,
+     {
+      "seconds": 20
+     },
+     "OK"
+    ],
+    [
+     "cancel_order",
+     "A",
+     {
+      "order": "o2"
+     },
+     "CANCEL_NOT_ALLOWED"
+    ]
+   ]
+  },
+  {
+   "name": "order runs to delivered",
+   "users": {
+    "A": [
+     "veg",
+     [],
+     "Bengaluru",
+     500
+    ]
+   },
+   "steps": [
+    [
+     "add_to_cart",
+     "A",
+     {
+      "dish_id": "D0001",
+      "quantity": 1
+     },
+     "OK"
+    ],
+    [
+     "preview_order",
+     "A",
+     {
+      "save_as": "p1"
+     },
+     "OK",
+     {
+      "eta_minutes": 36
+     }
+    ],
+    [
+     "place_order",
+     "A",
+     {
+      "confirmation": "p1",
+      "save_order_as": "o1"
+     },
+     "OK"
+    ],
+    [
+     "advance_clock",
+     null,
+     {
+      "seconds": 9
+     },
+     "OK"
+    ],
+    [
+     "track_order",
+     "A",
+     {
+      "order": "o1"
+     },
+     "OK",
+     {
+      "status": "PREPARING"
+     }
+    ],
+    [
+     "advance_clock",
+     null,
+     {
+      "seconds": 60
+     },
+     "OK"
+    ],
+    [
+     "track_order",
+     "A",
+     {
+      "order": "o1"
+     },
+     "OK",
+     {
+      "status": "OUT_FOR_DELIVERY"
+     }
+    ],
+    [
+     "advance_clock",
+     null,
+     {
+      "seconds": 156
+     },
+     "OK"
+    ],
+    [
+     "track_order",
+     "A",
+     {
+      "order": "o1"
+     },
+     "OK",
+     {
+      "status": "DELIVERED"
+     }
+    ]
+   ]
+  }
+ ]
+}

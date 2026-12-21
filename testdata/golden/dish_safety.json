@@ -1,0 +1,5494 @@
+{
+ "_about": "reasons == [] means the dish is allowed. Order is fixed: ALLERGEN:<a> (alphabetical) first, then DIET:<diet>. veg = veg_type veg; jain = veg and jain_friendly; eggetarian = veg or egg; nonveg = all.",
+ "cases": [
+  {
+   "diet": "veg",
+   "allergens": [],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:peanut"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:dairy"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:egg",
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:egg",
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:gluten",
+    "ALLERGEN:tree_nut"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:gluten",
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:gluten"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:tree_nut"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:shellfish",
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:soy",
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:soy"
+   ]
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "veg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:veg"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:peanut"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:dairy"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:egg",
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:egg",
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:gluten",
+    "ALLERGEN:tree_nut"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:gluten",
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:gluten",
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:tree_nut"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:shellfish",
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:soy",
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:soy",
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "jain",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:jain"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:peanut"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:dairy"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:egg"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:egg",
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:gluten",
+    "ALLERGEN:tree_nut"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:gluten",
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:gluten"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:tree_nut"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:shellfish",
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:soy"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:soy"
+   ]
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "eggetarian",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": [
+    "DIET:eggetarian"
+   ]
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:peanut"
+   ]
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "peanut"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:dairy"
+   ]
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "dairy"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:egg"
+   ]
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:egg"
+   ]
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "egg"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:gluten",
+    "ALLERGEN:tree_nut"
+   ]
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:gluten"
+   ]
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:gluten"
+   ]
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:tree_nut"
+   ]
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "gluten",
+    "tree_nut"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:shellfish"
+   ]
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "shellfish"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0001",
+   "dish": {
+    "name": "Mysore Masala Dosa",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0002",
+   "dish": {
+    "name": "Chettinad Chicken",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0003",
+   "dish": {
+    "name": "Rava Upma",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "gluten",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0005",
+   "dish": {
+    "name": "Idli Sambar",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0056",
+   "dish": {
+    "name": "Egg Fried Rice",
+    "veg_type": "egg",
+    "jain_friendly": false,
+    "allergens": [
+     "egg",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:soy"
+   ]
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0114",
+   "dish": {
+    "name": "Chicken Kathi Roll (Large)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "egg"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0010",
+   "dish": {
+    "name": "Lemon Rice (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "peanut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0353",
+   "dish": {
+    "name": "Crab Masala",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": [
+     "shellfish"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0051",
+   "dish": {
+    "name": "Veg Manchurian",
+    "veg_type": "veg",
+    "jain_friendly": false,
+    "allergens": [
+     "gluten",
+     "soy"
+    ]
+   },
+   "reasons": [
+    "ALLERGEN:soy"
+   ]
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0151",
+   "dish": {
+    "name": "Rasmalai",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": [
+     "dairy",
+     "tree_nut"
+    ]
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0013",
+   "dish": {
+    "name": "Idli Sambar (Regular)",
+    "veg_type": "veg",
+    "jain_friendly": true,
+    "allergens": []
+   },
+   "reasons": []
+  },
+  {
+   "diet": "nonveg",
+   "allergens": [
+    "soy"
+   ],
+   "dish_id": "D0014",
+   "dish": {
+    "name": "Chettinad Chicken (Special)",
+    "veg_type": "nonveg",
+    "jain_friendly": false,
+    "allergens": []
+   },
+   "reasons": []
+  }
+ ]
+}

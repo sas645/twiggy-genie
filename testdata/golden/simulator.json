@@ -1,0 +1,215 @@
+{
+ "_about": "sim_seconds = real_elapsed_seconds * speed. PLACED < 30 <= ACCEPTED < 90 <= PREPARING < 90 + prep*60 <= OUT_FOR_DELIVERY < that + travel*60 <= DELIVERED. Cancelled orders report CANCELLED.",
+ "cases": [
+  {
+   "prep_minutes": 10,
+   "travel_minutes": 26,
+   "speed": 10,
+   "real_elapsed_seconds": 0,
+   "status": "PLACED"
+  },
+  {
+   "prep_minutes": 10,
+   "travel_minutes": 26,
+   "speed": 10,
+   "real_elapsed_seconds": 2.9,
+   "status": "PLACED"
+  },
+  {
+   "prep_minutes": 10,
+   "travel_minutes": 26,
+   "speed": 10,
+   "real_elapsed_seconds": 3,
+   "status": "ACCEPTED"
+  },
+  {
+   "prep_minutes": 10,
+   "travel_minutes": 26,
+   "speed": 10,
+   "real_elapsed_seconds": 8.9,
+   "status": "ACCEPTED"
+  },
+  {
+   "prep_minutes": 10,
+   "travel_minutes": 26,
+   "speed": 10,
+   "real_elapsed_seconds": 9,
+   "status": "PREPARING"
+  },
+  {
+   "prep_minutes": 10,
+   "travel_minutes": 26,
+   "speed": 10,
+   "real_elapsed_seconds": 68.9,
+   "status": "PREPARING"
+  },
+  {
+   "prep_minutes": 10,
+   "travel_minutes": 26,
+   "speed": 10,
+   "real_elapsed_seconds": 69.0,
+   "status": "OUT_FOR_DELIVERY"
+  },
+  {
+   "prep_minutes": 10,
+   "travel_minutes": 26,
+   "speed": 10,
+   "real_elapsed_seconds": 224.9,
+   "status": "OUT_FOR_DELIVERY"
+  },
+  {
+   "prep_minutes": 10,
+   "travel_minutes": 26,
+   "speed": 10,
+   "real_elapsed_seconds": 225.0,
+   "status": "DELIVERED"
+  },
+  {
+   "prep_minutes": 10,
+   "travel_minutes": 26,
+   "speed": 10,
+   "real_elapsed_seconds": 825.0,
+   "status": "DELIVERED"
+  },
+  {
+   "prep_minutes": 15,
+   "travel_minutes": 24,
+   "speed": 10,
+   "real_elapsed_seconds": 0,
+   "status": "PLACED"
+  },
+  {
+   "prep_minutes": 15,
+   "travel_minutes": 24,
+   "speed": 10,
+   "real_elapsed_seconds": 2.9,
+   "status": "PLACED"
+  },
+  {
+   "prep_minutes": 15,
+   "travel_minutes": 24,
+   "speed": 10,
+   "real_elapsed_seconds": 3,
+   "status": "ACCEPTED"
+  },
+  {
+   "prep_minutes": 15,
+   "travel_minutes": 24,
+   "speed": 10,
+   "real_elapsed_seconds": 8.9,
+   "status": "ACCEPTED"
+  },
+  {
+   "prep_minutes": 15,
+   "travel_minutes": 24,
+   "speed": 10,
+   "real_elapsed_seconds": 9,
+   "status": "PREPARING"
+  },
+  {
+   "prep_minutes": 15,
+   "travel_minutes": 24,
+   "speed": 10,
+   "real_elapsed_seconds": 98.9,
+   "status": "PREPARING"
+  },
+  {
+   "prep_minutes": 15,
+   "travel_minutes": 24,
+   "speed": 10,
+   "real_elapsed_seconds": 99.0,
+   "status": "OUT_FOR_DELIVERY"
+  },
+  {
+   "prep_minutes": 15,
+   "travel_minutes": 24,
+   "speed": 10,
+   "real_elapsed_seconds": 242.9,
+   "status": "OUT_FOR_DELIVERY"
+  },
+  {
+   "prep_minutes": 15,
+   "travel_minutes": 24,
+   "speed": 10,
+   "real_elapsed_seconds": 243.0,
+   "status": "DELIVERED"
+  },
+  {
+   "prep_minutes": 15,
+   "travel_minutes": 24,
+   "speed": 10,
+   "real_elapsed_seconds": 843.0,
+   "status": "DELIVERED"
+  },
+  {
+   "prep_minutes": 30,
+   "travel_minutes": 12,
+   "speed": 10,
+   "real_elapsed_seconds": 0,
+   "status": "PLACED"
+  },
+  {
+   "prep_minutes": 30,
+   "travel_minutes": 12,
+   "speed": 10,
+   "real_elapsed_seconds": 2.9,
+   "status": "PLACED"
+  },
+  {
+   "prep_minutes": 30,
+   "travel_minutes": 12,
+   "speed": 10,
+   "real_elapsed_seconds": 3,
+   "status": "ACCEPTED"
+  },
+  {
+   "prep_minutes": 30,
+   "travel_minutes": 12,
+   "speed": 10,
+   "real_elapsed_seconds": 8.9,
+   "status": "ACCEPTED"
+  },
+  {
+   "prep_minutes": 30,
+   "travel_minutes": 12,
+   "speed": 10,
+   "real_elapsed_seconds": 9,
+   "status": "PREPARING"
+  },
+  {
+   "prep_minutes": 30,
+   "travel_minutes": 12,
+   "speed": 10,
+   "real_elapsed_seconds": 188.9,
+   "status": "PREPARING"
+  },
+  {
+   "prep_minutes": 30,
+   "travel_minutes": 12,
+   "speed": 10,
+   "real_elapsed_seconds": 189.0,
+   "status": "OUT_FOR_DELIVERY"
+  },
+  {
+   "prep_minutes": 30,
+   "travel_minutes": 12,
+   "speed": 10,
+   "real_elapsed_seconds": 260.9,
+   "status": "OUT_FOR_DELIVERY"
+  },
+  {
+   "prep_minutes": 30,
+   "travel_minutes": 12,
+   "speed": 10,
+   "real_elapsed_seconds": 261.0,
+   "status": "DELIVERED"
+  },
+  {
+   "prep_minutes": 30,
+   "travel_minutes": 12,
+   "speed": 10,
+   "real_elapsed_seconds": 861.0,
+   "status": "DELIVERED"
+  }
+ ]
+}

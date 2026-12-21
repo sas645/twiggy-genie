@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "defaultMode": "plan",
+    "ask": [
+      "Bash(git reset *)",
+      "Bash(git rebase *)",
+      "Bash(git commit --amend *)",
+      "Bash(rm -rf *)",
+      "PowerShell(git reset *)",
+      "PowerShell(git rebase *)",
+      "PowerShell(git commit --amend *)",
+      "PowerShell(Remove-Item *)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Bash(git push *)",
+      "Bash(git config *)",
+      "Bash(git remote *)",
+      "Bash(gh *)",
+      "PowerShell(git push *)",
+      "PowerShell(git config *)",
+      "PowerShell(git remote *)",
+      "PowerShell(gh *)"
+    ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "includeCoAuthoredBy": false
+}

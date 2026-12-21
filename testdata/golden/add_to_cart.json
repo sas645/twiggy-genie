@@ -1,0 +1,195 @@
+{
+ "_about": "Checks run in this order and the first failure wins: dish exists, 1 <= quantity <= 50, restaurant open, same city as the user, allergens, diet, single-restaurant cart, line total quantity <= 50.",
+ "cases": [
+  {
+   "name": "unknown dish",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Bengaluru"
+   },
+   "cart_before": [],
+   "dish_id": "D9999",
+   "quantity": 1,
+   "expected_code": "DISH_NOT_FOUND",
+   "expected_line_quantity": null
+  },
+  {
+   "name": "zero quantity",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Bengaluru"
+   },
+   "cart_before": [],
+   "dish_id": "D0001",
+   "quantity": 0,
+   "expected_code": "INVALID_QUANTITY",
+   "expected_line_quantity": null
+  },
+  {
+   "name": "51 is too many",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Bengaluru"
+   },
+   "cart_before": [],
+   "dish_id": "D0001",
+   "quantity": 51,
+   "expected_code": "INVALID_QUANTITY",
+   "expected_line_quantity": null
+  },
+  {
+   "name": "closed restaurant R013",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Bengaluru"
+   },
+   "cart_before": [],
+   "dish_id": "D0301",
+   "quantity": 1,
+   "expected_code": "RESTAURANT_CLOSED",
+   "expected_line_quantity": null
+  },
+  {
+   "name": "other city",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Mumbai"
+   },
+   "cart_before": [],
+   "dish_id": "D0001",
+   "quantity": 1,
+   "expected_code": "OUT_OF_DELIVERY_AREA",
+   "expected_line_quantity": null
+  },
+  {
+   "name": "jain user, D0001 not jain friendly",
+   "profile": {
+    "diet": "jain",
+    "allergens": [],
+    "city": "Bengaluru"
+   },
+   "cart_before": [],
+   "dish_id": "D0001",
+   "quantity": 1,
+   "expected_code": "DIET_CONFLICT",
+   "expected_line_quantity": null
+  },
+  {
+   "name": "tree nut allergy, D0003",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Bengaluru"
+   },
+   "cart_before": [],
+   "dish_id": "D0003",
+   "quantity": 1,
+   "expected_code": "ALLERGEN_CONFLICT",
+   "expected_line_quantity": null
+  },
+  {
+   "name": "allergen is reported before diet",
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Bengaluru"
+   },
+   "cart_before": [],
+   "dish_id": "D0157",
+   "quantity": 1,
+   "expected_code": "ALLERGEN_CONFLICT",
+   "expected_line_quantity": null
+  },
+  {
+   "name": "egg allergy blocks a chicken kathi roll",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Bengaluru"
+   },
+   "cart_before": [],
+   "dish_id": "D0903",
+   "quantity": 1,
+   "expected_code": "ALLERGEN_CONFLICT",
+   "expected_line_quantity": null
+  },
+  {
+   "name": "second restaurant",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Bengaluru"
+   },
+   "cart_before": [
+    [
+     "D0001",
+     1
+    ]
+   ],
+   "dish_id": "D0151",
+   "quantity": 1,
+   "expected_code": "CART_HAS_OTHER_RESTAURANT",
+   "expected_line_quantity": null
+  },
+  {
+   "name": "same dish adds up",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Bengaluru"
+   },
+   "cart_before": [
+    [
+     "D0001",
+     2
+    ]
+   ],
+   "dish_id": "D0001",
+   "quantity": 3,
+   "expected_code": "OK",
+   "expected_line_quantity": 5
+  },
+  {
+   "name": "line cap 50",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Bengaluru"
+   },
+   "cart_before": [
+    [
+     "D0001",
+     49
+    ]
+   ],
+   "dish_id": "D0001",
+   "quantity": 2,
+   "expected_code": "INVALID_QUANTITY",
+   "expected_line_quantity": null
+  },
+  {
+   "name": "D0001 for a Bengaluru veg user",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Bengaluru"
+   },
+   "cart_before": [],
+   "dish_id": "D0001",
+   "quantity": 1,
+   "expected_code": "OK",
+   "expected_line_quantity": 1
+  }
+ ]
+}
