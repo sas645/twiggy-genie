@@ -10,6 +10,10 @@ One Spring Boot service on one URL with three parts (full brief: `docs/SPEC.md`)
 3. **Genie**: React chat app plus `/api/chat`, an agent that reaches the tools **through `/mcp` as an MCP client**
    using the signed-in user's token (`docs/GENIE_AGENT.md`).
 
+**`docs/SPEC.md` mirrors the official brief, FAQ and submit page and is the source of truth.** If any other doc,
+or a plan of yours, disagrees with it, follow SPEC and tell me about the conflict. Every requirement there
+scores on its own and counts only if it works on the live link.
+
 The graders' hidden tests connect their own agent straight to `/mcp`. So every safety rule lives in Java
 services, never only in a prompt.
 

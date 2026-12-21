@@ -13,8 +13,8 @@ Deploy at the end of every task that touches the backend.
 - [ ] **T01 MCP smoke test** (1 h)
   Add `spring-ai-starter-mcp-server-webmvc` with `spring.ai.mcp.server.protocol=STATELESS`, one tool `get_profile`
   returning a fixed profile, and a security filter on `/mcp` that accepts one dev token from env `MCP_DEV_TOKEN`.
-  Deploy. Connect from MCP Inspector **and** one agent: Claude Code from a separate folder
-  (`claude mcp add --transport http ...`, see `docs/PROMPTS.md`), a Claude custom connector, or Cursor.
+  Deploy. Connect from MCP Inspector **and** Claude Desktop (custom connector) or Cursor: the brief names these
+  three clients. Claude Code from a separate folder (`claude mcp add --transport http ...`) is a quick extra check.
   *Done when:* the tool runs from two real clients against the live URL. If a client fails, try
   `protocol=STREAMABLE` before anything else, and note the result in DEVLOG.
 
