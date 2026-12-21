@@ -27,8 +27,9 @@ Install Claude Code with the official installer, then open a **new** terminal an
 3. **Neon** (https://neon.com): create a project. Pick Singapore if it's offered, and later pick the same region
    on Render so the app and the database sit close together. From **Connect**, note the **pooled** host, the
    database name, the user and the password.
-4. **Google AI Studio** (https://aistudio.google.com): create an API key. On the rate-limit page, note two
-   Flash-Lite model ids: one for `GEMINI_MODEL`, one for `GEMINI_FALLBACK_MODEL`.
+4. **Google AI Studio** (https://aistudio.google.com): create an API key. On the rate-limit page, note a
+   Flash-Lite model id for `GEMINI_MODEL` and its real daily limit.
+   **Groq** (https://console.groq.com): create a free API key for the fallback (`GROQ_API_KEY`, `GROQ_MODEL`).
 5. **cron-job.org**: you create the keep-alive job in T00, once the live URL exists.
 
 ## 3. Create the repo and add the pack
@@ -76,7 +77,7 @@ Install Claude Code with the official installer, then open a **new** terminal an
 ## 4. Secrets
 
 Copy `.env.example` to `.env` (git ignores it) and fill in values as the tasks need them: `MCP_DEV_TOKEN` for
-T01, the Neon values for T02, `JWT_SECRET` for T03, the Gemini values for T10, `ADMIN_KEY` when a task asks.
+T01, the Neon values for T02, the Gemini and Groq values for T10, `ADMIN_KEY` when a task asks.
 No quotes around values. Make random values with `openssl rand -base64 48` (Git Bash or macOS).
 
 Never paste a key into the Claude Code chat. `.claude/settings.json` blocks Claude Code from reading `.env`.

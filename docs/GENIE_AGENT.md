@@ -15,10 +15,12 @@ hit the same tools and the same guardrails, and every Genie eval also tests the 
 
 ## Per request
 
-1. Resolve the user from the bearer token (web login JWT or eval token; `/mcp` accepts both).
+1. Resolve the user from the bearer token (one opaque token type for web login, eval users and assistants; `/mcp` accepts it).
 2. Build an MCP client for this request: MCP Java SDK, Streamable HTTP transport to `localhost:${server.port}/mcp`,
    with a request customizer that sets the same `Authorization` header. Wrap its tools as Spring AI tool callbacks
    (`SyncMcpToolCallbackProvider` or the 2.1 equivalent; check the docs for exact names).
+   **Time-box: 1 hour.** If the per-request client fights you, give the model the same `ToolCallback`s
+   in-process, run them under the user's security context, and write that trade-off in ARCHITECTURE.md.
 3. **Remove `place_order`** from the tools the model sees. The model can search, edit the cart and preview, but
    it can never place an order. Code places it on the user's yes.
 4. Wrap every remaining callback in a small `TracingToolCallback` that, around each call, emits SSE events
@@ -26,7 +28,9 @@ hit the same tools and the same guardrails, and every Genie eval also tests the 
    and, after `preview_order`, saves the pending confirmation and sends a `preview` event (the card).
 5. Load the last ~10 messages of the conversation, plus the current cart and profile (fetched by code through
    `view_cart` and `get_profile`), into the prompt.
-6. Stream the reply with `ChatClient.stream()` over an `SseEmitter`. Event types: `text`, `tool_start`,
+6. Call the model with `ChatClient.call()`, not token streaming: streaming combined with tool calls is the
+   most fragile part of LLM SDKs. The `SseEmitter` still sends one event per step as it happens, so the user
+   watches the turn unfold. Stop after 8 tool calls in one turn (the tracing wrapper counts them). Event types: `text`, `tool_start`,
    `tool_end`, `cart`, `preview`, `order`, `status`, `error`, `done`.
 
 ## Commit gate (the yes-before-ordering rule, in code)
@@ -87,7 +91,9 @@ Rules:
 
 ## LLM on the free tier
 
-Gemini free tier: a Flash-Lite model has the most daily requests. Put the model id in `GEMINI_MODEL` and copy it
-from AI Studio's rate-limit page. On a 429, retry once after the delay the API suggests, then fall back to a
-second free model id (`GEMINI_FALLBACK_MODEL`, a separate daily quota). If both fail, reply "Genie is busy,
+Gemini free tier: a Flash-Lite model has the most daily requests. Google publishes no fixed number, so read
+your real limits on AI Studio's rate-limit page and write them in `docs/HOSTING_FREE.md`. Put the model id in `GEMINI_MODEL` and copy it
+from AI Studio's rate-limit page. On a 429, retry once after the delay the API suggests, then fall back to
+Groq's free tier (named in the brief; its own quota), called through `spring-ai-starter-model-openai`
+with Groq's base URL (`GROQ_API_KEY`, `GROQ_MODEL`). If both fail, reply "Genie is busy,
 try again in a minute": never a stack trace.

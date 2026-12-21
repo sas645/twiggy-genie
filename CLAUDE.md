@@ -28,7 +28,9 @@ explainable. Teach as you build: plain words, short answers, nothing I can't exp
 - MCP server: `spring-ai-starter-mcp-server-webmvc`, `spring.ai.mcp.server.protocol=STATELESS`.
   Set the protocol explicitly: left unset, the starter picks the deprecated SSE transport.
 - LLM: Gemini through `spring-ai-starter-model-google-genai` (`spring.ai.google.genai.api-key`, model id from
-  env `GEMINI_MODEL`, a Flash-Lite model on the free tier).
+  env `GEMINI_MODEL`, a Flash-Lite model on the free tier). Fallback: Groq through
+  `spring-ai-starter-model-openai` (base URL `https://api.groq.com/openai`, env `GROQ_API_KEY`, `GROQ_MODEL`).
+- Auth: one opaque random token type (stored as SHA-256) for web, eval users and MCP clients. No JWT.
 - Frontend: React + Vite + MUI in `frontend/`; the Dockerfile builds it into Spring's static resources.
 - Spring Boot 4 uses Jackson 3 (`tools.jackson.*` packages; annotations stay `com.fasterxml.jackson.annotation`).
 - Spring AI 2.x moved MCP annotations to `org.springframework.ai.mcp.annotation`.

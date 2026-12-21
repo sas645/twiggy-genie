@@ -4,7 +4,7 @@
 
 ```
 Claude · Cursor · MCP Inspector · graders' tests          Browser: Genie (React)
-        │ Authorization: Bearer <token>                          │ JWT, SSE stream
+        │ Authorization: Bearer <token>                          │ token, SSE stream
         ▼                                                        ▼
 ┌──────────────────────────── Spring Boot app (one URL) ─────────────────────────────┐
 │  /mcp   Spring AI MCP server (stateless)        /api/chat  Genie agent (ChatClient) │
@@ -15,7 +15,7 @@ Claude · Cursor · MCP Inspector · graders' tests          Browser: Genie (Rea
 │  /api/auth · /api/profile · /api/eval/token · /api/health · React static files      │
 └───────────────────────────────────────────┬─────────────────────────────────────────┘
                                             ▼
-                               PostgreSQL (Neon)        Gemini API (Google AI Studio)
+                               PostgreSQL (Neon)        Gemini API → Groq (fallback)
 ```
 
 ## Why it's shaped this way
@@ -105,6 +105,10 @@ Allergens use join tables instead of Postgres arrays, so the same Flyway migrati
 | Simulator computes status from elapsed time | No background job; survives restarts on a free host | Scheduled status updates |
 | Catalog search in memory | Exact match with the golden fixtures; trivial at 3,000 rows | SQL with haversine in the query |
 | H2 (PostgreSQL mode) for tests | No Docker needed | Testcontainers |
+| One opaque token type (random, stored as SHA-256) for web, eval users and assistants | One filter, revocable, nothing to sign or rotate | JWT for the web plus separate API tokens for MCP |
+| Genie calls the model step by step (`call()`) and streams events, not tokens | Tool calls plus token streaming is fragile; events still show each step live | Token streaming |
+| Gemini free tier, Groq as fallback | Two independent free quotas, both named in the brief | One provider: a quota cut stops Genie |
+| City centre unless the user shares their location | Browser geolocation is free; no geocoding API | A paid geocoding API |
 
 ## Testing
 
@@ -118,5 +122,5 @@ Allergens use join tables instead of Postgres arrays, so the same Flyway migrati
 ## Known limits
 
 - Free hosting: 0.1 CPU and 512 MB, kept awake by a ping; the first request after a redeploy is slow.
-- Free Gemini tier: a few hundred requests a day; Genie degrades to a "busy" message instead of failing.
+- Free LLM tiers (Gemini, then Groq): limited daily requests; Genie degrades to a "busy" message instead of failing.
 - Allergen data covers the dataset's 7 allergens only; other words are kept and flagged as unverified.

@@ -27,8 +27,9 @@ Every rule below was implemented in `tools/reference-rules/twiggy_ref.py`, teste
   A word the dataset can't check (sesame, mustard) is kept as "unverified" and shown as a warning, never
   dropped silently. Fixture: `allergen_normalization.json`; full synonym table: `twiggy_ref.py`.
 - **City** is one of the 6 dataset cities (aliases: Bangalore, Bombay, New Delhi, Madras). Else `UNSUPPORTED_CITY`.
-- **Address**: users pick a city and a text address. Eval users and users without coordinates get the city
-  centre below.
+- **Address**: users pick a city and a text address, and may press "Use my location" (browser geolocation)
+  to store coordinates, accepted only within 40 km of their city centre. Eval users and users without
+  coordinates get the city centre below.
 
 | City | Centre (lat, lng) |
 |---|---|
