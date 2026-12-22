@@ -2,10 +2,10 @@
 
 Order food from any AI assistant over MCP, safely. Built for India AI Open, Round 2 (AI Engineer · Build).
 
-**Status, 22 Dec (day 1 of 5):** the skeleton runs. One Spring Boot app serves the React page and answers `/api/health`.
+**Status, 22 Dec (day 1 of 5):** the skeleton is live. One Spring Boot app serves the React page and answers `/api/health`.
 The rest of this page describes what I'm building; [Feature status](#feature-status) shows what works already.
 
-**Live app and MCP endpoint:** the link comes here after the first deploy.
+**Live app:** https://twiggy-genie-2jst.onrender.com (the MCP endpoint will be at `/mcp`)
 
 ## What it is
 
@@ -25,7 +25,7 @@ These work once login is built (23 Dec).
 ## Get a test token
 
 ```bash
-curl -X POST https://<your-app>.onrender.com/api/eval/token \
+curl -X POST https://twiggy-genie-2jst.onrender.com/api/eval/token \
   -H 'Content-Type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 # → {"token":"tw_..."}  use it as: Authorization: Bearer tw_...
@@ -36,7 +36,7 @@ Signed-in users can also create a personal token on their profile page.
 Quick check that the MCP server answers (no client needed):
 
 ```bash
-curl -X POST https://<your-app>.onrender.com/mcp -H "Authorization: Bearer $TOKEN" \
+curl -X POST https://twiggy-genie-2jst.onrender.com/mcp -H "Authorization: Bearer $TOKEN" \
   -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
@@ -48,22 +48,22 @@ curl -X POST https://<your-app>.onrender.com/mcp -H "Authorization: Bearer $TOKE
 
   ```json
   {"mcpServers": {"twiggy": {"command": "npx",
-    "args": ["-y", "mcp-remote", "https://<your-app>.onrender.com/mcp", "--no-oauth", "--header", "Authorization:${AUTH_HEADER}"],
+    "args": ["-y", "mcp-remote", "https://twiggy-genie-2jst.onrender.com/mcp", "--no-oauth", "--header", "Authorization:${AUTH_HEADER}"],
     "env": {"AUTH_HEADER": "Bearer <token>"}}}}
   ```
 - **Claude custom connector:** if your Add custom connector dialog has "Request headers" (beta), add
   `Authorization` with the value `Bearer <token>`.
-- **Claude Code:** `claude mcp add --transport http twiggy https://<your-app>.onrender.com/mcp --header "Authorization: Bearer <token>"`
-- **Cursor:** `{"mcpServers":{"twiggy":{"url":"https://<your-app>.onrender.com/mcp","headers":{"Authorization":"Bearer <token>"}}}}`
+- **Claude Code:** `claude mcp add --transport http twiggy https://twiggy-genie-2jst.onrender.com/mcp --header "Authorization: Bearer <token>"`
+- **Cursor:** `{"mcpServers":{"twiggy":{"url":"https://twiggy-genie-2jst.onrender.com/mcp","headers":{"Authorization":"Bearer <token>"}}}}`
 
 ## Use the REST API
 
 The Commerce API has the same rules as the MCP tools (endpoint table: `ARCHITECTURE.md`).
 
 ```bash
-curl -H "Authorization: Bearer $TOKEN" "https://<your-app>.onrender.com/api/restaurants?cuisine=chinese&veg_only=true&max_price=300"
+curl -H "Authorization: Bearer $TOKEN" "https://twiggy-genie-2jst.onrender.com/api/restaurants?cuisine=chinese&veg_only=true&max_price=300"
 curl -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
-  -d '{"dish_id":"D0001","quantity":1}' https://<your-app>.onrender.com/api/cart/items
+  -d '{"dish_id":"D0001","quantity":1}' https://twiggy-genie-2jst.onrender.com/api/cart/items
 ```
 
 ## Tools
@@ -85,8 +85,8 @@ No runs yet: the first one is planned for 25 Dec.
 | Latency p50 / p95 per turn | |
 | Cost | |
 
-Reproduce: `python evals/run_evals.py --base-url https://<your-app>.onrender.com`. History: `EVAL_LOG.md`.
-The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.py --base-url https://<your-app>.onrender.com`.
+Reproduce: `python evals/run_evals.py --base-url https://twiggy-genie-2jst.onrender.com`. History: `EVAL_LOG.md`.
+The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.py --base-url https://twiggy-genie-2jst.onrender.com`.
 
 ## Feature status
 
