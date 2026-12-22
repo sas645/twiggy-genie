@@ -75,8 +75,8 @@ never does. Everything around the plate stays plain.
    reasonable ways, give one line on each and ask me.
 3. Build in small steps. Where golden files exist, write the failing test first.
 4. When the task's "done when" is met: explain what we built, how it works and which rule it enforces, then
-   ask me one question to check I understood, and correct me if I'm wrong. Then propose a one-line commit message
-   (`feat:`, `fix:`, `test:`, `docs:`, `chore:`). Commit only after my OK. Never push: I push from my own
+   ask me one question to check I understood, and correct me if I'm wrong. Then propose a one-line commit message:
+   short and plain, like "add live link to readme", no `feat:` prefix, one topic per commit. Commit only after my OK. Never push: I push from my own
    terminal (a push to main deploys to Render). Then remind me to run `/devlog`.
 
 ## Budget (my Pro plan has a 5-hour and a weekly limit)
