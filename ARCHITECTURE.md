@@ -1,4 +1,6 @@
-# Architecture (draft: refine it as you build; graders read this file)
+# Architecture
+
+This is the design as of 22 Dec, before most of the code exists. I update it to the real code before I submit.
 
 ## Overview
 
@@ -77,7 +79,7 @@ The same services as the MCP tools, so the same checks. Controllers only transla
 |---|---|---|
 | `GET /api/restaurants` with `query`, `cuisine`, `veg_only`, `max_price`, `min_rating`, `max_eta_minutes` … | search | `search_restaurants` |
 | `GET /api/restaurants/{id}/menu` | menu | `get_menu` |
-| `GET /api/cart`, `DELETE /api/cart` | view, clear | `view_cart`, `clear_cart` |
+| `GET /api/cart`, `DELETE /api/cart` | view, empty it | `view_cart` |
 | `POST /api/cart/items`, `PATCH /api/cart/items/{dish_id}` | add, set the quantity | `add_to_cart`, `update_cart_item` |
 | `POST /api/orders/preview` | preview with a confirmation id | `preview_order` |
 | `POST /api/orders` | place, with that confirmation id | `place_order` |

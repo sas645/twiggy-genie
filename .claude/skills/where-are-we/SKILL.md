@@ -12,5 +12,5 @@ Read only these, nothing else:
    the unticked tasks. Use its numbers as they are; don't work them out in your head.
 
 Then tell me in plain sentences: what's done, anything uncommitted, the next task and what it's for, the hours
-left until Thu 24 Dec 20:00 IST, and whether we're ahead of or behind the schedule in the headings of
+left until Sat 26 Dec 16:00 IST, and whether we're ahead of or behind the schedule in the headings of
 `docs/TASKS.md`. If there is uncommitted work, say what to do with it first. Otherwise end with: "Run /next-task".

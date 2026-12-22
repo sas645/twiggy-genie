@@ -1,16 +1,21 @@
-# Task list (submit Thu 24 Dec, 20:00 IST)
+# Task list (submit Sat 26 Dec, 16:00 IST)
 
 Work top to bottom. Tick a box only when its "done when" is true **on the live URL** where it says so.
 Deploy at the end of every task that touches the backend.
 
 **The hours are yours, not Claude's:** reading the plan, reviewing the code until you can explain it, deploying,
-testing. They add up to 29.25. From Tue 16:00 to Thu 20:00 there are about 27 after sleep and meals, so the plan is
-about two hours too big: use the cut list at the bottom from Wednesday night on. The official close is Sat 26 Dec,
-23:59, so there is a safe fallback: **Fri 25 Dec, 14:00**. Decide at the Thursday 14:00 gate.
+testing. The tasks add up to 28, plus one hour of explaining on each of four nights: 32. From Tue 18:00 to Sat 16:00 there
+are about 40 after sleep and meals, so about 8 are spare. They're for tasks that run late, not for extras.
 After T02, compare real hours with planned hours.
 
-**Half of the score is the walkthrough.** After every task, say in three sentences what it does, how it works and
-why it's built that way. Save them under the task's name in `notes/WALKTHROUGH_PREP.md`.
+**Commit on each of the five days, 22 to 26 December.** The submit page asks for "commits across the 5 days". Small, real
+commits on the day the work is done, never with a changed date.
+
+**Half of the score is the walkthrough.**
+- After every task, say in three sentences what it does, how it works and why it's built that way. Save them under the
+  task's name in `notes/WALKTHROUGH_PREP.md`.
+- **One hour every night, Tuesday to Friday:** explain the day's code aloud, file by file, without notes. Use `/explain-file`
+  where you get stuck, then explain that file again. This hour is never cut.
 
 ## Which Claude skill for which part
 
@@ -22,9 +27,9 @@ why it's built that way. Save them under the task's name in `notes/WALKTHROUGH_P
 | Code quality | `/code-review medium` at the end of each day, `/simplify` once in T14 |
 | Security | `/security-review` after T09 and again in T14 |
 | Errors | `/stuck` |
-| Learning the code | `/explain-file` every night, `/mock-walkthrough` before Submit |
+| Learning the code | `/explain-file` in the nightly hour, `/mock-walkthrough` before Submit |
 
-## Tue 22: prove the risky parts, then data and accounts
+## Tue 22: go live
 
 - [ ] **T00 Skeleton and live URL** (1.25 h)
   Spring Boot 4.2 + Maven + Java 21 in the repo root; React + Vite + MUI in `frontend/`; the Dockerfile from
@@ -48,9 +53,16 @@ why it's built that way. Save them under the task's name in `notes/WALKTHROUGH_P
     `gemini-3.8-flash` is free too: if its daily limit is higher than the third model's, use it instead.
 
   If a client fails, try `protocol=STREAMABLE` before anything else, and note the result in DEVLOG.
+
+**Tue night checkpoint:** T00 and T01 work on the live link. Time left? Start T02.
+
+## Wed 23: data, sign-in, safety rules, search
+
 - [ ] **T02 Schema, seed and description cleaning** (2 h) Flyway `V1__init.sql` from `ARCHITECTURE.md`
   (those column types are tried on H2); a seeder that loads `data/*.json` once (keeping ids R001/D0001) and stores raw +
-  clean descriptions. *Done when:* a JUnit test reproduces `testdata/golden/sanitize.json` (exactly 8 flagged).
+  clean descriptions. *Done when:* a JUnit test reproduces `testdata/golden/sanitize.json` (exactly 8 flagged),
+  and Neon's console shows the database asleep ten minutes after the last visit while the keep-alive ping goes on. A
+  database that never sleeps uses up the free hours by mid-January.
 - [ ] **T03 Auth, profile, tokens** (2 h) Sign-up / login (BCrypt, 8–72 characters). **One token type for everything:** a
   random 32-byte opaque token from sign-up, login, `POST /api/eval/token` and the "Connect apps" page, stored only as
   SHA-256 with an expiry (logout deletes it); no JWT. The browser gets it as an `HttpOnly`, `Secure`, `SameSite=Strict`
@@ -60,27 +72,25 @@ why it's built that way. Save them under the task's name in `notes/WALKTHROUGH_P
   `POST /api/eval/token` answers HTTP 200 with exactly `{"token": "..."}` and ignores fields it doesn't know.
   *Done when:* tests cover the eval token contract, `diet_normalization.json`, `allergen_normalization.json`,
   and user A can't read user B's profile.
-
-**Tue night checkpoint:** T00–T03 done.
-
-## Wed 23: everything the hidden tests touch
-
-- [ ] **T04 Dish safety + ETA** (1.5 h) `DishSafety`, `Eta`, an in-memory `Catalog`. Load it in an `ApplicationRunner`, not
+- [ ] **T04 Dish safety + ETA** (1.5 h) `DishSafety`, `Eta`, an in-memory `Catalog`. **I write `Eta` myself, without
+  AI:** it's a ten-line formula, and 3,000 golden cases tell me whether it's right. Load it in an `ApplicationRunner`, not
   in a constructor (the Docker build starts the app once without a database), and let `/api/health` answer 503 until
   it's loaded. *Done when:* JUnit reproduces `dish_safety.json` and `eta_all_dishes.json` (all 3,000).
 - [ ] **T05 Search + menu** (2 h) `CatalogService.search(...)` and `getMenu(...)` exactly as in DOMAIN_RULES, plus
   their REST endpoints (table in `ARCHITECTURE.md`): thin controllers with no rules inside.
   *Done when:* JUnit reproduces all 17 cases in `search.json`, and `GET /api/restaurants` filters on the live URL.
+
+**Wed night gate:** T02–T05 done. If not, finish them first on Thursday and start the cut list, never the tests.
+
+## Thu 24: cart, orders, all the MCP tools
+
 - [ ] **T06 Cart** (1.5 h) add, update, clear, view with warnings: service plus REST.
   *Done when:* JUnit reproduces `add_to_cart.json`.
-- [ ] **T07 First MCP tools** (2 h) `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`,
-  `update_cart_item`, `clear_cart`, `get_profile`, `suggest_alternatives`: names, arguments, descriptions, annotations and
+- [ ] **T07 First MCP tools** (1.5 h) `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`,
+  `update_cart_item`, `get_profile`: names, arguments, descriptions, annotations and
   answer rules from `docs/MCP_TOOLS.md`, plus a `tool_calls` audit row per call. Deploy.
   *Done when:* in MCP Inspector on the live URL, D0001 is refused for a jain eval user and added for a
   Bengaluru veg user.
-
-**Wed 18:00 gate:** T04–T07 done. If not, start the cut list now, never the tests.
-
 - [ ] **T08 Orders** (3 h) confirmations (cart hash, 300 s, single use), reconfirmation tokens, atomic place,
   a used id is refused and names its order, lazy simulator, track, cancel: service plus REST; inject a `java.time.Clock` so
   tests can move time. *Done when:* JUnit reproduces all 13 `order_scenarios.json` and `simulator.json`.
@@ -90,9 +100,9 @@ why it's built that way. Save them under the task's name in `notes/WALKTHROUGH_P
   *Done when:* JUnit passes, all of `mcp_smoke.py` passes on the live URL, and a full order with the ₹2,000 two-step works
   from a real client there.
 
-**Wed night gate: the whole hidden-test surface is live.** T10 waits until this is true.
+**Thu night gate: the whole hidden-test surface is live.** T10 waits until this is true.
 
-## Thu 24: Genie, evals, docs, submit
+## Fri 25: Genie
 
 - [ ] **T10 Genie backend** (2.5 h) The client, the wrapper and streaming are already proven (`docs/GENIE_AGENT.md`).
   `POST /api/chat` (SSE); button actions and the commit gate in code; one MCP client per turn with the user's token and
@@ -101,49 +111,58 @@ why it's built that way. Save them under the task's name in `notes/WALKTHROUGH_P
   and in total, so a public link can't use up the free quota before 31 Jan.
   *Done when:* with `curl` on the live URL, one message searches and fills the cart, and a "yes" after the preview
   places the order.
-- [ ] **T11 Genie frontend** (3 h) copy the finished design (link in `notes/PROMPTS.md`; look rules in `CLAUDE.md`; the
+- [ ] **T11 Genie frontend** (2.5 h) copy the finished design (link in `notes/PROMPTS.md`; look rules in `CLAUDE.md`; the
   46 dish pictures are ready in `notes/plates/`):
-  login / sign-up / guest, profile, chat with visible tool calls and dish pictures, the live cart on your plate, the order
-  card, orders, connect apps. Cart and orders load from the REST API when the page opens; while an order is active the page
-  asks for its status every 5 seconds.
+  three pages. Login and sign-up with the guest button; chat with visible tool calls, dish pictures, the live cart on your
+  plate and the order card; profile, with a button that makes a key for Claude or Cursor. Cart and order load from the REST
+  API when the page opens; while an order is active the page asks for its status every 5 seconds.
+  Six of the screens name a step `suggest_alternatives`. We cut that tool: show `search_restaurants` or `get_menu` there.
   *Done when:* on the live URL a new account orders by chat, edits with "make it two", and the order shows PLACED.
-- [ ] **T12 Multi-turn, limits, Hinglish** (1 h) swaps via `suggest_alternatives`, ask-vs-act from
-  `docs/GENIE_AGENT.md`, `SaidLimits` (money, allergens and diet typed in the message), a few Hinglish test messages
-  ("kuch spicy chahiye 300 ke andar").
+- [ ] **T12 Multi-turn and limits** (0.75 h) swaps via `get_menu` and `update_cart_item`, ask-vs-act from
+  `docs/GENIE_AGENT.md`, `SaidLimits` (money, allergens and diet typed in the message).
   *Done when:* "order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian" works on the
   live URL for a new account with an empty profile.
-- [ ] **T13 Evals** (2 h) `evals/run_evals.py` per `docs/EVALS.md`, `GET /api/eval/report`. A run takes
-  20–25 minutes: use the wait for T14. Google resets the quota at midnight Pacific, **13:30 IST**: do one run before
-  that and one after. Run 25 intents (the brief's minimum; `--all` for 40 if quota allows) → fix the top 2 failures →
-  run again → `EVAL_LOG.md` + README table.
+- [ ] **T13 Evals** (2 h) `evals/run_evals.py` per `docs/EVALS.md`, `GET /api/eval/report`. A run of 25 intents (the brief's
+  minimum; `--all` for 40 if quota allows) takes 20–25 minutes. Google resets the quota at midnight Pacific, **13:30 IST**, so
+  Friday evening and Saturday morning share one day's quota. Friday evening: the script and the first run. Saturday: fix the
+  top 2 failures, run again right after 13:30 → `EVAL_LOG.md` + README table.
 
-**Thu 14:00 gate:** open the live link in an incognito window and go through M1–M6. A mandatory item that doesn't
-work live scores nothing, so from here fix only those. If one of M1–M6 can't work by 18:00, submit on Friday at 14:00
-instead: links lock once you submit, and the rules page accepts submissions until Sat 26 Dec, 23:59.
+**Fri night gate:** open the live link in an incognito window and go through M1–M6. A mandatory item that doesn't work live
+scores nothing, so from here on fix only those.
+
+## Sat 26: numbers, docs, rehearsal, submit
 
 - [ ] **T14 Ship** (2.5 h) README (live link, test logins, how to get a test token, client configs, REST examples, setup,
-  feature status, eval results, an AI usage log that says what really happened), `ARCHITECTURE.md` updated to the real
+  feature status, eval results, an AI usage log that says what really
+  happened, including where I didn't use AI), `ARCHITECTURE.md` updated to the real
   code (diagram, data model, trade-offs), GitHub Actions running `./mvnw test`, `/security-review`, a fresh-account test
   of the live link from another browser, `/pre-submit`, tag `v1.0`.
 - [ ] **T15 Rehearse, then submit** (1 h) `/mock-walkthrough` *before* pressing Submit: it's one attempt, and it may
-  open right away. **Submit by 20:00** with the repo, live link and 3 lines on what you built.
+  open right away. **Submit by 16:00** with the repo, live link and 3 lines on what you built.
+
+**Sat 14:00: stop changing code.** Rehearse, then submit by 16:00. Links lock once you submit. If one of M1–M6 still fails at
+16:00, there's time to fix it: the rules page accepts submissions until 23:59.
 
 ## Cut first if behind (in this order)
 
-1. The guest button, and anything on the Orders and Connect pages beyond "it works"
+1. The guest button
 2. Phone layout beyond "it works on a phone"
 3. Diet and allergens typed in the message (keep money: the profile has no such limit. In every sample intent the diet
    and allergens are in the profile as well)
 4. The second eval run: re-run only the intents that failed
 5. GitHub Actions
 
-Never cut: the golden tests, the guardrails, M1–M6, README, `ARCHITECTURE.md`, the rehearsal.
+Never cut: the golden tests, the guardrails, M1–M6, the streaming chat with visible tool calls and the live cart panel (the
+brief expects all three), README, `ARCHITECTURE.md`, the nightly hour, the rehearsal.
 
 ## Only if ahead (cheapest first)
 
-1. G3 live tracking: the page already polls the order, so add a chat line when its status changes
-2. Compare the Gemini models on the same 5 intents and put the best one first in `GEMINI_MODELS`
-3. Voice input with the browser's built-in speech recognition (Chrome)
-4. G2 "your usual from …"
-5. Bare-agent eval run
-6. "Use my location" (the rule, with its 40 km check, is already in DOMAIN_RULES)
+1. Hinglish: the model already understands it, so it's five test messages ("kuch spicy chahiye 300 ke andar"). Ten minutes
+   for a bonus item
+2. A page with all your orders, and a page of its own for "Connect apps" (both are designed)
+3. G3 live tracking: the page already polls the order, so add a chat line when its status changes
+4. Compare the Gemini models on the same 5 intents and put the best one first in `GEMINI_MODELS`
+5. Voice input with the browser's built-in speech recognition (Chrome)
+6. G2 "your usual from …"
+7. Bare-agent eval run
+8. "Use my location" (the rule, with its 40 km check, is already in DOMAIN_RULES)

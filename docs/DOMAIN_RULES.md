@@ -184,7 +184,7 @@ whose text is this JSON):
 
 ```json
 {"error": {"code": "ALLERGEN_CONFLICT", "message": "Peanut Chikki contains peanut.",
-           "hint": "Don't add it. Tell the user why and offer safe options via search_restaurants or suggest_alternatives.",
+           "hint": "Don't add it. Tell the user why and offer safe options via search_restaurants.",
            "details": {"reasons": ["ALLERGEN:peanut"]}}}
 ```
 

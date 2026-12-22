@@ -7,7 +7,7 @@ limit on the provider's page before you rely on it. Figures below were checked o
 
 | Piece | Free option | Limits that matter |
 |---|---|---|
-| App (Spring Boot + React build) | **Render free web service** (Docker), no card | 512 MB RAM and a small CPU share (0.1 CPU is an older figure Render's pages no longer spell out: measure it); sleeps after 15 min without traffic and takes about a minute to wake; 750 free hours a month **per workspace**, enough for exactly one service running all month, so don't add a second; 500 build minutes a month; local disk is wiped on every redeploy or sleep |
+| App (Spring Boot + React build) | **Render free web service** (Docker), no card | 512 MB RAM and 0.1 CPU ([compute plans](https://render.com/docs/compute-plans)); sleeps after 15 min without traffic and takes about a minute to wake; 750 free hours a month **per workspace**, enough for exactly one service running all month, so don't add a second; 500 build minutes a month; local disk is wiped on every redeploy or sleep |
 | Keep-alive | **cron-job.org** (free): GET `/api/health` every 10 minutes; add UptimeRobot as a backup | Ping a real route of yours; Render answers `/robots.txt` itself without waking the app |
 | Database | **Neon free** Postgres, no card | 100 CU-hours per project per month; scales to zero after 5 idle minutes (can't be disabled) and wakes in under a second; if you hit a monthly limit, compute stops until the next month |
 | LLM | **Gemini free tier** (Google AI Studio key), three free models tried in order | Per project and per model, no published number, so read yours in AI Studio. Google may use free-tier prompts to improve its products, so tell users not to type private details |
@@ -48,10 +48,11 @@ FROM eclipse-temurin:21-jdk AS build
 WORKDIR /src
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./
-RUN ./mvnw -q dependency:go-offline
+# "sh mvnw", because a script committed from Windows isn't marked as runnable
+RUN sh mvnw -q dependency:go-offline
 COPY src/ src/
 COPY --from=web /web/dist/ src/main/resources/static/
-RUN ./mvnw -q package -DskipTests && java -Djarmode=tools -jar target/twiggy.jar extract --destination /app
+RUN sh mvnw -q package -DskipTests && java -Djarmode=tools -jar target/twiggy.jar extract --destination /app
 
 # 3. What runs on Render
 FROM bellsoft/liberica-openjre-debian:21-cds

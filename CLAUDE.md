@@ -1,7 +1,8 @@
 # Twiggy Genie: instructions for Claude Code
 
 ## What we are building
-India AI Open, Round 2 (AI Engineer · Build). Solo. **Submit Thu 24 Dec by 20:00 IST**, then the code is frozen.
+India AI Open, Round 2 (AI Engineer · Build). Solo. **Submit Sat 26 Dec by 16:00 IST**, then the code is frozen.
+Commit on each of the five days, 22 to 26 December, and never with a changed date.
 (The rules page closes submissions Sat 26 Dec, 23:59 IST; the dashboard says Sun 27. Treat Sat as final. The AI
 walkthrough comes after submitting, maybe right away: rehearse before pressing Submit.)
 One Spring Boot service on one URL with three parts (full brief: `docs/SPEC.md`):

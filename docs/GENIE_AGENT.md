@@ -57,7 +57,7 @@ Events: `tool_start`, `tool_end` (tool name, what was sent, how long it took, ok
 `options`, `cart`, `preview`, `order`, `error`, `done` (model id, tokens in and out, time taken: the eval script
 computes cost from it).
 
-**Dish pictures (`options`).** After a search or `suggest_alternatives`, code picks the cards: the best dish of each of
+**Dish pictures (`options`).** After a search, code picks the cards: the best dish of each of
 the first three restaurants. It adds `"shown_to_user": ["D2114", …]` to what the model reads, so the words and the
 pictures agree. No cards if the turn changed the cart.
 
@@ -116,8 +116,8 @@ Never ask more than one question per turn.
 ## Multi-turn edits
 
 - "make it two" → `update_cart_item(<last touched dish>, 2)`, then a new preview if one was pending.
-- "swap the paneer for something less spicy" → `suggest_alternatives(<paneer dish_id>, less_spicy=true)`, pick
-  or offer, `update_cart_item(old, 0)` + `add_to_cart(new)`, new preview.
+- "swap the paneer for something less spicy" → `get_menu` of the same restaurant (it shows spice level, price
+  and `allowed_for_you`), pick or offer, `update_cart_item(old, 0)` + `add_to_cart(new)`, new preview.
 
 ## System prompt (draft; tune it with evals)
 

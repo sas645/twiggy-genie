@@ -3,9 +3,9 @@ import re
 from datetime import datetime
 from pathlib import Path
 
-deadline = datetime.fromisoformat("2026-12-24T20:00:00+05:30")
+deadline = datetime.fromisoformat("2026-12-26T16:00:00+05:30")
 left = (deadline - datetime.now().astimezone()).total_seconds() / 3600
-print(f"{left:.1f} hours until Thu 24 Dec, 20:00 IST")
+print(f"{left:.1f} hours until Sat 26 Dec, 16:00 IST")
 
 day, total, count = "", 0.0, 0
 for line in Path("docs/TASKS.md").read_text(encoding="utf-8").splitlines():

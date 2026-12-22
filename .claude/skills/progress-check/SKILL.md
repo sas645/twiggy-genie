@@ -1,6 +1,6 @@
 ---
 name: progress-check
-description: Checkpoint review for Tue night, Wed 18:00, Wed night and Thu 14:00. Compares progress with the schedule and says what to cut. Changes nothing.
+description: Checkpoint review for every night, Tuesday to Friday. Compares progress with the schedule and says what to cut. Changes nothing.
 disable-model-invocation: true
 argument-hint: "[live URL, optional]"
 ---

@@ -55,21 +55,23 @@ Hidden tests: they connect to our MCP server and run 15 ordering tasks with alle
 injected restaurant descriptions.
 
 Step-wise marking: every requirement scores on its own; mandatory items count only if they work on the live
-link. 100 core points + up to 30 bonus, capped at 100. Final score = 50% project + 50% AI walkthrough, ranked
-within the level.
+link. 100 core points + up to 30 bonus, capped at 100. Final score = 50% project + 50% AI walkthrough.
+The pages disagree on the ranking: "within your level" on the rules page, "one leaderboard across all tracks and
+levels" for the top 20 on the competition page. The rules page also scores **AI judgment**: "where AI helped, where you
+checked it, and where you didn't use it".
 
 ## Round rules (dashboard, FAQ and rules page)
 
 - Window: opens 21 Dec 12:00 AM. **The official pages disagree on the close:** the dashboard says Sun 27 Dec,
   11:59 PM IST; the rules page says **26 Dec, 11:59 PM**. Treat 26 Dec as the real deadline. Late submissions
   aren't scored.
-- **We submit Thu 24 by 20:00.** The AI walkthrough on this code comes after submitting: 15–20 minutes, one
+- **We submit Sat 26 by 16:00**, eight hours before the rules page closes. The AI walkthrough on this code comes after submitting: 15–20 minutes, one
   attempt, camera and mic on. No official page says how soon it opens, so be ready *before* pressing Submit.
 - Solo only, no teams. AI tools allowed (Cursor, Claude Code, Copilot, v0...), but **you must understand every line
   you ship**: the walkthrough checks that the participant built it. Copied or shared code, or someone else taking
   the walkthrough, means disqualification. One account per person.
 - Fresh repo started after the brief unlocked; **commits should be spread across the 5 days**. The repo started
-  Tue 22, and we submit Thu 24, so commit every day we work (Tue, Wed, Thu): small, real commits.
+  Tue 22, so commit on all five days, 22 to 26 December: small, real commits, never backdated.
 - Links lock once you submit. If they can't open the repo or live link, you get one chance to fix and resubmit.
 - The live link must work without you and stay up until 31 Jan. The FAQ says "use any free tier listed in the
   brief". The brief names no host (the submit form's example URL is on Vercel). We use Render free, plus Neon and

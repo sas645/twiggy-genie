@@ -1,6 +1,6 @@
 ---
 name: pre-submit
-description: Final audit before submitting on Thu 24 Dec. Checks tests, the live link, docs and secrets, and reports pass or fail. Fixes nothing without asking.
+description: Final audit before submitting on Sat 26 Dec. Checks tests, the live link, docs and secrets, and reports pass or fail. Fixes nothing without asking.
 disable-model-invocation: true
 argument-hint: "[live URL]"
 ---

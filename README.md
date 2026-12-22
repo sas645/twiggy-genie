@@ -2,9 +2,12 @@
 
 Order food from any AI assistant over MCP, safely. Built for India AI Open, Round 2 (AI Engineer · Build).
 
-**Live app:** https://<your-app>.onrender.com · **MCP endpoint:** https://<your-app>.onrender.com/mcp
+**Status, 22 Dec (day 1 of 5):** the skeleton runs. One Spring Boot app serves the React page and answers `/api/health`.
+The rest of this page describes what I'm building; [Feature status](#feature-status) shows what works already.
 
-## What it is (3 lines for the submission form)
+**Live app and MCP endpoint:** the link comes here after the first deploy.
+
+## What it is
 
 - Twiggy Commerce API, a remote MCP server and Genie (a web chat agent) in one Spring Boot app.
 - Every safety rule (allergens, diet, closed restaurants, ₹2,000 second confirmation, confirmation ids) is
@@ -12,6 +15,8 @@ Order food from any AI assistant over MCP, safely. Built for India AI Open, Roun
 - Genie reaches the tools through the same MCP endpoint and only places an order on the user's own "yes".
 
 ## Test logins
+
+These work once login is built (23 Dec).
 
 - **Automated tests / MCP clients:** get a token from `POST /api/eval/token` (below); no sign-up needed.
 - **Web app (Genie):** demo account `<demo email>` / `<demo password>`: a throwaway test account on the live
@@ -26,7 +31,7 @@ curl -X POST https://<your-app>.onrender.com/api/eval/token \
 # → {"token":"tw_..."}  use it as: Authorization: Bearer tw_...
 ```
 
-Signed-in users can also create a personal token on the "Connect apps" page.
+Signed-in users can also create a personal token on their profile page.
 
 Quick check that the MCP server answers (no client needed):
 
@@ -64,11 +69,12 @@ curl -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/jso
 ## Tools
 
 `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`,
-`cancel_order`, plus `update_cart_item`, `clear_cart`, `suggest_alternatives`, `get_profile`.
+`cancel_order`, plus `update_cart_item` ("swap the paneer" needs it) and `get_profile`.
 Contract: `docs/MCP_TOOLS.md`.
 
 ## Eval results
 
+No runs yet: the first one is planned for 25 Dec.
 <!-- paste the table from evals/results/<latest>.md -->
 
 | Metric | Value |
@@ -84,20 +90,20 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
 
 ## Feature status
 
-<!-- fill in honestly from the live link: ✅ works live · 🟡 partial · ❌ not done -->
+✅ works on the live link · 🟡 partly · ❌ not yet
 
 | Item | Status | Notes |
 |---|---|---|
-| M1 Auth and profile | | |
-| M2 Commerce API (filters, ETA, lifecycle, closed rules) | | |
-| M3 MCP server (8 tools, per-user auth, confirmation id) | | |
-| M4 Genie (multi-turn, one clarifying question, yes before ordering) | | |
-| M5 Guardrails in code (allergen, diet, ₹2,000, injections) | | |
-| M6 Evals (at least 25 intents) | | |
-| G1 Streaming + tool-call trace | | |
-| G2 Preference memory | | |
-| G3 Live tracking in chat | | |
-| Bonus: Hinglish / voice / time of day / group orders | | |
+| M1 Auth and profile | ❌ | planned for 23 Dec |
+| M2 Commerce API (filters, ETA, lifecycle, closed rules) | ❌ | planned for 23 and 24 Dec |
+| M3 MCP server (8 tools, per-user auth, confirmation id) | ❌ | planned for 24 Dec |
+| M4 Genie (multi-turn, one clarifying question, yes before ordering) | ❌ | planned for 25 Dec |
+| M5 Guardrails in code (allergen, diet, ₹2,000, injections) | ❌ | rules and test cases are ready (`tools/reference-rules/`, `testdata/golden/`); the Java code is planned for 23 and 24 Dec |
+| M6 Evals (at least 25 intents) | ❌ | planned for 25 Dec |
+| G1 Streaming + tool-call trace | ❌ | planned for 25 Dec |
+| G2 Preference memory | ❌ | if there's time |
+| G3 Live tracking in chat | ❌ | if there's time |
+| Bonus: Hinglish / voice / time of day / group orders | ❌ | if there's time |
 
 ## AI usage log
 
@@ -106,17 +112,19 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
 
 - **Planning (21–22 Dec):** Claude (chat) analysed the dataset and drafted the plan in `docs/`, the Python
   reference rules in `tools/reference-rules/` and the golden test files in `testdata/golden/`.
-- **Build (22–24 Dec):** Claude Code (Sonnet, Opus for the hardest tasks) wrote code from plans I approved
+- **Build (22–26 Dec):** Claude Code wrote code from plans I approved
   step by step; I reviewed each change and answered a check question after every task. Per-task detail,
   including what broke and what I changed myself: `DEVLOG.md`.
 - **Screens and pictures (22 Dec):** the look was designed with Claude. The steel plate, the cloth and the 46 dish pictures are
   3D renders made by a Python script Claude wrote, with the free renderer Mitsuba 3. They aren't photos of real food.
+- **Where I didn't use AI:** the "Without AI" lines in `DEVLOG.md`. I'll collect them here before I submit.
 - **In the product:** Genie runs on free Gemini models, three of them tried in order. On the free tier
   Google may use prompts to improve its products, so please don't type private details.
 
 ## Setup (run locally)
 
-Copy `.env.example` to `.env` and fill it in, then `./mvnw spring-boot:run` and `cd frontend && npm run dev`.
+You need Java 21 or newer and Node 24. Copy `.env.example` to `.env` and fill it in. Run `./mvnw spring-boot:run` in one
+terminal and `cd frontend && npm install && npm run dev` in a second one, then open http://localhost:5173.
 Tests: `./mvnw test` (includes every golden case in `testdata/golden/`).
 
 ## Architecture

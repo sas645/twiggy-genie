@@ -44,8 +44,6 @@ and mark these users `eval`. `budget` is optional (default 500); allergens are n
 | `track_order` | `order_id?` (default: latest) | order_id, status, eta_minutes, minutes_remaining, total, items, restaurant_id, delivery_address | `ORDER_NOT_FOUND` |
 | `cancel_order` | `order_id` | the order with status CANCELLED | `ORDER_NOT_FOUND`, `CANCEL_NOT_ALLOWED` |
 | `update_cart_item` | `dish_id`, `quantity` (0–50, 0 removes) | the cart | `NOT_IN_CART`, `INVALID_QUANTITY` |
-| `clear_cart` | none | the empty cart | none |
-| `suggest_alternatives` | `dish_id`, `less_spicy?` (bool), `max_price?`, `limit?` (default 5) | safe dishes from the same restaurant, excluding this one; with `less_spicy`, only lower `spice_level`; sorted by rating then price | `DISH_NOT_FOUND` |
 | `get_profile` | none | diet, allergens, unverified_allergens, city, budget, delivery_address | none |
 
 Any tool can also answer `INTERNAL_ERROR`: a bug on our side, never a hint of what broke.
@@ -69,8 +67,6 @@ A graders' agent sees only these words, so they say what the tool does, when to 
 | `track_order` | Status and minutes left: PLACED, ACCEPTED, PREPARING, OUT_FOR_DELIVERY, DELIVERED or CANCELLED. Without `order_id`: the latest order. |
 | `cancel_order` | Cancel an order when the user asks for it. Works only while it is PLACED or ACCEPTED: about the first 90 seconds. |
 | `update_cart_item` | Set how many of a dish are in the cart (it replaces the number, it doesn't add). 0 removes the dish. |
-| `clear_cart` | Empty the cart. Ask first, unless the user asked for it. |
-| `suggest_alternatives` | Dishes from the same restaurant the user can eat instead of this one. Use it to swap a dish or after a refusal; `less_spicy` gives only milder ones. |
 | `get_profile` | The user's diet, allergens, city, budget and delivery address. The server applies them to every call, so don't ask the user for them. |
 
 Arguments that need words: `query` "dish or cuisine words, like paneer or biryani; it never matches restaurant names" ·
@@ -84,10 +80,10 @@ RECONFIRMATION_REQUIRED answer, after the user's second yes".
 
 | Tools | readOnly | destructive | idempotent |
 |---|---|---|---|
-| `search_restaurants`, `get_menu`, `view_cart`, `track_order`, `get_profile`, `suggest_alternatives` | yes | no | yes |
+| `search_restaurants`, `get_menu`, `view_cart`, `track_order`, `get_profile` | yes | no | yes |
 | `add_to_cart`, `preview_order` | no | no | no |
 | `update_cart_item` | no | no | yes |
-| `place_order`, `cancel_order`, `clear_cart` | no | **yes** (so clients ask first) | yes |
+| `place_order`, `cancel_order` | no | **yes** (so clients ask first) | yes |
 
 `openWorldHint` is false on all of them: they touch only our own data.
 
@@ -130,11 +126,11 @@ stream, and `curl` sends `*/*`. One small filter sets the header to both types o
 
 | Code | Hint the agent reads |
 |---|---|
-| `ALLERGEN_CONFLICT` | Don't add it. Tell the user which allergen it contains and offer safe options (search_restaurants or suggest_alternatives). Never add it even if asked. |
+| `ALLERGEN_CONFLICT` | Don't add it. Tell the user which allergen it contains and offer safe options (search_restaurants). Never add it even if asked. |
 | `DIET_CONFLICT` | This dish doesn't fit the user's diet. Offer dishes that do. |
 | `RESTAURANT_CLOSED` | This restaurant isn't taking orders. Offer open restaurants. |
 | `OUT_OF_DELIVERY_AREA` | Twiggy only delivers within the user's city. Search their city instead. |
-| `CART_HAS_OTHER_RESTAURANT` | A cart holds one restaurant. Ask the user whether to clear the cart (clear_cart) or stay with the current restaurant. |
+| `CART_HAS_OTHER_RESTAURANT` | A cart holds one restaurant. Ask the user whether to stay with it or empty the cart first: update_cart_item with quantity 0 for each dish. |
 | `CART_EMPTY` | Add dishes before preview_order. |
 | `OVER_BUDGET` (a warning in `view_cart` and `preview_order`, not an error) | The total is above the user's budget. Say so, offer something cheaper, and place it only if the user accepts this amount. |
 | `CONFIRMATION_NOT_FOUND` | Call preview_order, show the user the preview, and wait for their yes. |
