@@ -1,0 +1,3 @@
+# Unix line endings everywhere: with Windows ones, mvnw fails inside Docker
+* text=auto eol=lf
+*.cmd text eol=crlf

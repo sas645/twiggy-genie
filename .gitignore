@@ -11,6 +11,7 @@ __pycache__/
 .pytest_cache/
 evals/results/*.tmp
 .claude/settings.local.json
+.claude/launch.json
 .mcp.json
 
 # personal notes and interview prep (kept on this machine only)
