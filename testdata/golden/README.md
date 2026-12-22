@@ -44,4 +44,5 @@ API in your IDE; the shape of the test stays the same.
 `["place_order", "A", {"confirmation": "p1", "save_token_as": "t1"}, "RECONFIRMATION_REQUIRED"]` means: as user
 A, call place_order with the confirmation id saved earlier as `p1`; expect error code `RECONFIRMATION_REQUIRED`;
 save the returned `reconfirmation_token` as `t1`. `"OK"` means success, and an optional 5th element lists
-fields to check (`{"status": "PLACED"}`). `advance_clock` moves the test clock forward.
+fields to check (`{"status": "PLACED"}`). `advance_clock` moves the test clock forward. `same_order_as` checks that the `CONFIRMATION_USED`
+error names the order saved earlier.

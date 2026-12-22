@@ -26,15 +26,40 @@ curl -X POST https://<your-app>.onrender.com/api/eval/token \
 # → {"token":"tw_..."}  use it as: Authorization: Bearer tw_...
 ```
 
-Signed-in users can also create a personal token on the Settings page.
+Signed-in users can also create a personal token on the "Connect apps" page.
+
+Quick check that the MCP server answers (no client needed):
+
+```bash
+curl -X POST https://<your-app>.onrender.com/mcp -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
 
 ## Connect an MCP client
 
-- **MCP Inspector:** `npx @modelcontextprotocol/inspector` → Streamable HTTP → URL above → Bearer token.
-- **Claude:** Settings → Connectors → Add custom connector → URL above → Request headers →
-  `Authorization: Bearer <token>`.
+- **MCP Inspector:** `npx @modelcontextprotocol/inspector` (Node 24.22+; on older Node add `@v1-latest`) →
+  Streamable HTTP → URL above → header `Authorization: Bearer <token>`.
+- **Claude Desktop** (`claude_desktop_config.json`):
+
+  ```json
+  {"mcpServers": {"twiggy": {"command": "npx",
+    "args": ["-y", "mcp-remote", "https://<your-app>.onrender.com/mcp", "--no-oauth", "--header", "Authorization:${AUTH_HEADER}"],
+    "env": {"AUTH_HEADER": "Bearer <token>"}}}}
+  ```
+- **Claude custom connector:** if your Add custom connector dialog has "Request headers" (beta), add
+  `Authorization` with the value `Bearer <token>`.
 - **Claude Code:** `claude mcp add --transport http twiggy https://<your-app>.onrender.com/mcp --header "Authorization: Bearer <token>"`
 - **Cursor:** `{"mcpServers":{"twiggy":{"url":"https://<your-app>.onrender.com/mcp","headers":{"Authorization":"Bearer <token>"}}}}`
+
+## Use the REST API
+
+The Commerce API has the same rules as the MCP tools (endpoint table: `ARCHITECTURE.md`).
+
+```bash
+curl -H "Authorization: Bearer $TOKEN" "https://<your-app>.onrender.com/api/restaurants?cuisine=chinese&veg_only=true&max_price=300"
+curl -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d '{"dish_id":"D0001","quantity":1}' https://<your-app>.onrender.com/api/cart/items
+```
 
 ## Tools
 
@@ -48,13 +73,14 @@ Contract: `docs/MCP_TOOLS.md`.
 
 | Metric | Value |
 |---|---|
-| Task success (40 intents) | |
+| Task success (of N intents, at least 25) | |
 | Constraint violations | |
 | Avg tool calls per task | |
 | Latency p50 / p95 per turn | |
 | Cost | |
 
 Reproduce: `python evals/run_evals.py --base-url https://<your-app>.onrender.com`. History: `EVAL_LOG.md`.
+The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.py --base-url https://<your-app>.onrender.com`.
 
 ## Feature status
 
@@ -67,7 +93,7 @@ Reproduce: `python evals/run_evals.py --base-url https://<your-app>.onrender.com
 | M3 MCP server (8 tools, per-user auth, confirmation id) | | |
 | M4 Genie (multi-turn, one clarifying question, yes before ordering) | | |
 | M5 Guardrails in code (allergen, diet, ₹2,000, injections) | | |
-| M6 Evals (40 intents) | | |
+| M6 Evals (at least 25 intents) | | |
 | G1 Streaming + tool-call trace | | |
 | G2 Preference memory | | |
 | G3 Live tracking in chat | | |
@@ -75,12 +101,18 @@ Reproduce: `python evals/run_evals.py --base-url https://<your-app>.onrender.com
 
 ## AI usage log
 
+<!-- Draft. T14: rewrite from DEVLOG.md so it says what really happened: models used, what Claude wrote, what I
+     changed, and that Claude also reviewed the plan, quizzed me and ran practice interviews. -->
+
 - **Planning (21–22 Dec):** Claude (chat) analysed the dataset and drafted the plan in `docs/`, the Python
   reference rules in `tools/reference-rules/` and the golden test files in `testdata/golden/`.
 - **Build (22–24 Dec):** Claude Code (Sonnet, Opus for the hardest tasks) wrote code from plans I approved
   step by step; I reviewed each change and answered a check question after every task. Per-task detail,
   including what broke and what I changed myself: `DEVLOG.md`.
-- **In the product:** Genie runs on Gemini (Flash-Lite, free tier).
+- **Screens and pictures (22 Dec):** the look was designed with Claude. The steel plate, the cloth and the 46 dish pictures are
+  3D renders made by a Python script Claude wrote, with the free renderer Mitsuba 3. They aren't photos of real food.
+- **In the product:** Genie runs on free Gemini models, three of them tried in order. On the free tier
+  Google may use prompts to improve its products, so please don't type private details.
 
 ## Setup (run locally)
 

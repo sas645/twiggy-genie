@@ -1,5 +1,5 @@
 {
- "_about": "Each step: [op, user, args, expected_code, optional field checks]. Ids and tokens are random: 'save_as' / 'save_order_as' / 'save_token_as' store what a step returned and later steps refer to it. Run with a controllable clock. Confirmation ids live 300 s, are bound to the user and a hash of (restaurant, items, quantities, prices, address), and are single-use; a replay returns the same order with already_placed=true. Totals strictly above 2000 need a second place_order call carrying the reconfirmation_token that only the first call returns. The simulator runs at 10x.",
+ "_about": "Each step: [op, user, args, expected_code, optional field checks]. Ids and tokens are random: 'save_as' / 'save_order_as' / 'save_token_as' store what a step returned and later steps refer to it. Run with a controllable clock. Confirmation ids live 300 s, are bound to the user and a hash of (restaurant, items, quantities, prices, address), and are single-use: a used id answers CONFIRMATION_USED, and 'same_order_as' checks that the error names the order it placed. Totals strictly above 2000 need a second place_order call carrying the reconfirmation_token that only the first call returns. After 90 real seconds the simulator runs at 10x.",
  "cases": [
   {
    "name": "happy path",
@@ -37,8 +37,7 @@
      },
      "OK",
      {
-      "status": "PLACED",
-      "already_placed": false
+      "status": "PLACED"
      }
     ]
    ]
@@ -216,7 +215,7 @@
    ]
   },
   {
-   "name": "replay returns the same order",
+   "name": "a used confirmation id is refused and names its order",
    "users": {
     "A": [
      "veg",
@@ -259,10 +258,7 @@
       "confirmation": "p1",
       "same_order_as": "o1"
      },
-     "OK",
-     {
-      "already_placed": true
-     }
+     "CONFIRMATION_USED"
     ]
    ]
   },
@@ -585,7 +581,7 @@
      "advance_clock",
      null,
      {
-      "seconds": 5
+      "seconds": 89
      },
      "OK"
     ],
@@ -641,7 +637,7 @@
      "advance_clock",
      null,
      {
-      "seconds": 20
+      "seconds": 90
      },
      "OK"
     ],
@@ -699,7 +695,7 @@
      "advance_clock",
      null,
      {
-      "seconds": 9
+      "seconds": 90
      },
      "OK"
     ],

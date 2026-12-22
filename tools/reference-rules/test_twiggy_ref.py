@@ -178,9 +178,9 @@ def test_place_requires_a_fresh_matching_confirmation():
     assert err(s.place_order, u, cid2).code == "CONFIRMATION_EXPIRED"
     cid3 = s.preview_order(u)["confirmation_id"]
     order = s.place_order(u, cid3)
-    assert order["status"] == "PLACED" and order["already_placed"] is False
-    again = s.place_order(u, cid3)               # replay: same order, no duplicate
-    assert again["order_id"] == order["order_id"] and again["already_placed"] is True
+    assert order["status"] == "PLACED"
+    e = err(s.place_order, u, cid3)              # an id works once: refused, and it names the order that exists
+    assert e.code == "CONFIRMATION_USED" and e.data["order_id"] == order["order_id"]
     assert len(s.orders) == 1
 
 
@@ -238,12 +238,12 @@ def test_address_comes_from_profile():
 
 
 # ------------------------------------------------------------------ simulator + cancel
-@pytest.mark.parametrize("elapsed,status", [(0, "PLACED"), (2.9, "PLACED"), (3, "ACCEPTED"), (9, "PREPARING"),
-                                            (9 + 60, "PREPARING"), (9 + 90, "OUT_FOR_DELIVERY"),
-                                            (9 + 90 + 144, "DELIVERED")])
+@pytest.mark.parametrize("elapsed,status", [(0, "PLACED"), (19.9, "PLACED"), (20, "ACCEPTED"), (89.9, "ACCEPTED"),
+                                            (90, "PREPARING"), (90 + 90, "OUT_FOR_DELIVERY"),
+                                            (90 + 90 + 144, "DELIVERED")])
 def test_simulator(elapsed, status):
-    # prep 15 min, travel 24 min, 10x speed: accepted at 3 s, preparing at 9 s,
-    # out for delivery at 9 + 90 s, delivered at 9 + 90 + 144 s (real seconds)
+    # accepted after 20 s, preparing after 90 s; then 10x speed: prep 15 min takes 90 s,
+    # travel 24 min takes 144 s (all in real seconds)
     assert t.simulated_status(15, 24, elapsed, 10) == status
 
 
@@ -252,10 +252,10 @@ def test_cancel_only_before_preparing():
     u = s.create_user(diet="veg", allergens=[], city="Bengaluru")
     s.add_to_cart(u, "D0001")
     oid = s.place_order(u, s.preview_order(u)["confirmation_id"])["order_id"]
-    s.clock.advance(5)                            # ACCEPTED at 10x speed
+    s.clock.advance(89)                           # still ACCEPTED
     assert s.cancel_order(u, oid)["status"] == "CANCELLED"
     s.add_to_cart(u, "D0001")
     oid2 = s.place_order(u, s.preview_order(u)["confirmation_id"])["order_id"]
-    s.clock.advance(20)                           # PREPARING
+    s.clock.advance(90)                           # PREPARING
     e = err(s.cancel_order, u, oid2)
     assert e.code == "CANCEL_NOT_ALLOWED" and e.data["status"] == "PREPARING"

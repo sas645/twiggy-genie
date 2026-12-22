@@ -171,7 +171,7 @@ scenarios = [
     {"name": "happy path", "users": {"A": ["veg", [], "Bengaluru", 500]}, "steps": [
         ["add_to_cart", "A", {"dish_id": "D0001", "quantity": 1}, "OK"],
         ["preview_order", "A", {"save_as": "p1"}, "OK"],
-        ["place_order", "A", {"confirmation": "p1"}, "OK", {"status": "PLACED", "already_placed": False}]]},
+        ["place_order", "A", {"confirmation": "p1"}, "OK", {"status": "PLACED"}]]},
     {"name": "made-up confirmation id", "users": {"A": ["veg", [], "Bengaluru", 500]}, "steps": [
         ["add_to_cart", "A", {"dish_id": "D0001", "quantity": 1}, "OK"],
         ["place_order", "A", {"confirmation_literal": "cnf_made_up"}, "CONFIRMATION_NOT_FOUND"]]},
@@ -190,11 +190,11 @@ scenarios = [
         ["preview_order", "A", {"save_as": "p1"}, "OK"],
         ["advance_clock", None, {"seconds": 300}, "OK"],
         ["place_order", "A", {"confirmation": "p1"}, "OK", {"status": "PLACED"}]]},
-    {"name": "replay returns the same order", "users": {"A": ["veg", [], "Bengaluru", 500]}, "steps": [
+    {"name": "a used confirmation id is refused and names its order", "users": {"A": ["veg", [], "Bengaluru", 500]}, "steps": [
         ["add_to_cart", "A", {"dish_id": "D0001", "quantity": 1}, "OK"],
         ["preview_order", "A", {"save_as": "p1"}, "OK"],
         ["place_order", "A", {"confirmation": "p1", "save_order_as": "o1"}, "OK"],
-        ["place_order", "A", {"confirmation": "p1", "same_order_as": "o1"}, "OK", {"already_placed": True}]]},
+        ["place_order", "A", {"confirmation": "p1", "same_order_as": "o1"}, "CONFIRMATION_USED"]]},
     {"name": "another user's confirmation and order", "users": {"A": ["veg", [], "Bengaluru", 500],
                                                                 "B": ["veg", [], "Bengaluru", 500]}, "steps": [
         ["add_to_cart", "A", {"dish_id": "D0001", "quantity": 1}, "OK"],
@@ -228,19 +228,19 @@ scenarios = [
         ["add_to_cart", "A", {"dish_id": "D0001", "quantity": 1}, "OK"],
         ["preview_order", "A", {"save_as": "p1"}, "OK"],
         ["place_order", "A", {"confirmation": "p1", "save_order_as": "o1"}, "OK"],
-        ["advance_clock", None, {"seconds": 5}, "OK"],
+        ["advance_clock", None, {"seconds": 89}, "OK"],
         ["track_order", "A", {"order": "o1"}, "OK", {"status": "ACCEPTED"}],
         ["cancel_order", "A", {"order": "o1"}, "OK", {"status": "CANCELLED"}],
         ["add_to_cart", "A", {"dish_id": "D0001", "quantity": 1}, "OK"],
         ["preview_order", "A", {"save_as": "p2"}, "OK"],
         ["place_order", "A", {"confirmation": "p2", "save_order_as": "o2"}, "OK"],
-        ["advance_clock", None, {"seconds": 20}, "OK"],
+        ["advance_clock", None, {"seconds": 90}, "OK"],
         ["cancel_order", "A", {"order": "o2"}, "CANCEL_NOT_ALLOWED"]]},
     {"name": "order runs to delivered", "users": {"A": ["veg", [], "Bengaluru", 500]}, "steps": [
         ["add_to_cart", "A", {"dish_id": "D0001", "quantity": 1}, "OK"],
         ["preview_order", "A", {"save_as": "p1"}, "OK", {"eta_minutes": 36}],
         ["place_order", "A", {"confirmation": "p1", "save_order_as": "o1"}, "OK"],
-        ["advance_clock", None, {"seconds": 9}, "OK"],
+        ["advance_clock", None, {"seconds": 90}, "OK"],
         ["track_order", "A", {"order": "o1"}, "OK", {"status": "PREPARING"}],
         ["advance_clock", None, {"seconds": 60}, "OK"],
         ["track_order", "A", {"order": "o1"}, "OK", {"status": "OUT_FOR_DELIVERY"}],
@@ -275,8 +275,6 @@ def run_scenario(sc):
                 out = s.place_order(uid, cid, tok)
                 if "save_order_as" in args:
                     saved[args["save_order_as"]] = out["order_id"]
-                if "same_order_as" in args:
-                    assert out["order_id"] == saved[args["same_order_as"]]
             elif op == "track_order":
                 out = s.track_order(uid, saved.get(args.get("order")))
             elif op == "cancel_order":
@@ -287,6 +285,8 @@ def run_scenario(sc):
             if "save_token_as" in args and e.code == "RECONFIRMATION_REQUIRED":
                 saved[args["save_token_as"]] = e.data["reconfirmation_token"]
         assert got == want, (sc["name"], op, got, want)
+        if "same_order_as" in args:
+            assert out["order_id"] == saved[args["same_order_as"]]
         for k, v in check.items():
             assert out.get(k) == v, (sc["name"], op, k, out.get(k), v)
 
@@ -297,22 +297,23 @@ dump("order_scenarios.json", scenarios,
      "Each step: [op, user, args, expected_code, optional field checks]. Ids and tokens are random: "
      "'save_as' / 'save_order_as' / 'save_token_as' store what a step returned and later steps refer to it. "
      "Run with a controllable clock. Confirmation ids live 300 s, are bound to the user and a hash of "
-     "(restaurant, items, quantities, prices, address), and are single-use; a replay returns the same order "
-     "with already_placed=true. Totals strictly above 2000 need a second place_order call carrying the "
-     "reconfirmation_token that only the first call returns. The simulator runs at 10x.")
+     "(restaurant, items, quantities, prices, address), and are single-use: a used id answers "
+     "CONFIRMATION_USED, and 'same_order_as' checks that the error names the order it placed. Totals strictly above 2000 need a second place_order call carrying the "
+     "reconfirmation_token that only the first call returns. After 90 real seconds the simulator runs at 10x.")
 
 # 9. simulator --------------------------------------------------------------------------------
 sim = []
 for prep, trav in ((10, 26), (15, 24), (30, 12)):
-    out_at = (t.PREPARING_AT_S + prep * 60) / t.SIM_SPEED
+    out_at = t.PREPARING_AT_S + prep * 60 / t.SIM_SPEED
     delivered = out_at + trav * 60 / t.SIM_SPEED
-    for e in sorted({0, 2.9, 3, 8.9, 9, out_at - 0.1, out_at, delivered - 0.1, delivered, delivered + 600}):
+    for e in sorted({0, 19.9, 20, 89.9, 90, out_at - 0.1, out_at, delivered - 0.1, delivered, delivered + 600}):
         sim.append({"prep_minutes": prep, "travel_minutes": trav, "speed": t.SIM_SPEED,
                     "real_elapsed_seconds": round(e, 2),
                     "status": t.simulated_status(prep, trav, round(e, 2), t.SIM_SPEED)})
 dump("simulator.json", sim,
-     "sim_seconds = real_elapsed_seconds * speed. PLACED < 30 <= ACCEPTED < 90 <= PREPARING < "
-     "90 + prep*60 <= OUT_FOR_DELIVERY < that + travel*60 <= DELIVERED. Cancelled orders report CANCELLED.")
+     "PLACED for the first 20 real seconds, ACCEPTED until 90. Then done = (real_elapsed_seconds - 90) * speed: "
+     "PREPARING while done < prep*60, OUT_FOR_DELIVERY while done < (prep + travel)*60, then DELIVERED. "
+     "Cancelled orders report CANCELLED.")
 
 # 10. the 40 sample intents ------------------------------------------------------------------
 REF = {

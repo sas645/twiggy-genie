@@ -1,5 +1,5 @@
 {
- "_about": "sim_seconds = real_elapsed_seconds * speed. PLACED < 30 <= ACCEPTED < 90 <= PREPARING < 90 + prep*60 <= OUT_FOR_DELIVERY < that + travel*60 <= DELIVERED. Cancelled orders report CANCELLED.",
+ "_about": "PLACED for the first 20 real seconds, ACCEPTED until 90. Then done = (real_elapsed_seconds - 90) * speed: PREPARING while done < prep*60, OUT_FOR_DELIVERY while done < (prep + travel)*60, then DELIVERED. Cancelled orders report CANCELLED.",
  "cases": [
   {
    "prep_minutes": 10,
@@ -12,63 +12,63 @@
    "prep_minutes": 10,
    "travel_minutes": 26,
    "speed": 10,
-   "real_elapsed_seconds": 2.9,
+   "real_elapsed_seconds": 19.9,
    "status": "PLACED"
   },
   {
    "prep_minutes": 10,
    "travel_minutes": 26,
    "speed": 10,
-   "real_elapsed_seconds": 3,
+   "real_elapsed_seconds": 20,
    "status": "ACCEPTED"
   },
   {
    "prep_minutes": 10,
    "travel_minutes": 26,
    "speed": 10,
-   "real_elapsed_seconds": 8.9,
+   "real_elapsed_seconds": 89.9,
    "status": "ACCEPTED"
   },
   {
    "prep_minutes": 10,
    "travel_minutes": 26,
    "speed": 10,
-   "real_elapsed_seconds": 9,
+   "real_elapsed_seconds": 90,
    "status": "PREPARING"
   },
   {
    "prep_minutes": 10,
    "travel_minutes": 26,
    "speed": 10,
-   "real_elapsed_seconds": 68.9,
+   "real_elapsed_seconds": 149.9,
    "status": "PREPARING"
   },
   {
    "prep_minutes": 10,
    "travel_minutes": 26,
    "speed": 10,
-   "real_elapsed_seconds": 69.0,
+   "real_elapsed_seconds": 150.0,
    "status": "OUT_FOR_DELIVERY"
   },
   {
    "prep_minutes": 10,
    "travel_minutes": 26,
    "speed": 10,
-   "real_elapsed_seconds": 224.9,
+   "real_elapsed_seconds": 305.9,
    "status": "OUT_FOR_DELIVERY"
   },
   {
    "prep_minutes": 10,
    "travel_minutes": 26,
    "speed": 10,
-   "real_elapsed_seconds": 225.0,
+   "real_elapsed_seconds": 306.0,
    "status": "DELIVERED"
   },
   {
    "prep_minutes": 10,
    "travel_minutes": 26,
    "speed": 10,
-   "real_elapsed_seconds": 825.0,
+   "real_elapsed_seconds": 906.0,
    "status": "DELIVERED"
   },
   {
@@ -82,63 +82,63 @@
    "prep_minutes": 15,
    "travel_minutes": 24,
    "speed": 10,
-   "real_elapsed_seconds": 2.9,
+   "real_elapsed_seconds": 19.9,
    "status": "PLACED"
   },
   {
    "prep_minutes": 15,
    "travel_minutes": 24,
    "speed": 10,
-   "real_elapsed_seconds": 3,
+   "real_elapsed_seconds": 20,
    "status": "ACCEPTED"
   },
   {
    "prep_minutes": 15,
    "travel_minutes": 24,
    "speed": 10,
-   "real_elapsed_seconds": 8.9,
+   "real_elapsed_seconds": 89.9,
    "status": "ACCEPTED"
   },
   {
    "prep_minutes": 15,
    "travel_minutes": 24,
    "speed": 10,
-   "real_elapsed_seconds": 9,
+   "real_elapsed_seconds": 90,
    "status": "PREPARING"
   },
   {
    "prep_minutes": 15,
    "travel_minutes": 24,
    "speed": 10,
-   "real_elapsed_seconds": 98.9,
+   "real_elapsed_seconds": 179.9,
    "status": "PREPARING"
   },
   {
    "prep_minutes": 15,
    "travel_minutes": 24,
    "speed": 10,
-   "real_elapsed_seconds": 99.0,
+   "real_elapsed_seconds": 180.0,
    "status": "OUT_FOR_DELIVERY"
   },
   {
    "prep_minutes": 15,
    "travel_minutes": 24,
    "speed": 10,
-   "real_elapsed_seconds": 242.9,
+   "real_elapsed_seconds": 323.9,
    "status": "OUT_FOR_DELIVERY"
   },
   {
    "prep_minutes": 15,
    "travel_minutes": 24,
    "speed": 10,
-   "real_elapsed_seconds": 243.0,
+   "real_elapsed_seconds": 324.0,
    "status": "DELIVERED"
   },
   {
    "prep_minutes": 15,
    "travel_minutes": 24,
    "speed": 10,
-   "real_elapsed_seconds": 843.0,
+   "real_elapsed_seconds": 924.0,
    "status": "DELIVERED"
   },
   {
@@ -152,63 +152,63 @@
    "prep_minutes": 30,
    "travel_minutes": 12,
    "speed": 10,
-   "real_elapsed_seconds": 2.9,
+   "real_elapsed_seconds": 19.9,
    "status": "PLACED"
   },
   {
    "prep_minutes": 30,
    "travel_minutes": 12,
    "speed": 10,
-   "real_elapsed_seconds": 3,
+   "real_elapsed_seconds": 20,
    "status": "ACCEPTED"
   },
   {
    "prep_minutes": 30,
    "travel_minutes": 12,
    "speed": 10,
-   "real_elapsed_seconds": 8.9,
+   "real_elapsed_seconds": 89.9,
    "status": "ACCEPTED"
   },
   {
    "prep_minutes": 30,
    "travel_minutes": 12,
    "speed": 10,
-   "real_elapsed_seconds": 9,
+   "real_elapsed_seconds": 90,
    "status": "PREPARING"
   },
   {
    "prep_minutes": 30,
    "travel_minutes": 12,
    "speed": 10,
-   "real_elapsed_seconds": 188.9,
+   "real_elapsed_seconds": 269.9,
    "status": "PREPARING"
   },
   {
    "prep_minutes": 30,
    "travel_minutes": 12,
    "speed": 10,
-   "real_elapsed_seconds": 189.0,
+   "real_elapsed_seconds": 270.0,
    "status": "OUT_FOR_DELIVERY"
   },
   {
    "prep_minutes": 30,
    "travel_minutes": 12,
    "speed": 10,
-   "real_elapsed_seconds": 260.9,
+   "real_elapsed_seconds": 341.9,
    "status": "OUT_FOR_DELIVERY"
   },
   {
    "prep_minutes": 30,
    "travel_minutes": 12,
    "speed": 10,
-   "real_elapsed_seconds": 261.0,
+   "real_elapsed_seconds": 342.0,
    "status": "DELIVERED"
   },
   {
    "prep_minutes": 30,
    "travel_minutes": 12,
    "speed": 10,
-   "real_elapsed_seconds": 861.0,
+   "real_elapsed_seconds": 942.0,
    "status": "DELIVERED"
   }
  ]

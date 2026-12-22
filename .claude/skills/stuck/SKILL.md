@@ -9,7 +9,7 @@ The problem: $ARGUMENTS
 
 1. Reproduce it with the smallest command (one test class, one curl, one build step). Show only the lines that
    matter.
-2. Explain the error in plain words in at most 2 lines.
+2. Explain the error in plain words: what went wrong and where.
 3. Give up to 3 likely causes, most likely first, each with a one-line check that confirms or rules it out.
    Run the cheap checks.
 4. If a Spring Boot 4.2, Spring AI 2.1 or MCP API is involved, read the official docs page before proposing a

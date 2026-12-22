@@ -29,11 +29,14 @@ Live link
 5. `/api/health` answers 200 within a few seconds. If it takes about a minute, Render was asleep: check the
    cron-job.org job.
 6. `POST /api/eval/token` with `{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}`
-   returns a token.
+   returns a token (HTTP 200, body exactly `{"token": "..."}`).
+6a. With that token, `GET /api/restaurants?veg_only=true&max_price=300` returns filtered results, and
+    `POST /api/cart/items` refuses a dish with peanut: the Commerce API is scored apart from MCP.
+6b. `python evals/mcp_smoke.py --base-url <live URL>` passes every line.
 7. MCP on the live link: ask me to run the MCP Inspector steps from the README with that token and tell you
-   the result: tool names match `docs/MCP_TOOLS.md` exactly, a search returns dishes, a dish with peanut is
+   the result: tool names match `docs/MCP_TOOLS.md` exactly, every tool shows an output schema, a search returns dishes, a dish with peanut is
    refused with `ALLERGEN_CONFLICT`, and `place_order` without a preview fails with `CONFIRMATION_NOT_FOUND`.
-8. The React app loads at `/`, and a brand-new account can sign up. Ask me to repeat 5, 6 and 8 in an
+8. The React app loads at `/`, and a brand-new account can sign up, chat an order into the cart and place it. Ask me to repeat 5, 6 and 8 in an
    incognito window (the submit page checks this).
 
 Docs
@@ -49,5 +52,8 @@ Docs
 
 Then list the failures, most important first, each with the smallest fix. Fix nothing until I say which.
 
-Finally draft the form's "What you built, in 3 lines" (at most 600 characters: what it does, how it's built,
-what I'd do next). The AI interview starts from it, so claim nothing the live link doesn't do.
+Finally draft the form's "What you built, in 3 lines": what it does, how it's built, what I'd do next. The AI
+interview starts from it, so claim nothing the live link doesn't do. The box takes at most 600 characters: save the
+draft as `notes/form.txt`, count it with
+`python -c "print(len(open('notes/form.txt', encoding='utf-8').read().strip()))"`, and shorten it until the count is
+590 or less. Then show it to me with the count.

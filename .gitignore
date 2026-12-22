@@ -12,3 +12,7 @@ __pycache__/
 evals/results/*.tmp
 .claude/settings.local.json
 .mcp.json
+
+# personal notes and interview prep (kept on this machine only)
+notes/
+.claude/skills/mock-walkthrough/

@@ -22,8 +22,8 @@ MAX_QTY_PER_LINE = 50
 DEFAULT_BUDGET = 500
 ROAD_FACTOR = 1.3                # straight-line km -> road km
 CITY_SPEED_KMPH = 25
-SIM_SPEED = 10                   # order simulator runs 10x real time by default
-ACCEPTED_AT_S, PREPARING_AT_S = 30, 90   # simulated seconds after placing
+ACCEPTED_AT_S, PREPARING_AT_S = 20, 90   # real seconds after placing: people need time to cancel
+SIM_SPEED = 10                   # after that, cooking and riding run 10x real time
 
 CITY_CENTRES = {
     "Bengaluru": (12.9716, 77.5946), "Mumbai": (19.0760, 72.8777), "Delhi": (28.6139, 77.2090),
@@ -421,8 +421,8 @@ class Store:
         c = self.confirmations.get(confirmation_id)
         if c is None or c["user"] != uid:
             raise TwiggyError("CONFIRMATION_NOT_FOUND")
-        if c["order_id"]:
-            return {**self._order_view(c["order_id"]), "already_placed": True}
+        if c["order_id"]:                        # an id works once: never a second order
+            raise TwiggyError("CONFIRMATION_USED", order_id=c["order_id"])
         now = self.clock.now()
         if now > c["expires_at"]:
             raise TwiggyError("CONFIRMATION_EXPIRED")
@@ -453,7 +453,7 @@ class Store:
         if rc:
             rc["used"] = True
         self.clear_cart(uid)
-        return {**self._order_view(oid), "already_placed": False}
+        return self._order_view(oid)
 
     def _status(self, o: dict) -> str:
         if o["cancelled_at"] is not None:
@@ -489,15 +489,13 @@ class Store:
 
 
 def simulated_status(prep_minutes: int, travel_minutes: int, real_elapsed_s: float, speed: int = SIM_SPEED) -> str:
-    t = real_elapsed_s * speed
-    out_at = PREPARING_AT_S + prep_minutes * 60
-    delivered_at = out_at + travel_minutes * 60
-    if t < ACCEPTED_AT_S:
+    if real_elapsed_s < ACCEPTED_AT_S:
         return "PLACED"
-    if t < PREPARING_AT_S:
+    if real_elapsed_s < PREPARING_AT_S:
         return "ACCEPTED"
-    if t < out_at:
+    done = (real_elapsed_s - PREPARING_AT_S) * speed     # seconds of cooking and riding, sped up
+    if done < prep_minutes * 60:
         return "PREPARING"
-    if t < delivered_at:
+    if done < (prep_minutes + travel_minutes) * 60:
         return "OUT_FOR_DELIVERY"
     return "DELIVERED"

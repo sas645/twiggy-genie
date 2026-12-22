@@ -14,7 +14,8 @@ Every rule below was implemented in `tools/reference-rules/twiggy_ref.py`, teste
 | `DEFAULT_BUDGET` | 500 | Used when a profile has no budget. |
 | `ROAD_FACTOR` | 1.3 | Straight-line km to road km. |
 | `CITY_SPEED_KMPH` | 25 | Average delivery speed. |
-| `SIM_SPEED` | 10 | The order simulator runs 10× faster than real time. |
+| `ACCEPTED_AT`, `PREPARING_AT` | 20 s, 90 s | Real seconds after placing. An order can be cancelled until it's PREPARING. |
+| `SIM_SPEED` | 10 | After those 90 seconds, cooking and riding run 10× faster than real time. |
 
 ## Profile
 
@@ -133,7 +134,8 @@ Returns `confirmation_id`, `expires_in_seconds: 300`, items, total, `eta_minutes
 `place_order(confirmation_id, reconfirmation_token?)`, checked in this order:
 
 1. Unknown id, or another user's id → `CONFIRMATION_NOT_FOUND`
-2. Already used → return the **same order** with `already_placed: true` (a replay never creates a second order)
+2. Already used → `CONFIRMATION_USED`, with the id of the order it placed in `details.order_id`. An id works once,
+   so a retry or a double click never creates a second order.
 3. Older than 300 s → `CONFIRMATION_EXPIRED`
 4. Cart hash differs from the preview → `CART_CHANGED`
 5. Restaurant closed or a dish now unsafe → `RESTAURANT_CLOSED` / `ALLERGEN_CONFLICT` / `DIET_CONFLICT`
@@ -142,7 +144,8 @@ Returns `confirmation_id`, `expires_in_seconds: 300`, items, total, `eta_minutes
    ever hands out a token, so a high-value order can never be placed in one call.
 7. Total > 2000 with a token that is unknown, used, expired or for another confirmation → `RECONFIRMATION_INVALID`
 8. Place: mark the confirmation used **atomically**
-   (`UPDATE … SET order_id = ? WHERE id = ? AND user_id = ? AND order_id IS NULL`), create the order with an
+   (`UPDATE … SET order_id = ? WHERE id = ? AND user_id = ? AND order_id IS NULL`; if it changes no row, another call
+   was faster: `CONFIRMATION_USED`), create the order with an
    item snapshot (name, unit price, quantity), the profile address, prep and travel minutes, status PLACED;
    then clear the cart.
 
@@ -157,14 +160,19 @@ Status is computed from elapsed time whenever an order is read, so no background
 loses nothing:
 
 ```
-sim_seconds = real_seconds_since_placed * SIM_SPEED
-PLACED            sim < 30
-ACCEPTED          30 <= sim < 90
-PREPARING         90 <= sim < 90 + prep*60
-OUT_FOR_DELIVERY  … < 90 + prep*60 + travel*60
+real = seconds since the order was placed
+PLACED            real < 20
+ACCEPTED          20 <= real < 90
+done = (real - 90) * SIM_SPEED        (seconds of cooking and riding, sped up)
+PREPARING         done < prep*60
+OUT_FOR_DELIVERY  done < (prep + travel)*60
 DELIVERED         after that
 CANCELLED         if cancelled_at is set
 ```
+
+The first 90 seconds run in real time, so that a person has time to press Cancel. A 36-minute order is delivered after
+about 5 real minutes. `minutes_remaining` in `track_order` is the full ETA until the kitchen starts, then
+`ceil(prep + travel - done/60)`; it is 0 once the order is delivered or cancelled.
 
 `cancel_order` works only while PLACED or ACCEPTED, else `CANCEL_NOT_ALLOWED` with the current status.
 `track_order` without an id returns the user's latest order. Fixture: `simulator.json`.
