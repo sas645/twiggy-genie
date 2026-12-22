@@ -31,7 +31,7 @@ commits on the day the work is done, never with a changed date.
 
 ## Tue 22: go live
 
-- [ ] **T00 Skeleton and live URL** (1.25 h)
+- [x] **T00 Skeleton and live URL** (1.25 h)
   Spring Boot 4.2 + Maven + Java 21 in the repo root; React + Vite + MUI in `frontend/`; the Dockerfile from
   `docs/HOSTING_FREE.md`; `GET /api/health` → `{"status":"ok"}` (no database). Add `.gitattributes` with
   `mvnw text eol=lf`: with Windows line endings the script fails inside Docker. The route that serves React for unknown
@@ -40,6 +40,8 @@ commits on the day the work is done, never with a changed date.
   `docs/**` and `*.md`); set up the cron-job.org keep-alive.
   *Done when:* the live URL answers `/api/health` and serves the React page, and the start-up time from Render's log is
   in DEVLOG. Every redeploy and wake-up costs that time. Over 90 s: plan B in `docs/HOSTING_FREE.md`.
+  *Live since 22 Dec, 23:22:* https://twiggy-genie-2jst.onrender.com. Still open: allow Render's GitHub app on
+  `twiggy-genie`, so that a push deploys by itself (until then: Manual Deploy), and the cron-job.org ping.
 - [ ] **T01 MCP and Gemini smoke test** (0.5 h) The settings and code are already proven (`docs/MCP_TOOLS.md`).
   Add `spring-ai-starter-mcp-server-webmvc`, one tool `get_profile` returning a fixed profile, the `Accept` filter, and a
   security filter on `/mcp` that accepts one dev token from env `MCP_DEV_TOKEN`. Start `evals/mcp_smoke.py` with its first

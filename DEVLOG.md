@@ -36,3 +36,14 @@ here as you go.
   chat reviewed the plan again and noticed that it had commits on only three of the five days.
 - **Without AI:** I turned down two screen designs because they looked generic.
 - **Commit:** 58d713e and the one after it
+
+### 2026-12-22 23:22 · T00 Skeleton and live URL
+- **Changed:** `HealthController` answers whether the app is awake. `ReactPages` sends the React page for addresses such as
+  `/login`, and leaves `/api`, `/mcp` and `/.well-known` to answer a real 404. `WebRoutesTest` checks both (8 tests). Plus
+  the React start page and the `Dockerfile`. Live on Render's free plan in Singapore.
+- **Broke:** in a local run without a React build, `/` answered 500.
+- **Fixed by:** one more condition in `ReactPages`: if there's no built page to send, the answer is 404.
+- **Measured:** Java starts in 15 s on Render (0.1 CPU, class cache on). The first deploy took 2 minutes.
+- **AI helped with:** Claude wrote the code and the tests from `docs/TASKS.md` and filled in Render's form.
+- **Without AI:** I created the GitHub repo and the Render account, and pushed.
+- **Commit:** b960004

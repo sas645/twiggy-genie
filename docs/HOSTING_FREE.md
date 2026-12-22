@@ -19,7 +19,8 @@ through the Claude Console). Use Claude Code to **build**, Gemini to **run** Gen
 ## Make Spring Boot fit in 512 MB and 0.1 CPU
 
 Measured on 22 Dec with a small test app (same libraries, one MCP tool set, Genie's loop), held to a tenth of one
-processor core on this PC. Render's processor will differ, so measure again in T00.
+processor core on this PC. On Render itself, the T00 skeleton
+(web part only) starts in 15 s. Measure again when the MCP and AI libraries are in (T01).
 
 | | Result |
 |---|---|
