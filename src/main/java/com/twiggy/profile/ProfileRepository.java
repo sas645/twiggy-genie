@@ -2,5 +2,5 @@ package com.twiggy.profile;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface ProfileRepository extends JpaRepository<Profile, Long> {
+interface ProfileRepository extends JpaRepository<Profile, Long> {
 }

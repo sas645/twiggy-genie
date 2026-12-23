@@ -2,9 +2,8 @@ package com.twiggy.account;
 
 import com.twiggy.common.Refusal;
 import com.twiggy.common.RefusalCode;
-import com.twiggy.profile.Profile;
 import com.twiggy.profile.ProfileInput;
-import com.twiggy.profile.ProfileRepository;
+import com.twiggy.profile.ProfileService;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Duration;
@@ -21,11 +20,11 @@ class AccountService {
     private static final String HASH_OF_NOBODY = BCRYPT.encode("nobody has this password");
 
     private final UserRepository users;
-    private final ProfileRepository profiles;
+    private final ProfileService profiles;
     private final Clock clock;
     private final AttemptLimiter wrongLogins;
 
-    AccountService(UserRepository users, ProfileRepository profiles, Clock clock) {
+    AccountService(UserRepository users, ProfileService profiles, Clock clock) {
         this.users = users;
         this.profiles = profiles;
         this.clock = clock;
@@ -79,17 +78,12 @@ class AccountService {
     }
 
     AccountView view(Long userId) {
-        return AccountView.of(users.findById(userId).orElseThrow(), profiles.findById(userId).orElseThrow());
-    }
-
-    @Transactional
-    public void changeProfile(Long userId, ProfileInput input) {
-        profiles.findById(userId).orElseThrow().change(input);      // JPA writes the changes when the method ends
+        return AccountView.of(users.findById(userId).orElseThrow(), profiles.of(userId));
     }
 
     private User create(User.Kind kind, String name, String email, String passwordHash, ProfileInput profile) {
         User user = users.save(new User(kind, name, email, passwordHash, clock.instant()));
-        profiles.save(new Profile(user.id(), profile == null ? ProfileInput.EMPTY : profile));
+        profiles.create(user.id(), profile == null ? ProfileInput.EMPTY : profile);
         return user;
     }
 

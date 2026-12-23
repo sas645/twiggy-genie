@@ -1,6 +1,7 @@
 package com.twiggy.account;
 
 import com.twiggy.profile.ProfileInput;
+import com.twiggy.profile.ProfileService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -15,10 +16,12 @@ class ProfileController {
     record Key(String token) {}
 
     private final AccountService accounts;
+    private final ProfileService profiles;
     private final TokenService tokens;
 
-    ProfileController(AccountService accounts, TokenService tokens) {
+    ProfileController(AccountService accounts, ProfileService profiles, TokenService tokens) {
         this.accounts = accounts;
+        this.profiles = profiles;
         this.tokens = tokens;
     }
 
@@ -29,7 +32,7 @@ class ProfileController {
 
     @PutMapping("/api/profile")
     AccountView change(@AuthenticationPrincipal Long userId, @RequestBody ProfileInput input) {
-        accounts.changeProfile(userId, input);
+        profiles.change(userId, input);
         return accounts.view(userId);
     }
 

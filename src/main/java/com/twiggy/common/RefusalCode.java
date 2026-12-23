@@ -19,7 +19,10 @@ public enum RefusalCode {
     NOT_SIGNED_IN(401, "Send the header Authorization: Bearer <token>. POST /api/eval/token gives a test token."),
     WRONG_LOGIN(401, "Check both and try again."),
     EMAIL_TAKEN(409, "Log in instead, or use another email."),
-    TOO_MANY_TRIES(429, "Wait a little, then try again.");
+    TOO_MANY_TRIES(429, "Wait a little, then try again."),
+
+    // a bug of ours
+    INTERNAL_ERROR(500, "Something broke on Twiggy's side. Check view_cart or track_order before trying again, and tell the user.");
 
     private final int httpStatus;
     private final String hint;

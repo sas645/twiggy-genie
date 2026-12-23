@@ -27,6 +27,7 @@ class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(new TokenFilter(tokens), UsernamePasswordAuthenticationFilter.class)
+                .addFilterAfter(new McpAcceptFilter(), TokenFilter.class)
                 .authorizeHttpRequests(rules -> rules
                         // second steps of a request that was already checked: an error page, a streamed answer
                         .dispatcherTypeMatchers(DispatcherType.ERROR, DispatcherType.ASYNC).permitAll()
