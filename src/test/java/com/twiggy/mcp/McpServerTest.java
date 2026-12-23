@@ -64,7 +64,7 @@ class McpServerTest {
     void everyToolSaysWhatItTakesAndWhatItReturns() throws Exception {
         JsonNode list = call(TestUsers.bearer(mvc, "veg", "Pune"), "tools/list", "{}").get("tools");
 
-        assertThat(list.valueStream().map(tool -> tool.get("name").asString())).contains("get_profile");
+        assertThat(list.valueStream().map(tool -> tool.get("name").asString())).contains("get_profile", "get_menu");
         assertThat(list.valueStream()).allMatch(tool -> tool.has("inputSchema") && tool.has("outputSchema"));
     }
 
@@ -78,6 +78,18 @@ class McpServerTest {
         assertThat(result.get("structuredContent").toString()).isEqualTo("""
                 {"diet":"jain","allergens":["tree_nut"],"unverified_allergens":["sesame"],"city":"Chennai",\
                 "budget":500,"delivery_address":"City centre, Chennai"}""");
+    }
+
+    @Test
+    void aRefusalIsAnErrorTheAssistantCanRead() throws Exception {
+        JsonNode result = call(TestUsers.bearer(mvc, "veg", "Pune"), "tools/call", """
+                {"name": "get_menu", "arguments": {"restaurant_id": "R999"}}""");
+
+        assertThat(result.get("isError").asBoolean()).isTrue();
+        assertThat(result.has("structuredContent")).isFalse();      // the TypeScript client would reject it
+        JsonNode error = json.readTree(result.get("content").get(0).get("text").asString()).get("error");
+        assertThat(error.get("code").asString()).isEqualTo("RESTAURANT_NOT_FOUND");
+        assertThat(error.get("hint").asString()).contains("search_restaurants");
     }
 
     @Test

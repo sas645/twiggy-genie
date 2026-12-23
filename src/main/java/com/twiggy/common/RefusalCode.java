@@ -21,6 +21,9 @@ public enum RefusalCode {
     EMAIL_TAKEN(409, "Log in instead, or use another email."),
     TOO_MANY_TRIES(429, "Wait a little, then try again."),
 
+    // the id doesn't exist, or it belongs to someone else: the answer is the same
+    RESTAURANT_NOT_FOUND(404, "Use a restaurant_id from search_restaurants, like R001."),
+
     // a bug of ours
     INTERNAL_ERROR(500, "Something broke on Twiggy's side. Check view_cart or track_order before trying again, and tell the user.");
 
