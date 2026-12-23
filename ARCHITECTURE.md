@@ -63,7 +63,7 @@ order" or types yes → code calls `place_order` → `order` event → tracking.
 ## Sign-in and private data
 
 - Passwords: BCrypt, 8 to 72 characters (BCrypt reads 72 bytes at most). A wrong email and a wrong password get the same
-  answer. After 10 wrong tries for one email, wait 15 minutes.
+  answer. After 10 wrong tries for one email, wait 15 minutes. At most 60 sign-ups and 60 guests a minute, for the whole site.
 - Tokens: 32 random bytes, stored only as SHA-256 with an expiry; logout deletes them. The browser holds its token in an
   `HttpOnly`, `Secure`, `SameSite=Strict` cookie that page scripts can't read; every other client sends `Authorization: Bearer`.
 - Every row with personal data has a `user_id`, and every query filters by the signed-in user. Someone else's id answers
@@ -77,6 +77,10 @@ The same services as the MCP tools, so the same checks. Controllers only transla
 
 | Endpoint | Does | MCP tool |
 |---|---|---|
+| `POST /api/auth/signup`, `/login`, `/guest`, `/logout` | sign in and out | none |
+| `POST /api/eval/token` | a new test user and their token | none |
+| `GET /api/profile`, `PUT /api/profile` | read, change (a missing field stays as it was) | `get_profile` |
+| `POST /api/tokens` | a new key for an AI app; the old one ends | none |
 | `GET /api/restaurants` with `query`, `cuisine`, `veg_only`, `max_price`, `min_rating`, `max_eta_minutes` … | search | `search_restaurants` |
 | `GET /api/restaurants/{id}/menu` | menu | `get_menu` |
 | `GET /api/cart`, `DELETE /api/cart` | view, empty it | `view_cart` |

@@ -47,3 +47,14 @@ here as you go.
 - **AI helped with:** Claude wrote the code and the tests from `docs/TASKS.md` and filled in Render's form.
 - **Without AI:** I created the GitHub repo and the Render account, and pushed.
 - **Commit:** b960004
+
+### 2026-12-23 20:10 · T01 to T05 Database, sign-in, first MCP tools, safety check, search
+- **Changed:** `V1__init.sql` creates all tables and `CatalogLoader` fills them once. `AccountService` and `TokenService` do
+  sign-up, login and tokens. `ToolRunner` runs every MCP tool with the user from the token. `DishSafety` checks diet and
+  allergens. `CatalogService` does search and menus. `evals/mcp_smoke.py` checks the server from outside.
+- **Broke:** broken JSON sent to `/mcp` came back with a Java stack trace. Changing only the city in a profile deleted the
+  allergens. A search for "paneer dishes" found nothing. Logout didn't end a bearer key.
+- **Fixed by:** a Jackson mixin that lets only the error out; missing profile fields stay as they were; filler words are
+  removed before the plural is cut off (in the Python prototype too); logout reads the header as well.
+- **Still open:** `Eta` (the travel time) isn't written yet, so search and menus don't work. Nothing of this is deployed.
+- **AI helped with:** Claude wrote this code and its tests, and found the four bugs by trying the app and reviewing the code.

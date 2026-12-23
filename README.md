@@ -2,7 +2,8 @@
 
 Order food from any AI assistant over MCP, safely. Built for India AI Open, Round 2 (AI Engineer · Build).
 
-**Status, 22 Dec (day 1 of 5):** the skeleton is live. One Spring Boot app serves the React page and answers `/api/health`.
+**Status, 23 Dec (day 2 of 5):** the skeleton is live. Sign-in, profiles, tokens and the first MCP tool are built and tested,
+but not deployed yet. Search and menus still need the travel time formula.
 The rest of this page describes what I'm building; [Feature status](#feature-status) shows what works already.
 
 **Live app:** https://twiggy-genie-2jst.onrender.com (the MCP endpoint will be at `/mcp`)
@@ -16,7 +17,7 @@ The rest of this page describes what I'm building; [Feature status](#feature-sta
 
 ## Test logins
 
-These work once login is built (23 Dec).
+These work once the build of 23 Dec is deployed.
 
 - **Automated tests / MCP clients:** get a token from `POST /api/eval/token` (below); no sign-up needed.
 - **Web app (Genie):** demo account `<demo email>` / `<demo password>`: a throwaway test account on the live
@@ -94,11 +95,11 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
 
 | Item | Status | Notes |
 |---|---|---|
-| M1 Auth and profile | ❌ | planned for 23 Dec |
-| M2 Commerce API (filters, ETA, lifecycle, closed rules) | ❌ | planned for 23 and 24 Dec |
-| M3 MCP server (8 tools, per-user auth, confirmation id) | ❌ | planned for 24 Dec |
+| M1 Auth and profile | ❌ | API built and tested, not deployed yet; pages planned for 25 Dec |
+| M2 Commerce API (filters, ETA, lifecycle, closed rules) | ❌ | search and menus nearly done; carts and orders planned for 24 Dec |
+| M3 MCP server (8 tools, per-user auth, confirmation id) | ❌ | per-user auth, `get_profile` and `get_menu` built, not deployed yet; the rest planned for 24 Dec |
 | M4 Genie (multi-turn, one clarifying question, yes before ordering) | ❌ | planned for 25 Dec |
-| M5 Guardrails in code (allergen, diet, ₹2,000, injections) | ❌ | rules and test cases are ready (`tools/reference-rules/`, `testdata/golden/`); the Java code is planned for 23 and 24 Dec |
+| M5 Guardrails in code (allergen, diet, ₹2,000, injections) | ❌ | diet and allergen check and description cleaning built; the order rules are planned for 24 Dec |
 | M6 Evals (at least 25 intents) | ❌ | planned for 25 Dec |
 | G1 Streaming + tool-call trace | ❌ | planned for 25 Dec |
 | G2 Preference memory | ❌ | if there's time |
@@ -125,6 +126,7 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
 
 You need Java 21 or newer and Node 24. Copy `.env.example` to `.env` and fill it in. Run `./mvnw spring-boot:run` in one
 terminal and `cd frontend && npm install && npm run dev` in a second one, then open http://localhost:5173.
+To try the server without a database of your own, run `./mvnw spring-boot:test-run`: it uses an empty one in memory.
 Tests: `./mvnw test` (includes every golden case in `testdata/golden/`).
 
 ## Architecture

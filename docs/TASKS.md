@@ -65,7 +65,7 @@ commits on the day the work is done, never with a changed date.
   clean descriptions. *Done when:* a JUnit test reproduces `testdata/golden/sanitize.json` (exactly 8 flagged),
   and Neon's console shows the database asleep ten minutes after the last visit while the keep-alive ping goes on. A
   database that never sleeps uses up the free hours by mid-January.
-- [ ] **T03 Auth, profile, tokens** (2 h) Sign-up / login (BCrypt, 8–72 characters). **One token type for everything:** a
+- [x] **T03 Auth, profile, tokens** (2 h) Sign-up / login (BCrypt, 8–72 characters). **One token type for everything:** a
   random 32-byte opaque token from sign-up, login, `POST /api/eval/token` and the "Connect apps" page, stored only as
   SHA-256 with an expiry (logout deletes it); no JWT. The browser gets it as an `HttpOnly`, `Secure`, `SameSite=Strict`
   cookie, everyone else sends `Authorization: Bearer`; `/mcp` reads the header only. The same error for a wrong email
