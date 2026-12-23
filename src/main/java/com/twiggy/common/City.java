@@ -9,6 +9,22 @@ public enum City {
     Mumbai(19.0760, 72.8777),
     Pune(18.5204, 73.8567);
 
+    /** Reads the names people use, old ones too. No city means Bengaluru. */
+    public static City read(String word) {
+        if (word == null || word.isBlank()) {
+            return Bengaluru;
+        }
+        return switch (Words.simplify(word)) {
+            case "bengaluru", "bangalore" -> Bengaluru;
+            case "chennai", "madras" -> Chennai;
+            case "delhi", "new delhi" -> Delhi;
+            case "hyderabad" -> Hyderabad;
+            case "mumbai", "bombay" -> Mumbai;
+            case "pune" -> Pune;
+            default -> throw new Refusal(RefusalCode.UNSUPPORTED_CITY, "Twiggy doesn't deliver in " + word + " yet.");
+        };
+    }
+
     private final double lat;
     private final double lng;
 

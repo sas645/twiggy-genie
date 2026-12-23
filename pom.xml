@@ -28,6 +28,12 @@
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
 
+		<!-- Checks who is calling before a controller runs -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+
 		<!-- Database: Java objects to tables (JPA), and the script that creates the tables (Flyway) -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

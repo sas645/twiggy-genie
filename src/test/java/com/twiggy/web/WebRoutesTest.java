@@ -2,6 +2,7 @@ package com.twiggy.web;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.twiggy.TestUsers;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -33,8 +34,21 @@ class WebRoutesTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"/api/nope", "/mcp", "/.well-known/oauth-protected-resource", "/assets/missing.js"})
+    @ValueSource(strings = {"/.well-known/oauth-protected-resource", "/assets/missing.js"})
     void programsGetARealNotFound(String address) {
         assertThat(mvc.get().uri(address)).hasStatus(HttpStatus.NOT_FOUND);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"/api/nope", "/mcp", "/mcp/"})
+    void theApiAndTheAiDoorAskForATokenFirst(String address) {
+        assertThat(mvc.get().uri(address)).hasStatus(HttpStatus.UNAUTHORIZED);
+    }
+
+    @Test
+    void withATokenAnUnknownApiAddressIsNotFound() throws Exception {
+        String bearer = TestUsers.bearer(mvc, "veg", "Pune");
+
+        assertThat(mvc.get().uri("/api/nope").header("Authorization", bearer)).hasStatus(HttpStatus.NOT_FOUND);
     }
 }

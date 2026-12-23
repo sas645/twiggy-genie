@@ -1,0 +1,41 @@
+package com.twiggy.account;
+
+import com.twiggy.profile.ProfileInput;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+/** The signed-in person's own profile and key. No address here takes a user id, so nobody can ask for someone else's. */
+@RestController
+class ProfileController {
+
+    record Key(String token) {}
+
+    private final AccountService accounts;
+    private final TokenService tokens;
+
+    ProfileController(AccountService accounts, TokenService tokens) {
+        this.accounts = accounts;
+        this.tokens = tokens;
+    }
+
+    @GetMapping("/api/profile")
+    AccountView read(@AuthenticationPrincipal Long userId) {
+        return accounts.view(userId);
+    }
+
+    @PutMapping("/api/profile")
+    AccountView change(@AuthenticationPrincipal Long userId, @RequestBody ProfileInput input) {
+        accounts.changeProfile(userId, input);
+        return accounts.view(userId);
+    }
+
+    /** A key for Claude, Cursor or another assistant. It is shown once; a new one ends the old one. */
+    @PostMapping("/api/tokens")
+    Key newAppKey(@AuthenticationPrincipal Long userId) {
+        return new Key(tokens.replaceAppKey(userId));
+    }
+}
