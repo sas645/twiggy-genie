@@ -64,6 +64,8 @@ class AccountTest {
                 {"diet": "veg", "city": "Kolkata"}"""), HttpStatus.BAD_REQUEST, "UNSUPPORTED_CITY");
         assertRefused(post("/api/eval/token", """
                 {"diet": "veg", "city": "Pune", "budget": 0}"""), HttpStatus.BAD_REQUEST, "INVALID_BUDGET");
+        assertRefused(post("/api/eval/token", "{\"diet\":"), HttpStatus.BAD_REQUEST, "INVALID_REQUEST");
+        assertRefused(post("/api/eval/token", ""), HttpStatus.BAD_REQUEST, "INVALID_REQUEST");
     }
 
     // ---- sign-up and login

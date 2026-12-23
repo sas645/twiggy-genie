@@ -78,6 +78,13 @@ class CatalogControllerTest {
                 .bodyJson().extractingPath("$.error.code").isEqualTo("RESTAURANT_NOT_FOUND");
     }
 
+    @Test
+    void aWordWhereANumberBelongsIsARefusalToo() throws Exception {
+        assertThat(mvc.get().uri("/api/restaurants?max_price=cheap").header("Authorization", TestUsers.bearer(mvc, "veg", "Pune")))
+                .hasStatus(HttpStatus.BAD_REQUEST)
+                .bodyJson().extractingPath("$.error.message").isEqualTo("max_price can't have this value.");
+    }
+
     private JsonNode get(String bearer, String address) throws Exception {
         MvcTestResult answer = mvc.get().uri(address).header("Authorization", bearer).exchange();
         assertThat(answer).hasStatusOk();

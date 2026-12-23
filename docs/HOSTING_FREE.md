@@ -103,8 +103,8 @@ ENTRYPOINT ["java", "-XX:SharedArchiveFile=app.jsa", "-jar", "twiggy.jar"]
 
 ## Environment variables (Render → Environment)
 
-`DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD`, `GEMINI_API_KEY`, `GEMINI_MODELS`, `CHAT_DAILY_LIMIT`,
-`SIM_SPEED=10`, and `MCP_DEV_TOKEN` for T01 only.
+`DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD`, `GEMINI_API_KEY`, `GEMINI_MODELS`, `CHAT_DAILY_LIMIT` and
+`SIM_SPEED=10`. Since T02 the app can't start without `DATABASE_URL`, so enter the three database values before you deploy it.
 
 ## If Render free isn't enough
 

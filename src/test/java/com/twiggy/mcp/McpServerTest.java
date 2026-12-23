@@ -101,6 +101,16 @@ class McpServerTest {
         })).isInstanceOf(ToolRefusedException.class).hasMessageContaining("INTERNAL_ERROR").hasMessageNotContaining("hunter2");
     }
 
+    @Test
+    void brokenJsonNeverShowsOurStackTrace() throws Exception {
+        MvcTestResult answer = mvc.post().uri("/mcp").header("Authorization", TestUsers.bearer(mvc, "veg", "Pune"))
+                .contentType(MediaType.APPLICATION_JSON).content("{broken").exchange();
+
+        assertThat(answer).hasStatus(HttpStatus.BAD_REQUEST);
+        assertThat(answer.getResponse().getContentAsString()).isEqualTo("""
+                {"error":{"code":-32600,"message":"Invalid message format"}}""");
+    }
+
     /** Sends one MCP message the way curl does: with a plain "Accept: application/json". */
     private JsonNode call(String bearer, String method, String params) throws Exception {
         MvcTestResult answer = mvc.post().uri("/mcp").header("Authorization", bearer)

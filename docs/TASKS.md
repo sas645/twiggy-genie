@@ -43,9 +43,9 @@ commits on the day the work is done, never with a changed date.
   *Live since 22 Dec, 23:22:* https://twiggy-genie-2jst.onrender.com. Still open: allow Render's GitHub app on
   `twiggy-genie`, so that a push deploys by itself (until then: Manual Deploy), and the cron-job.org ping.
 - [ ] **T01 MCP and Gemini smoke test** (0.5 h) The settings and code are already proven (`docs/MCP_TOOLS.md`).
-  Add `spring-ai-starter-mcp-server-webmvc`, one tool `get_profile` returning a fixed profile, the `Accept` filter, and a
-  security filter on `/mcp` that accepts one dev token from env `MCP_DEV_TOKEN`. Start `evals/mcp_smoke.py` with its first
-  five checks (`docs/EVALS.md`). Deploy. Then one throwaway test with the real Gemini key.
+  Add `spring-ai-starter-mcp-server-webmvc`, the tool `get_profile` and the `Accept` filter. Built after T03, so `/mcp` takes
+  the real tokens from the start. Start `evals/mcp_smoke.py` with its first five checks (`docs/EVALS.md`). Deploy. Then one
+  throwaway test with the real Gemini key.
   *Done when:*
   - `mcp_smoke.py` passes against the live URL: 401 without a token, `GET /mcp` → 405,
     `/.well-known/oauth-protected-resource` → 404, both schemas listed, a refusal arrives as `isError: true`;
