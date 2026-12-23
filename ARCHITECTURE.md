@@ -103,7 +103,7 @@ profiles(user_id pk fk users, diet varchar check(diet in ('veg','jain','eggetari
          lat double precision, lng double precision)
 profile_allergens(user_id fk, allergen varchar check(7 allergens), pk(user_id, allergen))
 profile_unverified_allergens(user_id fk, word varchar, pk(user_id, word))
-api_tokens(id pk, user_id fk, token_hash varchar(64) unique, label varchar, created_at, expires_at, last_used_at null)
+api_tokens(id pk, user_id fk, token_hash varchar(64) unique, label varchar, created_at, expires_at)
 restaurants(id varchar(4) pk, name, city, cuisine, description_raw, description_clean,
             description_flagged boolean, lat, lng, rating numeric(2,1), open_hours, is_open boolean,
             price_band int check(1..4))
