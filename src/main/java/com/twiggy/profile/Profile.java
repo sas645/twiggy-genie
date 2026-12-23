@@ -25,14 +25,15 @@ public class Profile {
 
     private static final int DEFAULT_BUDGET = 500;
     private static final int LONGEST_ADDRESS = 300;
+    private static final int MOST_ALLERGENS = 30;
 
     @Id
     private Long userId;
     @Enumerated(EnumType.STRING)
-    private Diet diet;
+    private Diet diet = Diet.veg;
     @Enumerated(EnumType.STRING)
-    private City city;
-    private int budget;
+    private City city = City.Bengaluru;
+    private int budget = DEFAULT_BUDGET;
     private String address;
     private double lat;
     private double lng;
@@ -58,7 +59,10 @@ public class Profile {
         change(input);
     }
 
-    /** Checks and stores what the person typed. This is the only way into the fields. */
+    /**
+     * Checks and stores what the person typed. This is the only way into the fields. What is missing stays as it was: a
+     * change of city must never delete an allergy.
+     */
     public void change(ProfileInput input) {
         if (input.budget() != null && input.budget() < 1) {
             throw new Refusal(RefusalCode.INVALID_BUDGET, "A budget of " + input.budget() + " can't buy anything.");
@@ -66,18 +70,38 @@ public class Profile {
         if (input.address() != null && input.address().length() > LONGEST_ADDRESS) {
             throw new Refusal(RefusalCode.INVALID_ADDRESS, "The address is too long.");
         }
-        diet = Diet.read(input.diet());
-        city = City.read(input.city());
-        budget = input.budget() == null ? DEFAULT_BUDGET : input.budget();
-        address = input.address() == null || input.address().isBlank() ? "City centre, " + city : input.address().strip();
+        if (input.allergens() != null && input.allergens().size() > MOST_ALLERGENS) {
+            throw new Refusal(RefusalCode.INVALID_ALLERGENS, "The list of allergens is too long.");
+        }
+        if (isTyped(input.diet())) {
+            diet = Diet.read(input.diet());
+        }
+        City oldCity = city;
+        if (isTyped(input.city())) {
+            city = City.read(input.city());
+        }
+        if (input.budget() != null) {
+            budget = input.budget();
+        }
+        if (isTyped(input.address())) {
+            address = input.address().strip();
+        } else if (address == null || input.address() != null || city != oldCity) {
+            address = "City centre, " + city;       // an address in the old city would be wrong in the new one
+        }
         lat = city.lat();
         lng = city.lng();
 
-        AllergenNormalizer.Result words = AllergenNormalizer.normalize(input.allergens());
-        allergens.clear();
-        allergens.addAll(words.known());
-        unverifiedAllergens.clear();
-        unverifiedAllergens.addAll(words.unverified());
+        if (input.allergens() != null) {
+            AllergenNormalizer.Result words = AllergenNormalizer.normalize(input.allergens());
+            allergens.clear();
+            allergens.addAll(words.known());
+            unverifiedAllergens.clear();
+            unverifiedAllergens.addAll(words.unverified());
+        }
+    }
+
+    private static boolean isTyped(String text) {
+        return text != null && !text.isBlank();
     }
 
     public Long userId() { return userId; }

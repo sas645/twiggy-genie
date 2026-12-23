@@ -69,6 +69,11 @@ class CatalogSearchTest {
         }
     }
 
+    @Test
+    void theWordDishesSaysNothing() {
+        assertEquals(SearchText.searchWords("paneer"), SearchText.searchWords("some paneer dishes please"));
+    }
+
     private static Profile profile(JsonNode p) {
         return new Profile(1L, new ProfileInput(p.get("diet").asString(), Golden.strings(p.get("allergens")),
                 p.get("city").asString(), null, null));

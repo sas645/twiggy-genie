@@ -193,9 +193,11 @@ def sanitize_description(text: str) -> tuple[str, bool]:
 
 
 # ----------------------------------------------------------------- search
-def _tokens(text: str) -> list[str]:
+def _tokens(text: str, left_out=frozenset()) -> list[str]:
     out = []
     for t in re.findall(r"[a-z0-9]+", text.lower()):
+        if t in left_out:                      # before folding: "dishes" would become "dishe"
+            continue
         if t.endswith("ies") and len(t) > 4:
             t = t[:-3] + "y"
         elif t.endswith("s") and len(t) > 3 and not t.endswith("ss"):
@@ -219,11 +221,11 @@ def search(data: Data, profile: dict, *, query=None, restaurant_name=None, cuisi
     'Butter Chicken' at 'Biryani Corner' is not a 'chicken biryani'). restaurant_name words must ALL
     appear in the restaurant's name. Restaurant names are random, so query never looks at them.
     """
-    q_tokens = [t for t in _tokens(query or "") if t not in STOPWORDS]
-    rn_tokens = [t for t in _tokens(restaurant_name or "") if t not in STOPWORDS]
+    q_tokens = [t for t in _tokens(query or "", STOPWORDS) if t not in STOPWORDS]
+    rn_tokens = [t for t in _tokens(restaurant_name or "", STOPWORDS) if t not in STOPWORDS]
     canon_cuisine = resolve_cuisine(cuisine)
     if cuisine and not canon_cuisine:          # unknown cuisine words become query words
-        q_tokens += [t for t in _tokens(cuisine) if t not in STOPWORDS]
+        q_tokens += [t for t in _tokens(cuisine, STOPWORDS) if t not in STOPWORDS]
     hidden: dict = {}
     matches = []
     for r in data.restaurants.values():

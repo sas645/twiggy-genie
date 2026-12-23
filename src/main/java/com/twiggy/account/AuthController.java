@@ -1,12 +1,17 @@
 package com.twiggy.account;
 
+import com.twiggy.common.Refusal;
+import com.twiggy.common.RefusalCode;
 import com.twiggy.profile.ProfileInput;
+import java.time.Clock;
+import java.time.Duration;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -21,14 +26,17 @@ class AuthController {
 
     private final AccountService accounts;
     private final TokenService tokens;
+    private final AttemptLimiter perMinute;
 
-    AuthController(AccountService accounts, TokenService tokens) {
+    AuthController(AccountService accounts, TokenService tokens, Clock clock) {
         this.accounts = accounts;
         this.tokens = tokens;
+        this.perMinute = new AttemptLimiter(60, Duration.ofMinutes(1), clock);
     }
 
     @PostMapping("/signup")
     ResponseEntity<AccountView> signUp(@RequestBody SignUp form) {
+        countNewAccount("signup");
         return signedIn(HttpStatus.CREATED, accounts.signUp(form.name(), form.email(), form.password(), form.profile()));
     }
 
@@ -39,15 +47,29 @@ class AuthController {
 
     @PostMapping("/guest")
     ResponseEntity<AccountView> guest() {
+        countNewAccount("guest");
         return signedIn(HttpStatus.CREATED, accounts.createGuest());
     }
 
     @PostMapping("/logout")
-    ResponseEntity<Void> logOut(@CookieValue(name = LoginCookie.NAME, required = false) String token) {
-        if (token != null) {
-            tokens.delete(token);
+    ResponseEntity<Void> logOut(@CookieValue(name = LoginCookie.NAME, required = false) String cookie,
+                                @RequestHeader(name = HttpHeaders.AUTHORIZATION, required = false) String header) {
+        String key = TokenService.inHeader(header);
+        if (key != null) {
+            tokens.delete(key);
+        }
+        if (cookie != null) {
+            tokens.delete(cookie);
         }
         return ResponseEntity.noContent().header(HttpHeaders.SET_COOKIE, LoginCookie.empty()).build();
+    }
+
+    /** A script that makes accounts all day would fill the free database. */
+    private void countNewAccount(String kind) {
+        if (perMinute.isFull(kind)) {
+            throw new Refusal(RefusalCode.TOO_MANY_TRIES, "Too many new accounts at the moment.");
+        }
+        perMinute.add(kind);
     }
 
     private ResponseEntity<AccountView> signedIn(HttpStatus status, User user) {

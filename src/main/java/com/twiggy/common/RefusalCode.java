@@ -11,6 +11,7 @@ public enum RefusalCode {
     INVALID_DIET(400, "Use veg, jain, eggetarian or nonveg."),
     UNSUPPORTED_CITY(400, "Use Bengaluru, Chennai, Delhi, Hyderabad, Mumbai or Pune."),
     INVALID_BUDGET(400, "The budget is a whole number of rupees, 1 or more."),
+    INVALID_ALLERGENS(400, "Send at most 30 words."),
     INVALID_ADDRESS(400, "Use at most 300 characters."),
     INVALID_NAME(400, "Use 1 to 60 characters."),
     INVALID_EMAIL(400, "Use an address like asha@example.com."),

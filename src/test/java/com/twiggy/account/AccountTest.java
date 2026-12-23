@@ -3,7 +3,9 @@ package com.twiggy.account;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import jakarta.servlet.http.Cookie;
+import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -184,6 +186,42 @@ class AccountTest {
         assertThat(mvc.get().uri("/api/profile").header("Authorization", "Bearer " + first)).hasStatus(HttpStatus.UNAUTHORIZED);
         assertThat(mvc.get().uri("/api/profile").header("Authorization", "Bearer " + second)).hasStatusOk();
         assertThat(mvc.get().uri("/api/profile").cookie(cookie)).hasStatusOk();
+    }
+
+    @Test
+    void changingTheCityKeepsDietAndAllergens() throws Exception {
+        String token = evalToken("""
+                {"diet": "jain", "allergens": ["peanut", "sesame"], "city": "Mumbai", "budget": 700}""");
+
+        assertThat(mvc.put().uri("/api/profile").header("Authorization", "Bearer " + token)
+                .contentType(MediaType.APPLICATION_JSON).content("{\"city\": \"Pune\"}")).hasStatusOk();
+
+        assertThat(profileOf(token).toString()).isEqualTo("""
+                {"diet":"jain","allergens":["peanut"],"unverified_allergens":["sesame"],"city":"Pune",\
+                "budget":700,"delivery_address":"City centre, Pune"}""");
+    }
+
+    @Test
+    void aLongListOfAllergensIsRefused() {
+        String words = "\"x\",".repeat(30) + "\"x\"";
+        assertRefused(post("/api/eval/token", "{\"allergens\": [" + words + "]}"), HttpStatus.BAD_REQUEST, "INVALID_ALLERGENS");
+    }
+
+    @Test
+    void twoSignUpsAtOnceMakeOneAccount() throws Exception {
+        String email = newEmail();
+        var first = CompletableFuture.supplyAsync(() -> signUp(email, "a-good-password").getResponse().getStatus());
+        var second = CompletableFuture.supplyAsync(() -> signUp(email, "a-good-password").getResponse().getStatus());
+
+        assertThat(List.of(first.get(), second.get())).containsExactlyInAnyOrder(201, 409);
+    }
+
+    @Test
+    void logoutEndsABearerKeyToo() throws Exception {
+        String bearer = "Bearer " + evalToken("{}");
+
+        assertThat(mvc.post().uri("/api/auth/logout").header("Authorization", bearer)).hasStatus(HttpStatus.NO_CONTENT);
+        assertThat(mvc.get().uri("/api/profile").header("Authorization", bearer)).hasStatus(HttpStatus.UNAUTHORIZED);
     }
 
     // ---- helpers

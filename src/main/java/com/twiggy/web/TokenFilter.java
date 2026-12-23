@@ -19,8 +19,6 @@ import org.springframework.web.util.WebUtils;
 /** Finds out who is calling: reads the token of a request and remembers its user id until the request is answered. */
 class TokenFilter extends OncePerRequestFilter {
 
-    private static final String BEARER = "Bearer ";
-
     private final TokenService tokens;
 
     TokenFilter(TokenService tokens) {
@@ -44,9 +42,9 @@ class TokenFilter extends OncePerRequestFilter {
     }
 
     private static String tokenIn(HttpServletRequest request) {
-        String header = request.getHeader(HttpHeaders.AUTHORIZATION);
-        if (header != null && header.regionMatches(true, 0, BEARER, 0, BEARER.length())) {
-            return header.substring(BEARER.length()).strip();
+        String token = TokenService.inHeader(request.getHeader(HttpHeaders.AUTHORIZATION));
+        if (token != null) {
+            return token;
         }
         if (request.getRequestURI().startsWith("/mcp")) {
             return null;        // the door for AI apps never looks at a browser's cookie

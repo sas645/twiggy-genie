@@ -8,6 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.Locale;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,6 +18,7 @@ class AccountService {
 
     /** BCrypt is slow on purpose: guessing millions of passwords takes years. */
     private static final BCryptPasswordEncoder BCRYPT = new BCryptPasswordEncoder();
+    private static final int LONGEST_EMAIL = 254;
     private static final String HASH_OF_NOBODY = BCRYPT.encode("nobody has this password");
 
     private final UserRepository users;
@@ -37,7 +39,7 @@ class AccountService {
             throw new Refusal(RefusalCode.INVALID_NAME, "Please enter your name.");
         }
         String cleanEmail = clean(email);
-        if (cleanEmail.length() > 254 || !cleanEmail.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) {
+        if (cleanEmail.length() > LONGEST_EMAIL || !cleanEmail.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) {
             throw new Refusal(RefusalCode.INVALID_EMAIL, "This doesn't look like an email address.");
         }
         // BCrypt reads at most 72 bytes, and a letter like ह takes three
@@ -47,11 +49,18 @@ class AccountService {
         if (users.existsByEmail(cleanEmail)) {
             throw new Refusal(RefusalCode.EMAIL_TAKEN, "This email already has an account.");
         }
-        return create(User.Kind.member, name.strip(), cleanEmail, BCRYPT.encode(password), profile);
+        try {
+            return create(User.Kind.member, name.strip(), cleanEmail, BCRYPT.encode(password), profile);
+        } catch (DataIntegrityViolationException sameEmail) {       // two sign-ups at once: the database lets only one in
+            throw new Refusal(RefusalCode.EMAIL_TAKEN, "This email already has an account.");
+        }
     }
 
     User logIn(String email, String password) {
         String cleanEmail = clean(email);
+        if (cleanEmail.length() > LONGEST_EMAIL) {      // nobody has one, and the limiter would keep it in memory
+            throw new Refusal(RefusalCode.WRONG_LOGIN, "The email or the password is wrong.");
+        }
         if (wrongLogins.isFull(cleanEmail)) {
             throw new Refusal(RefusalCode.TOO_MANY_TRIES, "Too many wrong tries for this email. Wait 15 minutes.");
         }

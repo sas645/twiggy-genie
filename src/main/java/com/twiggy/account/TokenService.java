@@ -25,6 +25,7 @@ public class TokenService {
     static final String APP = "app";
     static final Duration LIFETIME = Duration.ofDays(60);
 
+    private static final String BEARER = "Bearer ";
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private final ApiTokenRepository tokens;
@@ -50,6 +51,12 @@ public class TokenService {
     String replaceAppKey(Long userId) {
         tokens.deleteByUserIdAndLabel(userId, APP);
         return issue(userId, APP);
+    }
+
+    /** The token in an "Authorization: Bearer ..." header, or null when there is none. */
+    public static String inHeader(String header) {
+        boolean isBearer = header != null && header.regionMatches(true, 0, BEARER, 0, BEARER.length());
+        return isBearer ? header.substring(BEARER.length()).strip() : null;
     }
 
     /** The user a token belongs to, or nothing when it is unknown or too old. */
