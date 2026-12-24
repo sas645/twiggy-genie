@@ -125,7 +125,8 @@ Cart warnings: `OVER_BUDGET` (total > profile budget), `NEEDS_RECONFIRMATION` (t
 
 ## Preview and place
 
-`preview_order`: `CART_EMPTY` if empty; re-checks the restaurant is open and every dish is safe; then creates a
+`preview_order`: `CART_EMPTY` if empty; re-checks that the restaurant is open and in the user's city
+(`OUT_OF_DELIVERY_AREA`) and that every dish is safe; then creates a
 confirmation bound to the user and to a SHA-256 hash of the canonical cart
 `{"address":[lat,lng],"items":[[dish_id,qty,unit_price],…sorted by dish_id],"restaurant_id":…}`.
 Returns `confirmation_id`, `expires_in_seconds: 300`, items, total, `eta_minutes`, `delivery_address`,
@@ -145,7 +146,8 @@ Returns `confirmation_id`, `expires_in_seconds: 300`, items, total, `eta_minutes
 7. Total > 2000 with a token that is unknown, used, expired or for another confirmation → `RECONFIRMATION_INVALID`
 8. Place: mark the confirmation used **atomically**
    (`UPDATE … SET order_id = ? WHERE id = ? AND user_id = ? AND order_id IS NULL`; if it changes no row, another call
-   was faster: `CONFIRMATION_USED`), create the order with an
+   was faster: `CONFIRMATION_USED`; in Java each call first locks the user's profile row, so the slower one already
+   stops at step 2), create the order with an
    item snapshot (name, unit price, quantity), the profile address, prep and travel minutes, status PLACED;
    then clear the cart.
 

@@ -2,8 +2,9 @@
 
 Order food from any AI assistant over MCP, safely. Built for India AI Open, Round 2 (AI Engineer · Build).
 
-**Status, 23 Dec (day 2 of 5):** the skeleton is live. Sign-in, profiles, tokens and the first MCP tool are built and tested,
-but not deployed yet. Search and menus still need the travel time formula.
+**Status, 24 Dec (day 3 of 5):** the live link still runs the skeleton of 22 Dec. Sign-in, search, carts, orders and all ten
+MCP tools are written, but not deployed yet. Everything with a delivery time (search, menus, carts, orders) still needs the
+travel time formula and answers with an error until it's in.
 The rest of this page describes what I'm building; [Feature status](#feature-status) shows what works already.
 
 **Live app:** https://twiggy-genie-2jst.onrender.com (the MCP endpoint will be at `/mcp`)
@@ -17,7 +18,7 @@ The rest of this page describes what I'm building; [Feature status](#feature-sta
 
 ## Test logins
 
-These work once the build of 23 Dec is deployed.
+These work once the current build is deployed.
 
 - **Automated tests / MCP clients:** get a token from `POST /api/eval/token` (below); no sign-up needed.
 - **Web app (Genie):** demo account `<demo email>` / `<demo password>`: a throwaway test account on the live
@@ -96,10 +97,10 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
 | Item | Status | Notes |
 |---|---|---|
 | M1 Auth and profile | ❌ | API built and tested, not deployed yet; pages planned for 25 Dec |
-| M2 Commerce API (filters, ETA, lifecycle, closed rules) | ❌ | search and menus nearly done; carts and orders planned for 24 Dec |
-| M3 MCP server (8 tools, per-user auth, confirmation id) | ❌ | per-user auth, `get_profile` and `get_menu` built, not deployed yet; the rest planned for 24 Dec |
+| M2 Commerce API (filters, ETA, lifecycle, closed rules) | ❌ | written, not deployed yet; waits for the travel time formula |
+| M3 MCP server (8 tools, per-user auth, confirmation id) | ❌ | all 10 tools written, not deployed yet; most wait for the travel time formula |
 | M4 Genie (multi-turn, one clarifying question, yes before ordering) | ❌ | planned for 25 Dec |
-| M5 Guardrails in code (allergen, diet, ₹2,000, injections) | ❌ | diet and allergen check and description cleaning built; the order rules are planned for 24 Dec |
+| M5 Guardrails in code (allergen, diet, ₹2,000, injections) | ❌ | written under the tools, not deployed yet; Genie's part planned for 25 Dec |
 | M6 Evals (at least 25 intents) | ❌ | planned for 25 Dec |
 | G1 Streaming + tool-call trace | ❌ | planned for 25 Dec |
 | G2 Preference memory | ❌ | if there's time |

@@ -58,3 +58,15 @@ here as you go.
   removed before the plural is cut off (in the Python prototype too); logout reads the header as well.
 - **Still open:** `Eta` (the travel time) isn't written yet, so search and menus don't work. Nothing of this is deployed.
 - **AI helped with:** Claude wrote this code and its tests, and found the four bugs by trying the app and reviewing the code.
+
+### 2026-12-24 23:07 · T06 to T09 Cart, orders, all MCP tools
+- **Changed:** `CartService` runs every check before a dish lands in the cart. `OrderService` does preview, place, track and
+  cancel. `DeliverySimulator` works out an order's status from the time that has passed. `CartTools`, `OrderTools` and
+  `CatalogTools` offer it all over MCP, and `ToolLog` writes one row per call. `mcp_smoke.py` has all 11 checks.
+- **Broke:** nothing in the tests except one that expected a wrong restaurant name. The review found a gap: if the address in
+  the profile changes after the preview, the old confirmation still works and the order goes to the new address.
+- **Fixed by:** the gap is still open: the rule in `docs/DOMAIN_RULES.md` compares only the city's coordinates.
+- **Checked:** with a stand-in for `Eta`, all 643 tests and all 13 smoke script lines pass. Claude removed eight safety rules on
+  purpose in a copy, and a test noticed each one.
+- **Still open:** `Eta`. Without it, 54 tests fail and everything with a delivery time answers with an error. Not deployed yet.
+- **AI helped with:** Claude wrote this code, its tests and the smoke checks, and reviewed them.

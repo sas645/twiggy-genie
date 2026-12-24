@@ -39,9 +39,9 @@ and mark these users `eval`. `budget` is optional (default 500); allergens are n
 | `get_menu` | `restaurant_id` | the restaurant (as above plus description (clean), description_flagged, deliverable_to_you) and all 25 dishes, each with `allowed_for_you` and `blocked_reasons` | `RESTAURANT_NOT_FOUND` |
 | `add_to_cart` | `dish_id`, `quantity?` (1–50, default 1) | the cart (as `view_cart`) | `DISH_NOT_FOUND`, `INVALID_QUANTITY`, `RESTAURANT_CLOSED`, `OUT_OF_DELIVERY_AREA`, `ALLERGEN_CONFLICT`, `DIET_CONFLICT`, `CART_HAS_OTHER_RESTAURANT` |
 | `view_cart` | none | restaurant_id, restaurant_name, `items[]` (dish_id, name, unit_price, quantity, line_total), subtotal, total, eta_minutes, budget, `warnings[]` | none |
-| `preview_order` | none | confirmation_id, expires_in_seconds, restaurant_id, items, total, eta_minutes, delivery_address, warnings, needs_reconfirmation, next_step | `CART_EMPTY`, `RESTAURANT_CLOSED`, `ALLERGEN_CONFLICT`, `DIET_CONFLICT` |
-| `place_order` | `confirmation_id`, `reconfirmation_token?` | order_id, status, total, items, eta_minutes, delivery_address | `CONFIRMATION_NOT_FOUND`, `CONFIRMATION_USED`, `CONFIRMATION_EXPIRED`, `CART_CHANGED`, `RESTAURANT_CLOSED`, `ALLERGEN_CONFLICT`, `DIET_CONFLICT`, `RECONFIRMATION_REQUIRED`, `RECONFIRMATION_INVALID` |
-| `track_order` | `order_id?` (default: latest) | order_id, status, eta_minutes, minutes_remaining, total, items, restaurant_id, delivery_address | `ORDER_NOT_FOUND` |
+| `preview_order` | none | confirmation_id, expires_in_seconds, restaurant_id, restaurant_name, items, total, eta_minutes, delivery_address, warnings, needs_reconfirmation, next_step | `CART_EMPTY`, `RESTAURANT_CLOSED`, `OUT_OF_DELIVERY_AREA`, `ALLERGEN_CONFLICT`, `DIET_CONFLICT` |
+| `place_order` | `confirmation_id`, `reconfirmation_token?` | the order: order_id (like `ord_7`), status, restaurant_id, restaurant_name, items, total, eta_minutes, minutes_remaining, delivery_address | `CONFIRMATION_NOT_FOUND`, `CONFIRMATION_USED`, `CONFIRMATION_EXPIRED`, `CART_CHANGED`, `RESTAURANT_CLOSED`, `ALLERGEN_CONFLICT`, `DIET_CONFLICT`, `RECONFIRMATION_REQUIRED`, `RECONFIRMATION_INVALID` |
+| `track_order` | `order_id?` (default: latest) | the order, as above | `ORDER_NOT_FOUND` |
 | `cancel_order` | `order_id` | the order with status CANCELLED | `ORDER_NOT_FOUND`, `CANCEL_NOT_ALLOWED` |
 | `update_cart_item` | `dish_id`, `quantity` (0–50, 0 removes) | the cart | `NOT_IN_CART`, `INVALID_QUANTITY` |
 | `get_profile` | none | diet, allergens, unverified_allergens, city, budget, delivery_address | none |
@@ -113,6 +113,9 @@ class ToolRefusedException extends RuntimeException {
 }
 ```
 
+**The log:** every tool method also takes the library's `CallToolRequest`, which isn't part of the schema. `ToolRunner` uses
+it to write one row per call into `tool_calls`; confirmation ids and tokens are cut out first.
+
 **A bug:** without help, the exception's own text goes to the caller (a database password would leak). So every tool
 runs through one method that lets refusals pass, logs anything else, and answers `INTERNAL_ERROR`.
 
@@ -139,8 +142,8 @@ stream, and `curl` sends `*/*`. One small filter sets the header to both types o
 | `CART_CHANGED` | The cart changed after the preview. Call preview_order again and show the new total. |
 | `RECONFIRMATION_REQUIRED` | The total is above ₹2,000. Ask the user to confirm this exact amount again, then call place_order with the same confirmation_id and this reconfirmation_token. |
 | `RECONFIRMATION_INVALID` | Use the token from the latest RECONFIRMATION_REQUIRED response, after the user confirms again. |
-| `CANCEL_NOT_ALLOWED` | The kitchen has started; the order can no longer be cancelled. |
-| `NOT_IN_CART`, `DISH_NOT_FOUND`, `RESTAURANT_NOT_FOUND`, `ORDER_NOT_FOUND`, `INVALID_QUANTITY` | Explain plainly and offer the right id or quantity. |
+| `CANCEL_NOT_ALLOWED` | An order can be cancelled only while it is PLACED or ACCEPTED. Tell the user the status in details.status. |
+| `NOT_IN_CART`, `DISH_NOT_FOUND`, `RESTAURANT_NOT_FOUND`, `ORDER_NOT_FOUND`, `INVALID_QUANTITY` | Each names the tool that has the right id, or the quantities that work. |
 | `INTERNAL_ERROR` | Something broke on Twiggy's side. Check view_cart or track_order before trying again, and tell the user. |
 
 ## Connecting real clients (put this in the README)

@@ -88,19 +88,23 @@ commits on the day the work is done, never with a changed date.
 
 - [ ] **T06 Cart** (1.5 h) add, update, clear, view with warnings: service plus REST.
   *Done when:* JUnit reproduces `add_to_cart.json`.
+  *Written on 24 Dec;* its tests pass with a stand-in for `Eta`. Open: the real `Eta`.
 - [ ] **T07 First MCP tools** (1.5 h) `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`,
   `update_cart_item`, `get_profile`: names, arguments, descriptions, annotations and
   answer rules from `docs/MCP_TOOLS.md`, plus a `tool_calls` audit row per call. Deploy.
   *Done when:* in MCP Inspector on the live URL, D0001 is refused for a jain eval user and added for a
   Bengaluru veg user.
+  *Written on 24 Dec;* its tests pass with a stand-in for `Eta`. Open: the real `Eta` and the live URL.
 - [ ] **T08 Orders** (3 h) confirmations (cart hash, 300 s, single use), reconfirmation tokens, atomic place,
   a used id is refused and names its order, lazy simulator, track, cancel: service plus REST; inject a `java.time.Clock` so
   tests can move time. *Done when:* JUnit reproduces all 13 `order_scenarios.json` and `simulator.json`.
+  *Written on 24 Dec;* its tests pass with a stand-in for `Eta`. Open: the real `Eta`.
 - [ ] **T09 Order tools + MCP tests** (1.5 h) `preview_order`, `place_order`, `track_order`, `cancel_order`. JUnit through a
   real MCP client on a random port for what needs a clock or two users: an expired id, another user's order, one full
   order. Everything else goes into `evals/mcp_smoke.py`, which also runs against the live URL. Deploy.
   *Done when:* JUnit passes, all of `mcp_smoke.py` passes on the live URL, and a full order with the ₹2,000 two-step works
   from a real client there.
+  *Written on 24 Dec;* its tests pass with a stand-in for `Eta`. Open: the real `Eta` and the live URL.
 
 **Thu night gate: the whole hidden-test surface is live.** T10 waits until this is true.
 
