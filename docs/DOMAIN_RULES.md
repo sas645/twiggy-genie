@@ -128,7 +128,7 @@ Cart warnings: `OVER_BUDGET` (total > profile budget), `NEEDS_RECONFIRMATION` (t
 `preview_order`: `CART_EMPTY` if empty; re-checks that the restaurant is open and in the user's city
 (`OUT_OF_DELIVERY_AREA`) and that every dish is safe; then creates a
 confirmation bound to the user and to a SHA-256 hash of the canonical cart
-`{"address":[lat,lng],"items":[[dish_id,qty,unit_price],…sorted by dish_id],"restaurant_id":…}`.
+`{"address":[lat,lng,address text],"items":[[dish_id,qty,unit_price],…sorted by dish_id],"restaurant_id":…}`.
 Returns `confirmation_id`, `expires_in_seconds: 300`, items, total, `eta_minutes`, `delivery_address`,
 `warnings` and `needs_reconfirmation` (total > 2000).
 
@@ -138,7 +138,8 @@ Returns `confirmation_id`, `expires_in_seconds: 300`, items, total, `eta_minutes
 2. Already used → `CONFIRMATION_USED`, with the id of the order it placed in `details.order_id`. An id works once,
    so a retry or a double click never creates a second order.
 3. Older than 300 s → `CONFIRMATION_EXPIRED`
-4. Cart hash differs from the preview → `CART_CHANGED`
+4. Cart hash differs from the preview → `CART_CHANGED`. The address text is part of the hash, so a new address needs a
+   new yes, too
 5. Restaurant closed or a dish now unsafe → `RESTAURANT_CLOSED` / `ALLERGEN_CONFLICT` / `DIET_CONFLICT`
 6. Total > 2000 and no token → **not placed**; error `RECONFIRMATION_REQUIRED` carrying a new
    `reconfirmation_token` (5 min, single use, bound to this confirmation) and the total. Only this response

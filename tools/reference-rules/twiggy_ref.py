@@ -389,7 +389,7 @@ class Store:
         p, cart = self.users[uid], self.carts[uid]
         canon = {"restaurant_id": cart["restaurant_id"],
                  "items": [[did, cart["items"][did], self.data.dishes[did]["price"]] for did in sorted(cart["items"])],
-                 "address": [p["lat"], p["lng"]]}
+                 "address": [p["lat"], p["lng"], p["address"]]}
         return hashlib.sha256(json.dumps(canon, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
     def _revalidate(self, uid: str) -> dict:

@@ -65,8 +65,9 @@ here as you go.
   `CatalogTools` offer it all over MCP, and `ToolLog` writes one row per call. `mcp_smoke.py` has all 11 checks.
 - **Broke:** nothing in the tests except one that expected a wrong restaurant name. The review found a gap: if the address in
   the profile changes after the preview, the old confirmation still works and the order goes to the new address.
-- **Fixed by:** the gap is still open: the rule in `docs/DOMAIN_RULES.md` compares only the city's coordinates.
-- **Checked:** with a stand-in for `Eta`, all 643 tests and all 13 smoke script lines pass. Claude removed eight safety rules on
+- **Fixed by:** the confirmation compares the address text as well, so a new address needs a new yes (`CART_CHANGED`). The rule
+  used to compare only the city's coordinates; I decided to change it.
+- **Checked:** with a stand-in for `Eta`, all 644 tests and all 13 smoke script lines pass. Claude removed eight safety rules on
   purpose in a copy, and a test noticed each one.
-- **Still open:** `Eta`. Without it, 54 tests fail and everything with a delivery time answers with an error. Not deployed yet.
+- **Still open:** `Eta`. Without it, 55 tests fail and everything with a delivery time answers with an error. Not deployed yet.
 - **AI helped with:** Claude wrote this code, its tests and the smoke checks, and reviewed them.

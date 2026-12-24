@@ -105,6 +105,18 @@ class OrderTest {
         assertThat(codeOf(send(asha, HttpMethod.POST, "/api/orders/preview", ""))).isEqualTo("ALLERGEN_CONFLICT");
     }
 
+    /** The preview showed an address, so the yes was for that address too. */
+    @Test
+    void aNewAddressAfterThePreviewNeedsANewYes() {
+        add(1);
+        String yes = preview().get("confirmation_id").asString();
+        send(asha, HttpMethod.PUT, "/api/profile", "{\"address\": \"12 \\\"New\\\" Street\"}");
+
+        assertThat(codeOf(place(yes))).isEqualTo("CART_CHANGED");
+        JsonNode order = place(preview().get("confirmation_id").asString());
+        assertThat(order.get("delivery_address").asString()).isEqualTo("12 \"New\" Street");
+    }
+
     @Test
     void aSecondYesWorksOnlyForItsOwnOrder() {
         add(6);

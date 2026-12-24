@@ -43,7 +43,8 @@ public enum RefusalCode {
     CONFIRMATION_USED(409, "This confirmation already placed the order in details.order_id, and nothing new was ordered. "
             + "Call track_order to see it. To order again, fill the cart and call preview_order."),
     CONFIRMATION_EXPIRED(409, "The preview is older than 5 minutes. Call preview_order again and re-confirm with the user."),
-    CART_CHANGED(409, "The cart changed after the preview. Call preview_order again and show the new total."),
+    CART_CHANGED(409, "The cart or the delivery address changed after the preview. Call preview_order again and show the "
+            + "new preview."),
     RECONFIRMATION_REQUIRED(409, "The total is above ₹2,000. Ask the user to confirm this exact amount again, then call "
             + "place_order with the same confirmation_id and this reconfirmation_token."),
     RECONFIRMATION_INVALID(409, "Use the token from the latest RECONFIRMATION_REQUIRED response, after the user confirms "

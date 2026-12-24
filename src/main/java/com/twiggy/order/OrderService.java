@@ -82,7 +82,7 @@ public class OrderService {
         }
         PricedCart cart = carts.current(profile);
         if (!CartFingerprint.of(profile, cart).equals(confirmation.cartHash())) {
-            throw new Refusal(RefusalCode.CART_CHANGED, "This isn't the cart that the user said yes to.");
+            throw new Refusal(RefusalCode.CART_CHANGED, "The cart or the address isn't the one that the user said yes to.");
         }
         carts.check(profile, cart);
         if (confirmation.needsReconfirmation()) {

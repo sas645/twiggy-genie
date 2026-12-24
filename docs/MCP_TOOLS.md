@@ -139,7 +139,7 @@ stream, and `curl` sends `*/*`. One small filter sets the header to both types o
 | `CONFIRMATION_NOT_FOUND` | Call preview_order, show the user the preview, and wait for their yes. |
 | `CONFIRMATION_USED` | This confirmation already placed the order in `details.order_id`, and nothing new was ordered. Call track_order to see it. To order again, fill the cart and call preview_order. |
 | `CONFIRMATION_EXPIRED` | The preview is older than 5 minutes. Call preview_order again and re-confirm with the user. |
-| `CART_CHANGED` | The cart changed after the preview. Call preview_order again and show the new total. |
+| `CART_CHANGED` | The cart or the delivery address changed after the preview. Call preview_order again and show the new preview. |
 | `RECONFIRMATION_REQUIRED` | The total is above ₹2,000. Ask the user to confirm this exact amount again, then call place_order with the same confirmation_id and this reconfirmation_token. |
 | `RECONFIRMATION_INVALID` | Use the token from the latest RECONFIRMATION_REQUIRED response, after the user confirms again. |
 | `CANCEL_NOT_ALLOWED` | An order can be cancelled only while it is PLACED or ACCEPTED. Tell the user the status in details.status. |
