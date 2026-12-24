@@ -82,6 +82,10 @@ class McpServerTest {
                 "add_to_cart dish_id* quantity |",
                 "update_cart_item dish_id* quantity* | repeatable",
                 "view_cart | read-only repeatable",
+                "preview_order |",
+                "place_order confirmation_id* reconfirmation_token | destructive repeatable",
+                "track_order order_id | read-only repeatable",
+                "cancel_order order_id* | destructive repeatable",
                 "get_profile | read-only repeatable");
     }
 
