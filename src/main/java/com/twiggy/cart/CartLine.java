@@ -9,6 +9,10 @@ import tools.jackson.databind.annotation.JsonNaming;
 public record CartLine(String dishId, String name, int unitPrice, int quantity, int lineTotal) {
 
     static CartLine of(Dish dish, int quantity) {
-        return new CartLine(dish.id(), dish.name(), dish.price(), quantity, dish.price() * quantity);
+        return of(dish.id(), dish.name(), dish.price(), quantity);
+    }
+
+    public static CartLine of(String dishId, String name, int unitPrice, int quantity) {
+        return new CartLine(dishId, name, unitPrice, quantity, unitPrice * quantity);
     }
 }

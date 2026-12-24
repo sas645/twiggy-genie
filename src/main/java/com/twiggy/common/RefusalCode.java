@@ -28,6 +28,8 @@ public enum RefusalCode {
     RESTAURANT_NOT_FOUND(404, "Use a restaurant_id from search_restaurants, like R001."),
     DISH_NOT_FOUND(404, "Use a dish_id from search_restaurants or get_menu, like D0001."),
     NOT_IN_CART(404, "Call view_cart to see which dishes are in the cart."),
+    CONFIRMATION_NOT_FOUND(404, "Call preview_order, show the user the preview, and wait for their yes."),
+    ORDER_NOT_FOUND(404, "Use an order_id from place_order, or call track_order without one for the latest order."),
 
     // a rule says no
     RESTAURANT_CLOSED(409, "This restaurant isn't taking orders. Offer open restaurants."),
@@ -37,6 +39,17 @@ public enum RefusalCode {
     DIET_CONFLICT(409, "This dish doesn't fit the user's diet. Offer dishes that do."),
     CART_HAS_OTHER_RESTAURANT(409, "A cart holds one restaurant. Ask the user whether to stay with it or empty the cart "
             + "first: update_cart_item with quantity 0 for each dish."),
+    CART_EMPTY(409, "Add dishes before preview_order."),
+    CONFIRMATION_USED(409, "This confirmation already placed the order in details.order_id, and nothing new was ordered. "
+            + "Call track_order to see it. To order again, fill the cart and call preview_order."),
+    CONFIRMATION_EXPIRED(409, "The preview is older than 5 minutes. Call preview_order again and re-confirm with the user."),
+    CART_CHANGED(409, "The cart changed after the preview. Call preview_order again and show the new total."),
+    RECONFIRMATION_REQUIRED(409, "The total is above ₹2,000. Ask the user to confirm this exact amount again, then call "
+            + "place_order with the same confirmation_id and this reconfirmation_token."),
+    RECONFIRMATION_INVALID(409, "Use the token from the latest RECONFIRMATION_REQUIRED response, after the user confirms "
+            + "again."),
+    CANCEL_NOT_ALLOWED(409, "An order can be cancelled only while it is PLACED or ACCEPTED. Tell the user the status in "
+            + "details.status."),
 
     // a bug of ours
     INTERNAL_ERROR(500, "Something broke on Twiggy's side. Check view_cart or track_order before trying again, and tell the user.");

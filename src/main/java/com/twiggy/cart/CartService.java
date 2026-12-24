@@ -84,7 +84,20 @@ public class CartService {
     @Transactional(readOnly = true)
     public CartView view(Long userId) {
         Profile profile = profiles.of(userId);
-        return CartView.of(carts.findById(userId).map(cart -> price(profile, cart)).orElse(PricedCart.EMPTY), profile);
+        return CartView.of(current(profile), profile);
+    }
+
+    /** The cart with today's prices, for a preview or an order. */
+    public PricedCart current(Profile profile) {
+        return carts.findById(profile.userId()).map(cart -> price(profile, cart)).orElse(PricedCart.EMPTY);
+    }
+
+    /** Asks the rules again about every dish: since it was added, the restaurant or the profile may have changed. */
+    public void check(Profile profile, PricedCart cart) {
+        if (cart.isEmpty()) {
+            throw new Refusal(RefusalCode.CART_EMPTY, "The cart is empty.");
+        }
+        cart.lines().forEach(line -> OrderRules.check(profile, cart.restaurant(), dishOf(line.dishId())));
     }
 
     private PricedCart price(Profile profile, Cart cart) {

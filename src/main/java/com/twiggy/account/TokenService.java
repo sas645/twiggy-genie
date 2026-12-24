@@ -1,14 +1,11 @@
 package com.twiggy.account;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
+import com.twiggy.common.Sha256;
 import java.security.SecureRandom;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Base64;
-import java.util.HexFormat;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,7 +39,7 @@ public class TokenService {
         RANDOM.nextBytes(random);
         String token = "tw_" + Base64.getUrlEncoder().withoutPadding().encodeToString(random);
         Instant now = clock.instant();
-        tokens.save(new ApiToken(userId, hash(token), label, now, now.plus(LIFETIME)));
+        tokens.save(new ApiToken(userId, Sha256.hex(token), label, now, now.plus(LIFETIME)));
         return token;
     }
 
@@ -61,22 +58,13 @@ public class TokenService {
 
     /** The user a token belongs to, or nothing when it is unknown or too old. */
     public Optional<Long> findUser(String token) {
-        return tokens.findByTokenHash(hash(token))
+        return tokens.findByTokenHash(Sha256.hex(token))
                 .filter(found -> found.expiresAt().isAfter(clock.instant()))
                 .map(ApiToken::userId);
     }
 
     @Transactional
     void delete(String token) {
-        tokens.deleteByTokenHash(hash(token));
-    }
-
-    private static String hash(String token) {
-        try {
-            byte[] hash = MessageDigest.getInstance("SHA-256").digest(token.getBytes(StandardCharsets.UTF_8));
-            return HexFormat.of().formatHex(hash);
-        } catch (NoSuchAlgorithmException impossible) {
-            throw new IllegalStateException("Every Java has SHA-256", impossible);
-        }
+        tokens.deleteByTokenHash(Sha256.hex(token));
     }
 }
