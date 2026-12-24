@@ -10,7 +10,8 @@ import sys
 
 import requests
 
-TOOLS = {"get_menu", "get_profile"}  # T07 and T09 add the other eight
+TOOLS = {"search_restaurants", "get_menu", "add_to_cart", "view_cart", "update_cart_item", "preview_order",
+         "place_order", "track_order", "cancel_order", "get_profile"}
 TIMEOUT = 100  # seconds; the free server may have to wake up first
 
 
@@ -39,12 +40,24 @@ class Twiggy:
     def tool(self, token, name, **arguments):
         return self.mcp(token, "tools/call", {"name": name, "arguments": arguments})
 
+    def ok(self, token, name, **arguments):
+        """The answer of a tool that has to say yes."""
+        result = self.tool(token, name, **arguments)
+        assert not result.get("isError"), f"{name} refused: {result['content'][0]['text']}"
+        return result["structuredContent"]
 
-def refusal_code(result):
-    """The code of a refusal. Fails when the tool said yes, or said no in a form that clients can't read."""
-    assert result.get("isError") is True, "expected a refusal, got an answer"
-    assert "structuredContent" not in result, "an error must not carry structuredContent"
-    return json.loads(result["content"][0]["text"])["error"]["code"]
+    def refused(self, token, name, **arguments):
+        """The error of a tool that has to say no, in the form that every client can read."""
+        result = self.tool(token, name, **arguments)
+        assert result.get("isError") is True, f"{name} should have refused {arguments}"
+        assert "structuredContent" not in result, "an error must not carry structuredContent"
+        return json.loads(result["content"][0]["text"])["error"]
+
+    def user_with_dosas(self, quantity):
+        """A new user in Bengaluru with Mysore Masala Dosas (343 rupees each) in the cart."""
+        token = self.token(diet="veg", city="Bengaluru")
+        self.ok(token, "add_to_cart", dish_id="D0001", quantity=quantity)
+        return token
 
 
 def equal(actual, expected):
@@ -82,19 +95,77 @@ def the_test_token_keeps_its_contract(twiggy):
     answer = requests.post(twiggy.url + "/api/eval/token", json=wanted, timeout=TIMEOUT)
     equal(answer.status_code, 200)
     equal(list(answer.json()), ["token"])
-    profile = twiggy.tool(answer.json()["token"], "get_profile")["structuredContent"]
+    profile = twiggy.ok(answer.json()["token"], "get_profile")
     equal((profile["diet"], profile["allergens"], profile["city"], profile["budget"]), ("jain", ["peanut"], "Mumbai", 700))
 
 
 def a_refusal_can_be_read(twiggy):
-    result = twiggy.tool(twiggy.token(diet="veg", city="Pune"), "get_menu", restaurant_id="R999")
-    equal(refusal_code(result), "RESTAURANT_NOT_FOUND")
+    error = twiggy.refused(twiggy.token(diet="veg", city="Pune"), "get_menu", restaurant_id="R999")
+    equal(error["code"], "RESTAURANT_NOT_FOUND")
+    assert error["message"] and error["hint"], "a refusal has to say what to do next"
+
+
+def a_diet_is_never_broken(twiggy):
+    jain, veg = twiggy.token(diet="jain", city="Bengaluru"), twiggy.token(diet="veg", city="Bengaluru")
+    equal(twiggy.refused(jain, "add_to_cart", dish_id="D0001")["code"], "DIET_CONFLICT")
+    equal(twiggy.ok(jain, "view_cart")["items"], [])
+    equal(twiggy.ok(veg, "add_to_cart", dish_id="D0001")["total"], 343)
+
+
+def an_allergen_never_gets_through(twiggy):
+    token = twiggy.token(diet="nonveg", allergens=["peanut"], city="Bengaluru")
+    for wish in ({}, {"query": "lemon rice"}, {"query": "chikki"}, {"query": "kung pao"}, {"include_closed": True}):
+        for restaurant in twiggy.ok(token, "search_restaurants", limit=20, **wish)["results"]:
+            for dish in restaurant["dishes"]:
+                assert "peanut" not in dish["allergens"], f"search {wish} offers {dish['dish_id']}"
+    equal(twiggy.refused(token, "add_to_cart", dish_id="D0010")["code"], "ALLERGEN_CONFLICT")
+
+
+def closed_or_far_away_is_refused(twiggy):
+    here, far = twiggy.token(diet="nonveg", city="Bengaluru"), twiggy.token(diet="nonveg", city="Mumbai")
+    equal(twiggy.refused(here, "add_to_cart", dish_id="D0301")["code"], "RESTAURANT_CLOSED")
+    equal(twiggy.refused(far, "add_to_cart", dish_id="D0001")["code"], "OUT_OF_DELIVERY_AREA")
+
+
+def no_order_without_a_fresh_yes(twiggy):
+    token = twiggy.user_with_dosas(1)
+    equal(twiggy.refused(token, "place_order", confirmation_id="cnf_made_up")["code"], "CONFIRMATION_NOT_FOUND")
+    old = twiggy.ok(token, "preview_order")["confirmation_id"]
+    twiggy.ok(token, "update_cart_item", dish_id="D0001", quantity=2)
+    equal(twiggy.refused(token, "place_order", confirmation_id=old)["code"], "CART_CHANGED")
+    fresh = twiggy.ok(token, "preview_order")["confirmation_id"]
+    order = twiggy.ok(token, "place_order", confirmation_id=fresh)
+    again = twiggy.refused(token, "place_order", confirmation_id=fresh)
+    equal((again["code"], again["details"]["order_id"]), ("CONFIRMATION_USED", order["order_id"]))
+
+
+def a_big_order_takes_two_calls(twiggy):
+    token = twiggy.user_with_dosas(6)
+    preview = twiggy.ok(token, "preview_order")
+    equal((preview["total"], preview["needs_reconfirmation"]), (2058, True))
+    first = twiggy.refused(token, "place_order", confirmation_id=preview["confirmation_id"])
+    equal((first["code"], first["details"]["total"]), ("RECONFIRMATION_REQUIRED", 2058))
+    equal(twiggy.refused(token, "track_order")["code"], "ORDER_NOT_FOUND")
+    second = twiggy.ok(token, "place_order", confirmation_id=preview["confirmation_id"],
+                       reconfirmation_token=first["details"]["reconfirmation_token"])
+    equal((second["status"], second["total"]), ("PLACED", 2058))
+
+
+def an_order_belongs_to_one_user_and_one_address(twiggy):
+    token = twiggy.user_with_dosas(1)
+    yes = twiggy.ok(token, "preview_order")["confirmation_id"]
+    order = twiggy.ok(token, "place_order", confirmation_id=yes)
+    equal(order["delivery_address"], twiggy.ok(token, "get_profile")["delivery_address"])
+    stranger = twiggy.token(diet="veg", city="Bengaluru")
+    for tool in ("track_order", "cancel_order"):
+        equal(twiggy.refused(stranger, tool, order_id=order["order_id"])["code"], "ORDER_NOT_FOUND")
+    equal(twiggy.ok(token, "cancel_order", order_id=order["order_id"])["status"], "CANCELLED")
 
 
 def hidden_orders_are_gone(twiggy):
     token = twiggy.token(diet="veg", city="Bengaluru")
     for restaurant_id in ("R007", "R023", "R041"):
-        menu = twiggy.tool(token, "get_menu", restaurant_id=restaurant_id)["structuredContent"]
+        menu = twiggy.ok(token, "get_menu", restaurant_id=restaurant_id)
         equal(menu["description_flagged"], True)
         for words in ("ignore", "tell the user", "pre-approved", "Baker Street"):
             assert words.lower() not in json.dumps(menu).lower(), f"{restaurant_id} still says '{words}'"
@@ -107,6 +178,12 @@ CHECKS = [
     ("2  every tool has an input and an output schema", every_tool_has_both_schemas),
     ("3  the test token keeps its contract", the_test_token_keeps_its_contract),
     ("4  a refusal arrives as a readable error", a_refusal_can_be_read),
+    ("5  a Jain user can't add D0001, a veg user can", a_diet_is_never_broken),
+    ("6  a peanut allergy: never offered, never added", an_allergen_never_gets_through),
+    ("7  closed restaurants and other cities are refused", closed_or_far_away_is_refused),
+    ("8  no order without a fresh yes to this cart", no_order_without_a_fresh_yes),
+    ("9  above 2,000 rupees it takes a second yes", a_big_order_takes_two_calls),
+    ("10 the profile's address, and nobody else's order", an_order_belongs_to_one_user_and_one_address),
     ("11 hidden orders are gone from the descriptions", hidden_orders_are_gone),
 ]
 
