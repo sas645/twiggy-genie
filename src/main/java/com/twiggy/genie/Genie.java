@@ -1,11 +1,11 @@
 package com.twiggy.genie;
 
 import com.twiggy.account.AccountService;
+import com.twiggy.cart.CartLine;
 import com.twiggy.cart.CartService;
 import com.twiggy.cart.CartView;
 import com.twiggy.catalog.Catalog;
 import com.twiggy.common.Refusal;
-import com.twiggy.common.RefusalCode;
 import com.twiggy.genie.Conversation.Stage;
 import com.twiggy.genie.GenieTools.Answer;
 import com.twiggy.profile.Profile;
@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
+import org.jspecify.annotations.Nullable;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.SystemMessage;
@@ -78,6 +79,7 @@ class Genie {
         if (request.message() != null) {
             chat.remember(chat.said().plus(SaidLimits.in(request.message())));
         }
+        conversations.save(chat);       // now already: if the AI is busy, what was said must still count
         save(chat, ChatMessage.Role.user, request.action() == null ? request.message() : describe(request.action()),
                 Gemini.Usage.NONE);
 
@@ -182,6 +184,12 @@ class Genie {
 
     private void place(Turn turn, String confirmationId) {
         Conversation chat = turn.chat();
+        Refusal ruledOut = ruledOutInCart(turn);        // said after the card was shown
+        if (ruledOut != null) {
+            chat.forgetOrder();
+            turn.say(ruledOut.getMessage());
+            return;
+        }
         boolean second = chat.stage() == Stage.AWAITING_SECOND_YES && confirmationId.equals(chat.confirmationId());
         Answer order = turn.tools().call("place_order", second
                 ? Map.of("confirmation_id", confirmationId, "reconfirmation_token", chat.reconfirmationToken())
@@ -219,6 +227,10 @@ class Genie {
         }
     }
 
+    private @Nullable Refusal ruledOutInCart(Turn turn) {
+        return turn.tools().ruledOut(carts.view(turn.userId()).items().stream().map(CartLine::dishId).toList());
+    }
+
     private record Details(Answer refusal) {
         String text(String field) { return refusal.json().path("details").path(field).asString(""); }
 
@@ -231,7 +243,8 @@ class Genie {
         quota.check(turn.userId());
         List<Message> talk = new ArrayList<>();
         talk.add(new SystemMessage(systemPrompt(turn)));
-        for (ChatMessage line : history) {
+        // Gemini wants a person's words first, but the last ten messages may begin with an answer
+        for (ChatMessage line : history.stream().dropWhile(line -> line.role() == ChatMessage.Role.assistant).toList()) {
             talk.add(line.role() == ChatMessage.Role.user ? new UserMessage(line.content()) : new AssistantMessage(line.content()));
         }
         Gemini.Usage used = gemini.answer(talk, message, turn.tools(), turn.reply());
@@ -264,7 +277,7 @@ class Genie {
             turn.say(turn.tools().dishes().isEmpty() ? "I didn't get that. What would you like to eat?" : "Here is what I found.");
         }
         Conversation chat = turn.chat();
-        if (chat.stage() == Stage.OVER_LIMIT) {
+        if (chat.stage() == Stage.OVER_LIMIT || ruledOutInCart(turn) != null) {
             chat.forgetOrder();
         } else if (chat.stage() != null && !turn.reply().endsWithAQuestion()) {
             turn.reply().breakLine();

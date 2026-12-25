@@ -223,6 +223,43 @@ class GenieTest {
 
         Answer answer = say("oh wait, I'm vegetarian");
         assertThat(answer.names()).doesNotContain("preview", "order");
+        assertThat(answer.text()).isEqualTo("The chicken has to go.");
+    }
+
+    @Test
+    void theOldCardDoesNotOrderFoodThatWasRuledOutLater() throws Exception {
+        asha = TestUsers.bearer(mvc, "nonveg", "Bengaluru");
+        String card = press("add", Map.of("dish_id", CHICKEN)).first("preview").get("confirmation_id").asString();
+        GEMINI.thenSays("Good to know.");
+        say("by the way, I'm vegetarian");
+
+        Answer pressed = press("confirm", Map.of("confirmation_id", card));
+        assertThat(pressed.names()).doesNotContain("order");
+        assertThat(pressed.text()).contains("which you ruled out in this chat");
+    }
+
+    @Test
+    void aBusyAiForgetsNothingThatWasSaid() throws Exception {
+        asha = TestUsers.bearer(mvc, "nonveg", "Bengaluru");
+        press("add", Map.of("dish_id", DOSA));
+        assertThat(say("I'm vegetarian, no peanuts").names()).as("no model has quota").contains("error");
+
+        assertThat(press("add", Map.of("dish_id", LEMON_RICE_WITH_PEANUT)).names()).doesNotContain("cart");
+        press("add", Map.of("dish_id", DOSA));
+        say("and something to drink");
+        assertThat(say("yes").names()).as("the last question wasn't about the order").doesNotContain("order");
+    }
+
+    @Test
+    void theMemoryStartsWithWordsOfThePerson() throws Exception {
+        GEMINI.thenSays("Hello.");
+        say("hi");
+        say("dosa please");                                  // no quota, so this message has no answer
+        for (int i = 0; i < 5; i++) {
+            GEMINI.thenSays("Answer " + i + ".");
+            say("question " + i);
+        }
+        assertThat(GEMINI.requests.getLast().at("/contents/0/role").asString()).isEqualTo("user");
     }
 
     @Test

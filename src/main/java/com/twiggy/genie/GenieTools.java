@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -138,6 +139,12 @@ class GenieTools implements AutoCloseable {
         return catalog.dish(String.valueOf(args.get("dish_id"))).map(this::refusalFor).orElse(null);
     }
 
+    /** The first of these dishes that the person has ruled out in the chat, or null. */
+    @Nullable Refusal ruledOut(List<String> dishIds) {
+        return dishIds.stream().flatMap(id -> catalog.dish(id).stream()).map(this::refusalFor).filter(Objects::nonNull)
+                .findFirst().orElse(null);
+    }
+
     private @Nullable Refusal refusalFor(Dish dish) {
         List<String> conflicts = said.conflicts(dish);
         if (conflicts.isEmpty()) {
@@ -179,13 +186,9 @@ class GenieTools implements AutoCloseable {
                 yield answer;
             }
             case "preview_order" -> {       // "I'm vegetarian", said when the chicken was already in the cart
-                for (JsonNode line : answer.json().path("items")) {
-                    Refusal refusal = catalog.dish(line.path("dish_id").asString()).map(this::refusalFor).orElse(null);
-                    if (refusal != null) {
-                        yield refused(refusal);
-                    }
-                }
-                yield answer;
+                Refusal ruledOut = ruledOut(answer.json().path("items").valueStream()
+                        .map(line -> line.path("dish_id").asString()).toList());
+                yield ruledOut == null ? answer : refused(ruledOut);
             }
             default -> answer;
         };
