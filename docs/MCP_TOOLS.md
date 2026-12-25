@@ -69,7 +69,8 @@ A graders' agent sees only these words, so they say what the tool does, when to 
 | `update_cart_item` | Set how many of a dish are in the cart (it replaces the number, it doesn't add). 0 removes the dish. |
 | `get_profile` | The user's diet, allergens, city, budget and delivery address. The server applies them to every call, so don't ask the user for them. |
 
-Arguments that need words: `query` "dish or cuisine words, like paneer or biryani; it never matches restaurant names" ·
+Arguments that need words: `query` "dish or cuisine words, like paneer or biryani; it never matches restaurant names,
+and words like spicy, light, quick or jain find nothing: leave them out and use the other arguments" ·
 `restaurant_name` "words from a restaurant's name" · `cuisine` "one of Biryani, Chinese, Desserts, Healthy, North
 Indian, Seafood, South Indian, Street Food" · `max_price` "highest price of one dish, in rupees" · `max_eta_minutes`
 "longest time to the door: cooking plus travel" · `spice_min`, `spice_max` "0 none to 5 very hot; spicy usually means

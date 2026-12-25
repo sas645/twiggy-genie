@@ -36,7 +36,8 @@ class CatalogTools {
     SearchResult searchRestaurants(
             CallToolRequest request,
             @McpToolParam(required = false, description = "dish or cuisine words, like paneer or biryani; it never matches "
-                    + "restaurant names") String query,
+                    + "restaurant names, and words like spicy, light, quick or jain find nothing: leave them out and use the "
+                    + "other arguments") String query,
             @McpToolParam(required = false, description = "words from a restaurant's name") String restaurant_name,
             @McpToolParam(required = false, description = "one of Biryani, Chinese, Desserts, Healthy, North Indian, Seafood, "
                     + "South Indian, Street Food") String cuisine,
