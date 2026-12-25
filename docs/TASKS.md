@@ -74,10 +74,11 @@ commits on the day the work is done, never with a changed date.
   `POST /api/eval/token` answers HTTP 200 with exactly `{"token": "..."}` and ignores fields it doesn't know.
   *Done when:* tests cover the eval token contract, `diet_normalization.json`, `allergen_normalization.json`,
   and user A can't read user B's profile.
-- [ ] **T04 Dish safety + ETA** (1.5 h) `DishSafety`, `Eta`, an in-memory `Catalog`. **I write `Eta` myself, without
+- [x] **T04 Dish safety + ETA** (1.5 h) `DishSafety`, `Eta`, an in-memory `Catalog`. **I write `Eta` myself, without
   AI:** it's a ten-line formula, and 3,000 golden cases tell me whether it's right. Load it in an `ApplicationRunner`, not
   in a constructor (the Docker build starts the app once without a database), and let `/api/health` answer 503 until
   it's loaded. *Done when:* JUnit reproduces `dish_safety.json` and `eta_all_dishes.json` (all 3,000).
+  *Done on 26 Dec.* In the end I asked Claude to write `Eta` as well.
 - [ ] **T05 Search + menu** (2 h) `CatalogService.search(...)` and `getMenu(...)` exactly as in DOMAIN_RULES, plus
   their REST endpoints (table in `ARCHITECTURE.md`): thin controllers with no rules inside.
   *Done when:* JUnit reproduces all 17 cases in `search.json`, and `GET /api/restaurants` filters on the live URL.
@@ -86,25 +87,25 @@ commits on the day the work is done, never with a changed date.
 
 ## Thu 24: cart, orders, all the MCP tools
 
-- [ ] **T06 Cart** (1.5 h) add, update, clear, view with warnings: service plus REST.
+- [x] **T06 Cart** (1.5 h) add, update, clear, view with warnings: service plus REST.
   *Done when:* JUnit reproduces `add_to_cart.json`.
-  *Written on 24 Dec;* its tests pass with a stand-in for `Eta`. Open: the real `Eta`.
+  *Written on 24 Dec;* its tests pass with a stand-in for `Eta`. The real `Eta` is in since 26 Dec.
 - [ ] **T07 First MCP tools** (1.5 h) `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`,
   `update_cart_item`, `get_profile`: names, arguments, descriptions, annotations and
   answer rules from `docs/MCP_TOOLS.md`, plus a `tool_calls` audit row per call. Deploy.
   *Done when:* in MCP Inspector on the live URL, D0001 is refused for a jain eval user and added for a
   Bengaluru veg user.
-  *Written on 24 Dec;* its tests pass with a stand-in for `Eta`. Open: the real `Eta` and the live URL.
-- [ ] **T08 Orders** (3 h) confirmations (cart hash, 300 s, single use), reconfirmation tokens, atomic place,
+  *Written on 24 Dec;* its tests pass with a stand-in for `Eta`. The real `Eta` is in since 26 Dec. Open: the live URL.
+- [x] **T08 Orders** (3 h) confirmations (cart hash, 300 s, single use), reconfirmation tokens, atomic place,
   a used id is refused and names its order, lazy simulator, track, cancel: service plus REST; inject a `java.time.Clock` so
   tests can move time. *Done when:* JUnit reproduces all 13 `order_scenarios.json` and `simulator.json`.
-  *Written on 24 Dec;* its tests pass with a stand-in for `Eta`. Open: the real `Eta`.
+  *Written on 24 Dec;* its tests pass with a stand-in for `Eta`. The real `Eta` is in since 26 Dec.
 - [ ] **T09 Order tools + MCP tests** (1.5 h) `preview_order`, `place_order`, `track_order`, `cancel_order`. JUnit through a
   real MCP client on a random port for what needs a clock or two users: an expired id, another user's order, one full
   order. Everything else goes into `evals/mcp_smoke.py`, which also runs against the live URL. Deploy.
   *Done when:* JUnit passes, all of `mcp_smoke.py` passes on the live URL, and a full order with the ₹2,000 two-step works
   from a real client there.
-  *Written on 24 Dec;* its tests pass with a stand-in for `Eta`. Open: the real `Eta` and the live URL.
+  *Written on 24 Dec;* its tests pass with a stand-in for `Eta`. The real `Eta` is in since 26 Dec. Open: the live URL.
 
 **Thu night gate: the whole hidden-test surface is live.** T10 waits until this is true.
 
@@ -117,7 +118,7 @@ commits on the day the work is done, never with a changed date.
   and in total, so a public link can't use up the free quota before 31 Jan.
   *Done when:* with `curl` on the live URL, one message searches and fills the cart, and a "yes" after the preview
   places the order.
-  *Written on 25 Dec;* its tests pass with a stand-in for `Eta` and one for Gemini. Open: both real ones, and the live URL.
+  *Written on 25 Dec;* its tests pass with a stand-in for `Eta` and one for Gemini. The real `Eta` is in since 26 Dec. Open: the real Gemini and the live URL.
 - [ ] **T11 Genie frontend** (2.5 h) copy the finished design (link in `notes/PROMPTS.md`; look rules in `CLAUDE.md`; the
   46 dish pictures are ready in `notes/plates/`):
   three pages. Login and sign-up with the guest button; chat with visible tool calls, dish pictures, the live cart on your

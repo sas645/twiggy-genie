@@ -29,6 +29,7 @@ processor core on this PC. On Render itself, the T00 skeleton
 | First chat after a start | 14 to 24 s; later chats 2 to 4 s (without the AI's own thinking time) |
 | Five chats at once | 6.5 to 10 s each, none failed |
 | Memory, after 10,000 tool calls | peak 358 MB of the 512 |
+| The finished app on 26 Dec, 120 chats with a stand-in for Gemini, three at a time (on Windows, not on Render) | peak 405 MB |
 
 **Class cache:** Java normally reads and checks thousands of classes on every start. We start the app once while the
 image is built, Java writes down what it loaded, and later starts reuse that file. It's

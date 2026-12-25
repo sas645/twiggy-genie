@@ -1,6 +1,6 @@
 # Architecture
 
-This describes the code as of 25 Dec. One class is still empty: `Eta`, the travel time.
+This describes the code as of 26 Dec.
 
 ## Overview
 

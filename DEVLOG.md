@@ -89,3 +89,12 @@ here as you go.
   intents against the stand-in and notices runs that were broken on purpose.
 - **Still open:** `Eta`, the real Gemini, a run on the live link, a real MCP client app. So there are no eval numbers yet.
 - **AI helped with:** Claude wrote all of this, tested it and found the mistakes. I asked for the remaining tasks in one go.
+
+### 2026-12-26 00:35 · T04 Travel time
+- **Changed:** `Eta` works out the distance to a restaurant (haversine formula) and the minutes on the road: 30% more than the
+  straight line, at 25 km/h, rounded up. Search, menus, carts and orders need it, so they work now.
+- **Broke:** nothing. All 3,000 golden cases were right the first time.
+- **Checked:** all 700 tests and all 13 smoke checks pass in the real project. The Docker file's steps for the jar and the class
+  cache work outside Docker. With Render's memory settings, 120 chats three at a time used 405 MB at most.
+- **Still open:** the real Gemini, Neon, the deploy and the eval numbers.
+- **AI helped with:** Claude wrote it. I had planned to write this class myself, but asked Claude for it to save time.

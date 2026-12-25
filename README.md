@@ -2,10 +2,9 @@
 
 Order food from any AI assistant over MCP, safely. Built for India AI Open, Round 2 (AI Engineer · Build).
 
-**Status, 25 Dec (day 4 of 5):** all parts are written: the Commerce API, the ten MCP tools, Genie and the web pages. The live
-link still runs the skeleton of 22 Dec. Two things are missing before the rest can go live: the travel time formula (search,
-menus, carts and orders answer with an error until it's in) and the first run against the real Gemini.
-[Feature status](#feature-status) shows what works on the link.
+**Status, 26 Dec (day 5 of 5):** all parts are written and tested on my computer: the Commerce API, the ten MCP tools, Genie
+and the web pages. The live link still runs the skeleton of 22 Dec until the next deploy, and Genie hasn't talked to the real
+Gemini yet. [Feature status](#feature-status) shows what works on the link.
 
 **Live app:** https://twiggy-genie-2jst.onrender.com (the MCP endpoint will be at `/mcp`)
 
@@ -99,8 +98,8 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
 | Item | Status | Notes |
 |---|---|---|
 | M1 Auth and profile | ❌ | API and pages written and tested, not deployed yet |
-| M2 Commerce API (filters, ETA, lifecycle, closed rules) | ❌ | written, not deployed yet; waits for the travel time formula |
-| M3 MCP server (8 tools, per-user auth, confirmation id) | ❌ | all 10 tools written, not deployed yet; most wait for the travel time formula |
+| M2 Commerce API (filters, ETA, lifecycle, closed rules) | ❌ | written and tested, not deployed yet |
+| M3 MCP server (8 tools, per-user auth, confirmation id) | ❌ | all 10 tools written and tested, not deployed yet |
 | M4 Genie (multi-turn, one clarifying question, yes before ordering) | ❌ | written and tested with a stand-in for Gemini; not deployed yet |
 | M5 Guardrails in code (allergen, diet, ₹2,000, injections) | ❌ | written under the tools and in Genie, not deployed yet |
 | M6 Evals (at least 25 intents) | ❌ | the script is ready, no real run yet |
@@ -120,7 +119,8 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
   On 25 Dec I asked it to finish the remaining tasks in one go. Per-task detail, including what broke: `DEVLOG.md`.
 - **Screens and pictures (22 Dec):** the look was designed with Claude. The steel plate, the cloth and the 46 dish pictures are
   3D renders made by a Python script Claude wrote, with the free renderer Mitsuba 3. They aren't photos of real food.
-- **Where I didn't use AI:** the "Without AI" lines in `DEVLOG.md`. I'll collect them here before I submit.
+- **Where I didn't use AI:** I created the GitHub repo and the Render account, and pushed the code. I turned down two screen
+  designs because they looked generic. I decided that a new delivery address needs a new yes, even after the preview.
 - **In the product:** Genie runs on free Gemini models, three of them tried in order. On the free tier
   Google may use prompts to improve its products, so please don't type private details.
 
