@@ -1,11 +1,14 @@
 package com.twiggy.mcp;
 
 import com.twiggy.catalog.CatalogService;
+import com.twiggy.catalog.MealPlan;
+import com.twiggy.catalog.MealPlanner;
 import com.twiggy.catalog.Menu;
 import com.twiggy.catalog.SearchFilters;
 import com.twiggy.catalog.SearchResult;
 import com.twiggy.profile.ProfileService;
 import io.modelcontextprotocol.spec.McpSchema.CallToolRequest;
+import java.util.List;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Component;
@@ -19,18 +22,21 @@ class CatalogTools {
     private final ToolRunner tools;
     private final CatalogService catalog;
     private final ProfileService profiles;
+    private final MealPlanner planner;
 
-    CatalogTools(ToolRunner tools, CatalogService catalog, ProfileService profiles) {
+    CatalogTools(ToolRunner tools, CatalogService catalog, ProfileService profiles, MealPlanner planner) {
         this.tools = tools;
         this.catalog = catalog;
         this.profiles = profiles;
+        this.planner = planner;
     }
 
     @McpTool(name = "search_restaurants", generateOutputSchema = true,
             description = "Find dishes the signed-in user can order now: open restaurants in their city, and only dishes that "
                     + "fit their diet and allergens (hidden_by_profile counts what was left out and why). Returns the "
                     + "best-rated restaurants with up to 5 matching dishes each. Set only the filters the user asked for. "
-                    + "If nothing matches, tell the user which limit to relax; don't drop it yourself.",
+                    + "If nothing matches, closest names each limit that is in the way and the value that would find "
+                    + "something: tell the user, don't change it yourself.",
             annotations = @McpTool.McpAnnotations(title = "Search dishes", readOnlyHint = true, destructiveHint = false,
                     idempotentHint = true, openWorldHint = false))
     SearchResult searchRestaurants(
@@ -63,5 +69,25 @@ class CatalogTools {
     Menu getMenu(CallToolRequest request,
                  @McpToolParam(description = "id from search_restaurants, like R001") String restaurant_id) {
         return tools.run(request, userId -> catalog.menu(restaurant_id, profiles.of(userId)));
+    }
+
+    @McpTool(name = "plan_meal", generateOutputSchema = true,
+            description = "Plan one dish per person for a group, from one restaurant and within one total. Use it for requests "
+                    + "like \"dinner for 4 under 1200, one is Jain\", not for a number of one dish. The user's own diet and "
+                    + "allergens count for every dish. This changes nothing: show the plan, and after the user agrees call "
+                    + "add_to_cart for each dish.",
+            annotations = @McpTool.McpAnnotations(title = "Plan a meal for a group", readOnlyHint = true, destructiveHint = false,
+                    idempotentHint = true, openWorldHint = false))
+    MealPlan planMeal(CallToolRequest request,
+                      @McpToolParam(description = "how many people eat, 1 to 50") Integer people,
+                      @McpToolParam(required = false, description = "most rupees for all together") Integer max_total,
+                      @McpToolParam(required = false, description = "one entry for each guest with a special need, like "
+                              + "[\"jain\", \"no peanut\"]") List<String> for_one,
+                      @McpToolParam(required = false, description = "needs that count for every guest, like [\"veg\"]")
+                              List<String> for_everyone,
+                      @McpToolParam(required = false, description = "one of the cuisines of search_restaurants") String cuisine,
+                      @McpToolParam(required = false, description = "longest time to the door") Integer max_eta_minutes) {
+        var wish = new MealPlanner.Wish(people == null ? 0 : people, max_total, for_one, for_everyone, cuisine, max_eta_minutes);
+        return tools.run(request, userId -> planner.plan(wish, profiles.of(userId)));
     }
 }

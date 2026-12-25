@@ -16,6 +16,7 @@ public enum RefusalCode {
     INVALID_NAME(400, "Use 1 to 60 characters."),
     INVALID_EMAIL(400, "Use an address like asha@example.com."),
     INVALID_PASSWORD(400, "Use 8 to 72 characters."),
+    INVALID_PEOPLE(400, "Plan for 1 to 50 people, with at most one entry in for_one for each of them."),
     INVALID_QUANTITY(400, "Use a whole number from 1 to 50. update_cart_item also takes 0, which removes the dish."),
 
     INVALID_MESSAGE(400, "Send a message of at most 500 characters, or an action with its dish_id, quantity or confirmation_id."),
@@ -43,6 +44,7 @@ public enum RefusalCode {
     DIET_CONFLICT(409, "This dish doesn't fit the user's diet. Offer dishes that do."),
     CART_HAS_OTHER_RESTAURANT(409, "A cart holds one restaurant. Ask the user whether to stay with it or empty the cart "
             + "first: update_cart_item with quantity 0 for each dish."),
+    NO_MEAL_PLAN(409, "Tell the user why, and the lowest possible total if details.least_total is there. Ask what to change."),
     CART_EMPTY(409, "Add dishes before preview_order."),
     CONFIRMATION_USED(409, "This confirmation already placed the order in details.order_id, and nothing new was ordered. "
             + "Call track_order to see it. To order again, fill the cart and call preview_order."),

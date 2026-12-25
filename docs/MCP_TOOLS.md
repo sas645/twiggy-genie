@@ -35,7 +35,7 @@ and mark these users `eval`. `budget` is optional (default 500); allergens are n
 
 | Tool | Arguments | Returns | Errors |
 |---|---|---|---|
-| `search_restaurants` | `query?`, `restaurant_name?`, `cuisine?`, `veg_only?` (bool), `max_price?` (int ₹ per dish), `min_rating?` (restaurant), `max_eta_minutes?`, `spice_min?`, `spice_max?` (0–5), `include_closed?` (default false), `limit?` (restaurants: default 5, max 20) | `results[]`: restaurant_id, name, cuisine, rating, is_open, open_hours, distance_km, travel_minutes, `dishes[]` (the best 5 that match: dish_id, name, price, veg_type, jain_friendly, spice_level, allergens, rating, prep_minutes, eta_minutes), more_dishes; `total_matches`; `has_more`; `hidden_by_profile`; `applied_profile_filters` | none |
+| `search_restaurants` | `query?`, `restaurant_name?`, `cuisine?`, `veg_only?` (bool), `max_price?` (int ₹ per dish), `min_rating?` (restaurant), `max_eta_minutes?`, `spice_min?`, `spice_max?` (0–5), `include_closed?` (default false), `limit?` (restaurants: default 5, max 20) | `results[]`: restaurant_id, name, cuisine, rating, is_open, open_hours, distance_km, travel_minutes, `dishes[]` (the best 5 that match: dish_id, name, price, veg_type, jain_friendly, spice_level, allergens, rating, prep_minutes, eta_minutes), more_dishes; `total_matches`; `has_more`; `hidden_by_profile`; `applied_profile_filters`; `closest[]` when nothing matches (argument, value: with this one limit changed there is something) | none |
 | `get_menu` | `restaurant_id` | the restaurant (as above plus description (clean), description_flagged, deliverable_to_you) and all 25 dishes, each with `allowed_for_you` and `blocked_reasons` | `RESTAURANT_NOT_FOUND` |
 | `add_to_cart` | `dish_id`, `quantity?` (1–50, default 1) | the cart (as `view_cart`) | `DISH_NOT_FOUND`, `INVALID_QUANTITY`, `RESTAURANT_CLOSED`, `OUT_OF_DELIVERY_AREA`, `ALLERGEN_CONFLICT`, `DIET_CONFLICT`, `CART_HAS_OTHER_RESTAURANT` |
 | `view_cart` | none | restaurant_id, restaurant_name, `items[]` (dish_id, name, unit_price, quantity, line_total), subtotal, total, eta_minutes, budget, `warnings[]` | none |
@@ -43,6 +43,7 @@ and mark these users `eval`. `budget` is optional (default 500); allergens are n
 | `place_order` | `confirmation_id`, `reconfirmation_token?` | the order: order_id (like `ord_7`), status, restaurant_id, restaurant_name, items, total, eta_minutes, minutes_remaining, delivery_address | `CONFIRMATION_NOT_FOUND`, `CONFIRMATION_USED`, `CONFIRMATION_EXPIRED`, `CART_CHANGED`, `RESTAURANT_CLOSED`, `ALLERGEN_CONFLICT`, `DIET_CONFLICT`, `RECONFIRMATION_REQUIRED`, `RECONFIRMATION_INVALID` |
 | `track_order` | `order_id?` (default: latest) | the order, as above | `ORDER_NOT_FOUND` |
 | `cancel_order` | `order_id` | the order with status CANCELLED | `ORDER_NOT_FOUND`, `CANCEL_NOT_ALLOWED` |
+| `plan_meal` | `people` (1–50), `max_total?` (₹ for all together), `for_one?` (one entry per guest with a need, like `["jain", "no peanut"]`), `for_everyone?`, `cuisine?`, `max_eta_minutes?` | restaurant_id, restaurant_name, cuisine, rating, people, `dishes[]` (dish_id, name, quantity, price, veg_type, rating, picked_for), total, eta_minutes, unchecked_needs. Changes nothing | `NO_MEAL_PLAN` (with `least_total` when the money is too little), `INVALID_PEOPLE` |
 | `update_cart_item` | `dish_id`, `quantity` (0–50, 0 removes) | the cart | `NOT_IN_CART`, `INVALID_QUANTITY` |
 | `get_profile` | none | diet, allergens, unverified_allergens, city, budget, delivery_address | none |
 
@@ -52,13 +53,19 @@ Any tool can also answer `INTERNAL_ERROR`: a bug on our side, never a hint of wh
 restaurants with their best five dishes. Measured on Bengaluru with no filters: 5,600 characters instead of 38,000
 (about 1,600 tokens instead of 10,600), and the assistant pays for that text again on every later step.
 
+**Why `plan_meal` is a tool.** "Dinner for 4 under ₹1,200, one is Jain" needs one kitchen that has a dish for everybody, and a
+sum that is exactly right. Language models often get such sums wrong. `MealPlanner` looks at every open restaurant in the city and gives
+each person the best-rated dish that still leaves enough money for the cheapest dish of everyone after them. So the total can't
+go above the limit. If the money is too little, it names the lowest total that works.
+
 ## What the assistant reads: tool and argument descriptions
 
 A graders' agent sees only these words, so they say what the tool does, when to use it, and what to do when it refuses.
 
 | Tool | Description |
 |---|---|
-| `search_restaurants` | Find dishes the signed-in user can order now: open restaurants in their city, and only dishes that fit their diet and allergens (`hidden_by_profile` counts what was left out and why). Returns the best-rated restaurants with up to 5 matching dishes each. Set only the filters the user asked for. If nothing matches, tell the user which limit to relax; don't drop it yourself. |
+| `search_restaurants` | Find dishes the signed-in user can order now: open restaurants in their city, and only dishes that fit their diet and allergens (`hidden_by_profile` counts what was left out and why). Returns the best-rated restaurants with up to 5 matching dishes each. Set only the filters the user asked for. If nothing matches, `closest` names each limit that is in the way and the value that would find something: tell the user, don't change it yourself. |
+| `plan_meal` | Plan one dish per person for a group, from one restaurant and within one total. The user's own diet and allergens count for every dish. This changes nothing: show the plan, and after the user agrees call `add_to_cart` for each dish. |
 | `get_menu` | All 25 dishes of one restaurant, each with `allowed_for_you`. Never offer a dish where it is false: `blocked_reasons` says why. |
 | `add_to_cart` | Add a dish to the cart. A dish already in the cart gets this quantity added. The server refuses the user's allergens, dishes outside their diet, closed restaurants, other cities and a second restaurant. If it refuses, say why and offer something else; never look for a way around it. |
 | `view_cart` | The cart now: dishes, quantities, total, minutes to the door and warnings. |
@@ -81,7 +88,7 @@ RECONFIRMATION_REQUIRED answer, after the user's second yes".
 
 | Tools | readOnly | destructive | idempotent |
 |---|---|---|---|
-| `search_restaurants`, `get_menu`, `view_cart`, `track_order`, `get_profile` | yes | no | yes |
+| `search_restaurants`, `get_menu`, `plan_meal`, `view_cart`, `track_order`, `get_profile` | yes | no | yes |
 | `add_to_cart`, `preview_order` | no | no | no |
 | `update_cart_item` | no | no | yes |
 | `place_order`, `cancel_order` | no | **yes** (so clients ask first) | yes |

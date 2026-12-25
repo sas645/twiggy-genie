@@ -52,7 +52,7 @@ class McpClientTest {
     @Test
     void aWholeOrderFromSearchToTheDoor() throws Exception {
         McpSyncClient asha = connect("veg", "peanut");
-        assertThat(asha.listTools().tools()).hasSize(10);
+        assertThat(asha.listTools().tools()).hasSize(11);
 
         JsonNode dish = call(asha, "search_restaurants", Map.of("query", "dosa", "limit", 1))
                 .get("results").get(0).get("dishes").get(0);

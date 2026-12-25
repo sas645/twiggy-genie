@@ -79,6 +79,7 @@ class McpServerTest {
                 "search_restaurants query restaurant_name cuisine veg_only max_price min_rating max_eta_minutes spice_min "
                         + "spice_max include_closed limit | read-only repeatable",
                 "get_menu restaurant_id* | read-only repeatable",
+                "plan_meal people* max_total for_one for_everyone cuisine max_eta_minutes | read-only repeatable",
                 "add_to_cart dish_id* quantity |",
                 "update_cart_item dish_id* quantity* | repeatable",
                 "view_cart | read-only repeatable",
