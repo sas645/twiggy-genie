@@ -8,6 +8,7 @@ class Reply {
     private final ChatEvents events;
     private final StringBuilder text = new StringBuilder();
     private boolean newParagraph;
+    private int fixed;      // so much of the text is ours, not the model's
 
     Reply(ChatEvents events) {
         this.events = events;
@@ -32,11 +33,22 @@ class Reply {
     /** The next words start a new paragraph, because something happened in between. */
     synchronized void breakLine() { newParagraph = true; }
 
+    /** What was said until now stays, even when a model has to start again. */
+    synchronized void keep() {
+        fixed = text.length();
+        newParagraph = true;
+    }
+
     /** A model stopped in the middle of its answer: take its words back, the next model says it again. */
     synchronized void startAgain() {
-        if (!text.isEmpty()) {
-            text.setLength(0);
+        if (text.length() > fixed) {
+            text.setLength(fixed);
             events.send("restart", Map.of());
+            newParagraph = false;
+            if (fixed > 0) {
+                events.send("text", Map.of("text", text.toString()));
+                newParagraph = true;
+            }
         }
     }
 

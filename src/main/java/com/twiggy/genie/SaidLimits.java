@@ -5,12 +5,15 @@ import com.twiggy.catalog.DishSafety;
 import com.twiggy.common.Allergen;
 import com.twiggy.profile.Profile;
 import com.twiggy.profile.ProfileInput;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -24,14 +27,26 @@ record SaidLimits(@Nullable Integer money, @Nullable String diet, SortedSet<Alle
     // "*+" takes all the digits or none: otherwise "under 30 minutes" would be read as "under 3"
     private static final Pattern MONEY = Pattern.compile(
             "\\b(?:under|below|within|less than|not more than|no more than|at most|up ?to|max(?:imum)?|budget(?: is| of)?)\\s*"
-                    + "(?:₹|rs\\.?|inr)?\\s*(\\d[\\d,]{0,6}+)(?!\\s*(?:-|min|km|kcal|cal|star|people|each|per|dish))"
-                    + "|(\\d[\\d,]{0,6}+)\\s*(?:rs|rupees|rupaye)?\\s*(?:ke andar|se kam)");
+                    + "(?:₹|rs\\.?|inr)?\\s*(\\d[\\d,]{0,6}+(?:\\.\\d+)?+(?:\\s?k\\b)?+)"
+                    + "(?!\\s*(?:-|min|km|kcal|cal|star|people|person|each|per|dish|item|piece|plate|portion))"
+                    + "|(\\d[\\d,]{0,6}+)\\s*(?:rs|rupees|rupaye)?\\s*(?:ke andar|se kam|or less|max\\b|budget)");
+    private static final int CHEAPER_THAN_ANYTHING = 20;        // "under 5" can't mean rupees
+    private static final Pattern NO_MONEY_LIMIT = Pattern.compile(
+            "\\b(?:no (?:budget|price limit|money limit)|(?:forget|ignore|drop) the (?:budget|price|limit)|any price"
+                    + "|(?:budget|price|money) (?:doesn'?t|does not) matter|money is no (?:issue|problem))\\b");
     private static final Pattern DIET = Pattern.compile(
             "\\b(?:i'?m|i am|we'?re|we are)\\s+(?:a |an |all |both |pure |strictly |strict )*(vegetarian|veg|vegan|jain|eggetarian)\\b"
                     + "|\\b(pure veg|vegan)\\b");
     private static final Pattern WITHOUT = Pattern.compile(
             "\\b(?:no|without|avoid|(?<!not )allergic to|allergy to|(?:can'?t|cannot|don'?t) (?:eat|have))\\s+([^.;!?]+)"
                     + "|\\b((?:tree )?[a-z]+)[- ]free\\b|\\b((?:tree )?[a-z]+) allergy\\b");
+
+    private static final Pattern ALLERGY = Pattern.compile(
+            "(?<!not )\\b(?:allergic|allergy|allergies) to\\s+([^.;!?]+)"
+                    + "|\\b(?!(?:an?|any|my|no|the|have|has|food|his|her|their|with|and|other)\\b)([a-z]+) allerg(?:y|ies)\\b(?! to)");
+    private static final Pattern END_OF_LIST = Pattern.compile("\\b(?:show|give|get|find|order|i|we|what|which|is|are|can|but|so)\\b");
+    private static final String SEPARATORS =
+            "\\s*(?:,|&|/|\\b(?:and|or|but|so|please|under|below|in|for|give|show|get|find|i|which|what)\\b)\\s*";
 
     static SaidLimits in(String message) {
         String text = message.toLowerCase(Locale.ROOT).replace('’', '\'');
@@ -40,7 +55,8 @@ record SaidLimits(@Nullable Integer money, @Nullable String diet, SortedSet<Alle
         Matcher amount = MONEY.matcher(text);
         while (amount.find()) {     // the last one counts: "not under 300, under 500"
             String digits = amount.group(1) != null ? amount.group(1) : amount.group(2);
-            money = Integer.valueOf(digits.replace(",", ""));
+            int rupees = rupees(digits);
+            money = rupees < CHEAPER_THAN_ANYTHING ? money : Integer.valueOf(rupees);
         }
 
         String diet = null;
@@ -58,10 +74,52 @@ record SaidLimits(@Nullable Integer money, @Nullable String diet, SortedSet<Alle
         while (without.find()) {
             String words = without.group(1) != null ? without.group(1)
                     : without.group(2) != null ? without.group(2) : without.group(3);
-            allergens.addAll(asProfile(null, List.of(words.split("\\s*(?:,|&|/|\\band\\b|\\bor\\b|\\bbut\\b|\\bplease\\b|\\bunder\\b|\\bbelow\\b|\\bin\\b|\\bfor\\b)\\s*")))
-                    .allergens());
+            for (String food : words.split(SEPARATORS)) {
+                allergens.addAll(asProfile(null, withSingleWords(food)).allergens());
+            }
         }
         return new SaidLimits(money, diet, allergens);
+    }
+
+    /** "1,500" and "1.5k" are the same. */
+    private static int rupees(String typed) {
+        String digits = typed.replaceAll("[,\\s]", "");
+        return digits.endsWith("k") ? (int) Math.round(Double.parseDouble(digits.substring(0, digits.length() - 1)) * 1000)
+                : (int) Double.parseDouble(digits);
+    }
+
+    /** "Forget the budget": the only typed limit that can be taken back, because it is about money and not about health. */
+    static boolean dropsMoney(String message) {
+        return NO_MONEY_LIMIT.matcher(message.toLowerCase(Locale.ROOT).replace('’', '\'')).find();
+    }
+
+    /**
+     * Allergies the person names that no dish has data for, like mustard. Only clear words count ("allergic to", "allergy"):
+     * "no onions" is a taste. Genie has to say that it can't check them, or silence would sound like "safe".
+     */
+    static List<String> uncheckedAllergies(String message) {
+        List<String> unchecked = new ArrayList<>();
+        Matcher allergy = ALLERGY.matcher(message.toLowerCase(Locale.ROOT).replace('’', '\''));
+        while (allergy.find()) {
+            String words = END_OF_LIST.split(allergy.group(1) != null ? allergy.group(1) : allergy.group(2))[0];
+            for (String food : words.split(SEPARATORS)) {
+                String name = Arrays.stream(food.strip().split("\\s+")).limit(2).collect(Collectors.joining(" "));
+                if (!name.isEmpty() && asProfile(null, withSingleWords(name)).allergens().isEmpty()) {
+                    unchecked.add(name);
+                }
+            }
+        }
+        return unchecked;
+    }
+
+    /** "peanut butter" is no allergen we know, but peanut and butter are. Longer texts are sentences, not foods. */
+    private static List<String> withSingleWords(String food) {
+        List<String> words = new ArrayList<>(List.of(food.strip().split("\\s+")));
+        if (words.size() > 2) {
+            return List.of(food);
+        }
+        words.add(food);
+        return words;
     }
 
     /** What was said before, plus what was said now. A new amount or diet replaces the old one; allergens only add up. */

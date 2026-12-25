@@ -101,9 +101,12 @@ class ChatController {
         boolean fine = action == null
                 ? request.message() != null && !request.message().isBlank() && request.message().length() <= LONGEST_MESSAGE
                 : action.type() != null && switch (action.type()) {
-                    case add -> action.dishId() != null;
+                    case add, start_fresh -> action.dishId() != null;
                     case set_quantity -> action.dishId() != null && action.quantity() != null;
-                    case review -> true;
+                    case search -> action.filters() != null;
+                    case put_on_plate -> action.items() != null && !action.items().isEmpty()
+                            && action.items().stream().allMatch(item -> item.dishId() != null && item.quantity() != null);
+                    case review, menu, reorder, empty, undo, track, cancel_order -> true;
                     case confirm -> action.confirmationId() != null;
                 };
         if (!fine) {

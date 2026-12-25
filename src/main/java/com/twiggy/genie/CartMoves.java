@@ -1,0 +1,192 @@
+package com.twiggy.genie;
+
+import com.twiggy.cart.CartLine;
+import com.twiggy.cart.CartService;
+import com.twiggy.catalog.Catalog;
+import com.twiggy.catalog.Dish;
+import com.twiggy.genie.ChatRequest.Action;
+import com.twiggy.genie.ChatRequest.ActionType;
+import com.twiggy.genie.GenieTools.Answer;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import org.jspecify.annotations.Nullable;
+import org.springframework.stereotype.Component;
+
+/**
+ * Buttons and commands that change the cart: one dish, or the whole cart at once (undo, start fresh, order again, a plan).
+ * Every single step is a normal tool call, so all the rules are checked again, also for a cart that comes back.
+ */
+@Component
+class CartMoves {
+
+    private static final Pattern PLAN = Pattern.compile("\\[plan: ([^]]*)]");
+
+    private final CartService carts;
+    private final Catalog catalog;
+    private final OrderQuestion question;
+
+    CartMoves(CartService carts, Catalog catalog, OrderQuestion question) {
+        this.carts = carts;
+        this.catalog = catalog;
+        this.question = question;
+    }
+
+    /** What is in the cart now, dish id to quantity. */
+    Map<String, Integer> contents(Long userId) {
+        return carts.view(userId).items().stream()
+                .collect(Collectors.toMap(CartLine::dishId, CartLine::quantity, (a, b) -> a, LinkedHashMap::new));
+    }
+
+    void changeOne(Turn turn, String tool, Map<String, Object> args) {
+        Answer cart = turn.tools().call(tool, args);
+        if (cart.refused()) {
+            turn.say(cart.message());
+            wayOut(turn, cart, String.valueOf(args.get("dish_id")));
+        } else if (cart.json().path("items").isEmpty()) {
+            sayItIsEmpty(turn, "Your plate is empty now.");
+        } else {
+            turn.say("It's on your plate.");
+            question.preview(turn);
+        }
+    }
+
+    /** A refusal is never the end of the road. */
+    private void wayOut(Turn turn, Answer refused, String dishId) {
+        if (turn.tools().otherKitchen() != null) {
+            turn.say("One order comes from one kitchen, so which one is it?");
+            offerToStartFresh(turn);
+        } else if (List.of("ALLERGEN_CONFLICT", "DIET_CONFLICT", "RESTAURANT_CLOSED").contains(refused.code())) {
+            catalog.dish(dishId).ifPresent(dish -> {
+                String name = dish.name().replaceAll("\\s*\\(.*", "");
+                turn.offer("Find " + name + " I can order", Action.search(Map.of("query", name)));
+            });
+        }
+    }
+
+    /** One order comes from one kitchen. So there are two honest choices, and the person makes them. */
+    void offerToStartFresh(Turn turn) {
+        catalog.dish(turn.tools().otherKitchen()).ifPresent(dish -> {
+            turn.offer("Start fresh with " + dish.name(), Action.dish(ActionType.start_fresh, dish.id(), 1));
+            turn.offer("Keep my plate", Action.of(ActionType.review));
+        });
+    }
+
+    void startFresh(Turn turn, String dishId, int quantity) {
+        Answer refused = setTo(turn, Map.of(dishId, quantity));
+        if (refused != null) {
+            turn.say(refused.message() + " Your plate is as it was.");
+            wayOut(turn, refused, dishId);
+        } else {
+            turn.say("Fresh plate.");
+            question.preview(turn);
+        }
+    }
+
+    void putOnPlate(Turn turn, Map<String, Integer> dishes) {
+        Answer refused = setTo(turn, dishes);
+        if (refused != null) {
+            turn.say(refused.message() + " Your plate is as it was.");
+        } else {
+            turn.say("It's all on your plate.");
+            question.preview(turn);
+        }
+    }
+
+    void undo(Turn turn) {
+        Map<String, Integer> before = turn.chat().cartBefore();
+        if (before == null) {
+            turn.say("There is nothing to undo.");
+            return;
+        }
+        Answer refused = setTo(turn, before);
+        if (refused != null) {
+            turn.say("I can't bring that back: " + refused.message());
+        } else if (before.isEmpty()) {
+            sayItIsEmpty(turn, "Undone. Your plate is empty again.");
+        } else {
+            turn.say("Undone.");
+            question.preview(turn);
+        }
+    }
+
+    void empty(Turn turn) {
+        if (contents(turn.userId()).isEmpty()) {
+            turn.say("Your plate is already empty. What would you like?");
+        } else {
+            setTo(turn, Map.of());
+            sayItIsEmpty(turn, "Your plate is empty now.");
+        }
+    }
+
+    /** The last order once more. Prices, rules and opening are checked today, not as they were. */
+    void orderAgain(Turn turn) {
+        Answer last = turn.tools().call("track_order", Map.of());
+        if (last.refused()) {
+            turn.say("You haven't ordered here yet, so I don't know your usual. What would you like today?");
+            return;
+        }
+        Map<String, Integer> dishes = new LinkedHashMap<>();
+        last.json().path("items").forEach(line -> dishes.put(line.path("dish_id").asString(), line.path("quantity").asInt()));
+        Answer refused = setTo(turn, dishes);
+        if (refused != null) {
+            turn.say("I can't repeat your last order: " + refused.message());
+        } else {
+            turn.say("Same as last time, from " + last.json().path("restaurant_name").asString() + ".");
+            question.preview(turn);
+        }
+    }
+
+    private void sayItIsEmpty(Turn turn, String words) {
+        turn.chat().forgetOrder();
+        turn.say(words);
+        turn.offer("Undo", Action.of(ActionType.undo));
+    }
+
+    /** Makes the cart hold exactly this. When a rule says no to one dish, the old cart comes back and we return the refusal. */
+    private @Nullable Answer setTo(Turn turn, Map<String, Integer> wanted) {
+        Map<String, Integer> old = contents(turn.userId());
+        Answer refused = change(turn, old, wanted);
+        if (refused != null) {
+            change(turn, contents(turn.userId()), old);
+        }
+        return refused;
+    }
+
+    /** Takes off first, then adds: the cart may belong to another restaurant. */
+    private static @Nullable Answer change(Turn turn, Map<String, Integer> from, Map<String, Integer> to) {
+        for (String dishId : from.keySet()) {
+            if (!to.containsKey(dishId)) {
+                turn.tools().call("update_cart_item", Map.of("dish_id", dishId, "quantity", 0));
+            }
+        }
+        for (var dish : to.entrySet()) {
+            int already = from.getOrDefault(dish.getKey(), 0);
+            if (already != dish.getValue()) {
+                Answer answer = turn.tools().call(already == 0 ? "add_to_cart" : "update_cart_item",
+                        Map.of("dish_id", dish.getKey(), "quantity", dish.getValue()));
+                if (answer.refused()) {
+                    return answer;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** The plan that was the last thing Genie showed, or an empty map. It is kept in the chat's memory, like the pictures. */
+    static Map<String, Integer> planIn(@Nullable ChatMessage last) {
+        Map<String, Integer> plan = new LinkedHashMap<>();
+        if (last != null && last.role() == ChatMessage.Role.assistant) {
+            var found = PLAN.matcher(last.content());
+            if (found.find()) {
+                for (String dish : found.group(1).split(", ")) {
+                    String[] parts = dish.split(" x");
+                    plan.put(parts[0], Integer.valueOf(parts[1]));
+                }
+            }
+        }
+        return plan;
+    }
+}

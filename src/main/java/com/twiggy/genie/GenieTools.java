@@ -2,9 +2,11 @@ package com.twiggy.genie;
 
 import com.twiggy.catalog.Catalog;
 import com.twiggy.catalog.Dish;
+import com.twiggy.catalog.DishSafety;
 import com.twiggy.common.Refusal;
 import com.twiggy.common.RefusalBody;
 import com.twiggy.common.RefusalCode;
+import com.twiggy.profile.Profile;
 import io.modelcontextprotocol.client.McpClient;
 import io.modelcontextprotocol.client.McpSyncClient;
 import io.modelcontextprotocol.client.transport.HttpClientStreamableHttpTransport;
@@ -14,10 +16,12 @@ import io.modelcontextprotocol.spec.McpSchema.TextContent;
 import java.net.http.HttpRequest;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -50,7 +54,7 @@ class GenieTools implements AutoCloseable {
 
     private static final Logger LOG = LoggerFactory.getLogger(GenieTools.class);
     private static final int MOST_CALLS = 8;
-    private static final int DISHES_SHOWN = 3;
+    private static final int DISHES_SHOWN = 5;
     private static final int RESTAURANTS_FOR_THE_MODEL = 5;
     private static final JsonMapper JSON = JsonMapper.shared();
 
@@ -65,6 +69,11 @@ class GenieTools implements AutoCloseable {
     private boolean cartChanged;
     private @Nullable Answer preview;           // of the cart as it is now; a change of the cart ends it
     private List<ObjectNode> dishes = List.of();
+    private @Nullable JsonNode menu;            // the last menu that was opened
+    private @Nullable JsonNode plan;            // a meal for a group that waits for "put it on my plate"
+    private @Nullable String otherKitchen;      // a dish that wasn't added because the cart has another restaurant
+    private Map<String, Object> lastSearch = Map.of();
+    private List<JsonNode> closest = List.of();
 
     GenieTools(int port, String token, Catalog catalog, SaidLimits said, ChatEvents events, Reply reply) {
         var transport = HttpClientStreamableHttpTransport.builder("http://localhost:" + port).endpoint("/mcp")
@@ -110,7 +119,7 @@ class GenieTools implements AutoCloseable {
         events.send("tool_end", end);
         reply.breakLine();
         steps.add(tool + " " + args + " -> " + (answer.refused() ? answer.code() + ": " + answer.message() : "ok"));
-        remember(tool, answer);
+        remember(tool, args, answer);
         return answer;
     }
 
@@ -159,6 +168,9 @@ class GenieTools implements AutoCloseable {
 
     /** Ask for more restaurants than we need when some dishes are going to be taken out afterwards. */
     private Map<String, Object> widened(String tool, Map<String, Object> args) {
+        if (tool.equals("plan_meal")) {
+            return withSaidLimits(args);
+        }
         if (!tool.equals("search_restaurants") || !said.limitsFood()) {
             return args;
         }
@@ -168,6 +180,21 @@ class GenieTools implements AutoCloseable {
             wider.put("veg_only", true);
         }
         return wider;
+    }
+
+    /** A plan can't be filtered afterwards, so the planner has to know what was typed in the chat. */
+    private Map<String, Object> withSaidLimits(Map<String, Object> args) {
+        Map<String, Object> strict = new HashMap<>(args);
+        List<Object> forEveryone = new ArrayList<>(args.get("for_everyone") instanceof List<?> list ? list : List.of());
+        said.allergens().forEach(allergen -> forEveryone.add("no " + allergen));
+        if (said.diet() != null) {
+            forEveryone.add(said.diet());
+        }
+        strict.put("for_everyone", forEveryone);
+        if (said.money() != null) {
+            strict.putIfAbsent("max_total", said.money());
+        }
+        return strict;
     }
 
     private Answer checked(String tool, Answer answer) {
@@ -222,24 +249,47 @@ class GenieTools implements AutoCloseable {
 
     // ---- what the turn has to know afterwards ----
 
-    private void remember(String tool, Answer answer) {
+    private void remember(String tool, Map<String, Object> args, Answer answer) {
         if (answer.refused()) {
+            if (answer.code().equals(RefusalCode.CART_HAS_OTHER_RESTAURANT.name())) {
+                otherKitchen = String.valueOf(args.get("dish_id"));
+            }
             return;
         }
         switch (tool) {
             case "add_to_cart", "update_cart_item" -> {
                 cartChanged = true;
                 preview = null;
+                otherKitchen = null;
                 events.send("cart", answer.json());
             }
             case "preview_order" -> preview = answer;
             case "place_order", "cancel_order" -> events.send("order", answer.json());
-            case "search_restaurants" -> pickDishes(answer);
+            case "search_restaurants" -> {
+                lastSearch = args;
+                pickDishes(answer);
+                // what was typed in the chat takes out more dishes afterwards, and closest knows nothing about that
+                closest = dishes.isEmpty() && said.allergens().isEmpty() ? answer.json().path("closest").valueStream().toList() : List.of();
+            }
+            case "get_menu" -> menu = answer.json();
+            case "plan_meal" -> plan = answer.json();
             default -> { }
         }
     }
 
-    /** The pictures under Genie's answer: the best dish of each of the first three restaurants. */
+    /** The dishes of a menu that this person may eat, as the pictures need them. The best-rated come first. */
+    List<ObjectNode> fitting(JsonNode menu) {
+        return menu.path("dishes").valueStream()
+                .filter(dish -> dish.path("allowed_for_you").asBoolean() && conflictsOf(dish).isEmpty())
+                .sorted(Comparator.comparingDouble((JsonNode dish) -> dish.path("rating").asDouble()).reversed()
+                        .thenComparing(dish -> dish.path("price").asInt()))
+                .map(dish -> ((ObjectNode) dish).deepCopy()
+                        .put("restaurant_id", menu.path("restaurant_id").asString())
+                        .put("restaurant_name", menu.path("name").asString()))
+                .toList();
+    }
+
+    /** The pictures under Genie's answer: the best dish of each of the first restaurants. The page opens with three. */
     private void pickDishes(Answer answer) {
         List<ObjectNode> picked = new ArrayList<>();
         for (JsonNode restaurant : answer.json().path("results")) {
@@ -255,6 +305,17 @@ class GenieTools implements AutoCloseable {
                 JSON.valueToTree(picked.stream().map(dish -> dish.path("dish_id").asString()).toList()));
     }
 
+    /** May this dish not be ordered, because of the profile or of something typed in the chat? */
+    boolean isBlocked(Profile profile, String dishId) {
+        return catalog.dish(dishId).filter(dish -> !DishSafety.conflicts(profile, dish).isEmpty() || !said.conflicts(dish).isEmpty())
+                .isPresent();
+    }
+
+    Optional<String> restaurantOf(String dishId) { return catalog.dish(dishId).map(Dish::restaurantId); }
+
+    /** Pictures that didn't come from a search in this turn. The chat's memory must know them as well. */
+    void showAgain(List<ObjectNode> pictures) { dishes = pictures; }
+
     boolean cartChanged() { return cartChanged; }
 
     @Nullable Answer preview() { return preview; }
@@ -263,6 +324,16 @@ class GenieTools implements AutoCloseable {
     void hidePreview() { preview = null; }
 
     List<ObjectNode> dishes() { return dishes; }
+
+    @Nullable JsonNode menu() { return menu; }
+
+    @Nullable JsonNode plan() { return plan; }
+
+    @Nullable String otherKitchen() { return otherKitchen; }
+
+    Map<String, Object> lastSearch() { return lastSearch; }
+
+    List<JsonNode> closest() { return closest; }
 
     /** What was called in this turn, for a second model that has to go on where the first one stopped. */
     List<String> steps() { return steps; }

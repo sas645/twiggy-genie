@@ -30,6 +30,12 @@ class SaidLimitsTest {
             no onion, no garlic                                                                     | -   | -    | []
             I want veg biryani                                                                      | -   | -    | []
             I'm vegan                                                                               | -   | veg  | [dairy, egg]
+            biryani for the team, 1.5k max                                                          | -   | -    | []
+            biryani for the team under 1.5k                                                         | 1500 | -   | []
+            300 or less please                                                                      | 300 | -    | []
+            dinner for up to 4 people                                                               | -   | -    | []
+            something under 5                                                                       | -   | -    | []
+            I'm allergic to peanut butter                                                           | -   | -    | [dairy, peanut]
             """)
     void readsWhatThePersonTyped(String message, Integer money, String diet, String allergens) {
         SaidLimits said = SaidLimits.in(message);
@@ -37,6 +43,27 @@ class SaidLimitsTest {
         assertThat(said.money()).isEqualTo(money);
         assertThat(said.diet()).isEqualTo(diet);
         assertThat(said.allergens()).hasToString(allergens);
+    }
+
+    @ParameterizedTest
+    @CsvSource(delimiter = '|', textBlock = """
+            I'm allergic to mustard, show me a curry | [mustard]
+            allergic to peanuts and sesame           | [sesame]
+            I have a mushroom allergy                | [mushroom]
+            I have an allergy to kiwi                | [kiwi]
+            I'm allergic to nuts                     | []
+            any allergies in this?                   | []
+            I have no allergies                      | []
+            no onion please                          | []
+            """)
+    void noticesAllergiesThatNoDishHasDataFor(String message, String unchecked) {
+        assertThat(SaidLimits.uncheckedAllergies(message)).hasToString(unchecked);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"forget the budget,true", "money doesn't matter,true", "no budget,true", "budget 300,false", "no peanuts,false"})
+    void onlyTheMoneyLimitCanBeTakenBack(String message, boolean dropped) {
+        assertThat(SaidLimits.dropsMoney(message)).isEqualTo(dropped);
     }
 
     @Test
