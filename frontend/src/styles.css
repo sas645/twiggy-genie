@@ -180,12 +180,12 @@ button.from:hover { color: #1D4F91; }
   .band .plate { position: absolute; left: 14px; top: 9px; width: calc(var(--band) * 1.42); }
   .band .times { min-width: 34px; height: 34px; font-size: 15px; }
   .band .bill { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; margin: 0; padding: 0 16px; border: 0; text-align: left; font-size: 17px; }
-  .band:not(:has(.bill)) { --band: clamp(100px, 100dvh - 510px, 240px); }
+  .band:not(:has(.bill)) { --band: clamp(100px, 100dvh - 556px, 240px); }
   .band:not(:has(.bill)) .plate { left: 50%; width: calc(var(--band) * 1.36); translate: -50% 0; }
-  .profile .band { position: sticky; top: 0; z-index: 1; --band: 150px; }
+  .shell.profile .band { position: sticky; top: 0; z-index: 1; --band: 150px; }
   .login { min-height: 100dvh; }
   .login main { margin: 0; padding-top: 14px; }
-  .login .band { flex: 1 1 0; height: auto; min-height: 60px; max-height: 270px; }
+  .shell.login .band { flex: 1 1 0; height: auto; min-height: 60px; max-height: 270px; }
   .login h1 { font-size: 31px; }
   .login .lead { font-size: 16px; }
   .narrow { gap: 9px; }
@@ -203,4 +203,12 @@ button.from:hover { color: #1D4F91; }
   .dishes .plate { width: 150px; }
   .menu .dishes li { flex: 0 0 134px; }
   .count button { width: 44px; height: 44px; }
+}
+
+/* a small phone: the four ideas still fit without scrolling */
+@media (max-width: 860px) and (max-height: 700px) {
+  .band:not(:has(.bill)) { --band: clamp(84px, 100dvh - 540px, 240px); }
+  .hello { padding: 6px 0; gap: 8px; }
+  .idea { min-height: 54px; padding-block: 3px; }
+  .two { gap: 7px; }
 }
