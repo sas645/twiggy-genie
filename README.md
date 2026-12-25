@@ -2,7 +2,7 @@
 
 Order food from any AI assistant over MCP, safely. Built for India AI Open, Round 2 (AI Engineer · Build).
 
-**Status, 26 Dec (day 5 of 5):** the Commerce API, the ten MCP tools, Genie and the web pages are live. All 13 safety checks
+**Status, 26 Dec (day 5 of 5):** the Commerce API, the MCP tools, Genie and the web pages are live. All 13 safety checks
 pass on the live link. The first eval run there passed 15 of 25 requests and broke no food or price rule; I'm improving Genie
 now. [Feature status](#feature-status) shows what works.
 
@@ -24,6 +24,14 @@ These work once the current build is deployed.
 - **Web app (Genie), with a login:** demo account `<demo email>` / `<demo password>`: a throwaway test account on the live
   site, vegetarian, peanut allergy, Bengaluru, budget ₹500. Or sign up with any email.
 
+## Things to try in the chat
+
+- "Dinner for 4 under ₹1,200, one is Jain": one kitchen, a dish for everyone, and a total that never goes above the limit.
+- "A dosa in 5 minutes": nothing is that quick, so Genie offers the quickest time that exists as a button.
+- Add a dish, then type "undo", "go back" or "my usual". Add a dish of a second restaurant and see the two choices.
+- "I'm allergic to mustard": restaurants give no data on it, and Genie says so.
+- Order for more than ₹2,000: it needs two yeses.
+
 ## Get a test token
 
 ```bash
@@ -33,7 +41,7 @@ curl -X POST https://twiggy-genie-2jst.onrender.com/api/eval/token \
 # → {"token":"tw_..."}  use it as: Authorization: Bearer tw_...
 ```
 
-Signed-in users can also make a personal key on their profile page ("Your plate"), with the text to paste into each app.
+Signed-in users can also make a personal key on their profile page ("My plate"), with the text to paste into each app.
 
 Quick check that the MCP server answers (no client needed):
 
@@ -71,7 +79,8 @@ curl -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/jso
 ## Tools
 
 `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`,
-`cancel_order`, plus `update_cart_item` ("swap the paneer" needs it) and `get_profile`.
+`cancel_order`, plus `update_cart_item` ("swap the paneer" needs it), `get_profile` and `plan_meal` (a dish for everyone in a
+group, from one kitchen and within one total).
 Contract: `docs/MCP_TOOLS.md`.
 
 ## Eval results
@@ -103,14 +112,14 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
 |---|---|---|
 | M1 Auth and profile | 🟡 | guest login and the API work live; sign-up not tried on the live page yet |
 | M2 Commerce API (filters, ETA, lifecycle, closed rules) | ✅ | checked live by the smoke script |
-| M3 MCP server (8 tools, per-user auth, confirmation id) | ✅ | 10 tools; checked live by the smoke script |
+| M3 MCP server (8 tools, per-user auth, confirmation id) | ✅ | the 8 tools and 3 more; the first ten checked live by the smoke script |
 | M4 Genie (multi-turn, one clarifying question, yes before ordering) | 🟡 | works live, but often asks again instead of choosing (eval run 1) |
 | M5 Guardrails in code (allergen, diet, ₹2,000, injections) | ✅ | checked live; no rule broken in 25 eval requests |
 | M6 Evals (at least 25 intents) | ✅ | 25 requests on the live link, results above |
 | G1 Streaming + tool-call trace | ✅ | each step shows the tool's name, a click shows what was sent |
-| G2 Preference memory | ❌ | not built |
+| G2 Preference memory | ❌ | written: "my usual" repeats the last order, and Genie knows what you order most often; not tried on the live link yet |
 | G3 Live tracking in chat | ❌ | written: the card beside the chat follows the order; not tried on the live link yet |
-| Bonus: Hinglish / voice / time of day / group orders | 🟡 | Genie answers in Hinglish, in run 1 too often; it knows the time of day; no voice, no group orders |
+| Bonus: Hinglish / voice / time of day / group orders | 🟡 | Genie answers in Hinglish, in run 1 too often; it knows the time of day. Written, not tried live: voice (where the browser can do it; Chrome sends the sound to Google) and meals for a group. No shared link for group orders |
 
 ## AI usage log
 

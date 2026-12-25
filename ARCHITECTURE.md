@@ -43,7 +43,7 @@ Java packages under `src/main/java/com/twiggy/`:
 | `catalog` | the dataset in memory, search, menus, the food check | `CatalogService`, `DishSafety` |
 | `cart` | one cart per user, every check on each change | `CartService`, `OrderRules` |
 | `order` | preview, confirmation, placing, status | `OrderService`, `DeliverySimulator` |
-| `mcp` | the ten tools; `ToolRunner` finds the user and logs the call | `CartTools`, `ToolRunner` |
+| `mcp` | the eleven tools; `ToolRunner` finds the user and logs the call | `CartTools`, `ToolRunner` |
 | `genie` | the chat | `Genie` (one turn), `GenieTools` (MCP client), `Gemini` (the models) |
 | `eval` | what really happened to a test user | `EvalReportController` |
 | `web` | who may call what, the React page | `SecurityConfig`, `TokenFilter` |
@@ -178,6 +178,8 @@ aren't written `timestamptz` (H2 doesn't know it), and we use `varchar(64)` and 
 | Simulator computes status from elapsed time | No background job; survives restarts on a free host. The first 90 seconds run in real time, so there is time to cancel; then it runs 10× faster | Scheduled status updates |
 | Catalog search in memory | Exact match with the golden fixtures; trivial at 3,000 rows | SQL with haversine in the query |
 | `search_restaurants` returns 5 restaurants with their best 5 dishes | About 1,600 tokens instead of 10,600, and the model reads them again at every step; `get_menu` has the rest | Returning every match |
+| Undo, "my usual" and other plain commands go to code, not to the AI | They change the cart, so they must work the same way every time, also without quota | Letting the model read the history and guess |
+| `plan_meal` does the sums in Java | A language model often adds up wrong; the planner can't go above the limit | Letting the model pick dishes one by one |
 | Genie's buttons go straight to code | Instant, exact, and no AI quota used | Sending "add D2114" through the model |
 | The browser's token sits in an `HttpOnly` cookie | A script bug on the page can't steal the login | `localStorage` |
 | `/mcp` doesn't check the `Origin` header | The MCP spec wants that check against websites that reach a local server without a login; here every call needs a bearer token that no website has | An allow-list that must name every assistant |

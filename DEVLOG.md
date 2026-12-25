@@ -109,3 +109,18 @@ here as you go.
 - **Checked:** all 13 smoke checks on the live link, 25 eval requests (0 broken rules), and the first page and the chat as a guest.
 - **Still open:** a second eval run after the deploy, a full order on the live page, a real MCP client app.
 - **AI helped with:** Claude ran the checks, found the causes in the recorded chats and changed the prompt.
+
+### 2026-12-26 02:00 · T10 and T11 The chat when things don't go straight
+- **Changed:** I tried the live page and asked for this. Pages: no needless scrolling, the plate is always visible on a phone, the
+  chat stays when you open another page. Chat: undo, go back, "my usual", more dishes of the same kitchen, a choice when a dish
+  is from a second restaurant, the nearest match when nothing fits, a meal for a group (`plan_meal`), speaking instead of typing.
+- **Broke:** the start page was up to 481 px too tall. On a phone the plate only showed once the cart had food. Opening "Your plate" deleted the whole
+  chat, because the chat page kept it and React throws a page away when you leave it. While building: "allergic to
+  mustard, show me a curry" was first read as a second allergy to "me a".
+- **Fixed by:** `App` keeps the chat now (`useChat`), and the browser tab saves it for a reload. The sentence is cut at words like
+  "show".
+- **Changed tests:** without AI quota Genie now searches by herself, so one test that expected "Genie is busy" expects that search;
+  a new test keeps the busy answer for messages without food. Two tests list the new tool.
+- **Checked:** all 788 tests pass. In a browser, with a stand-in for Gemini: all of the above on a desktop and a phone size.
+- **Still open:** the same on the live link with the real Gemini, and the second eval run.
+- **AI helped with:** Claude found the causes, wrote the code and the tests. I found the page mistakes and asked for the rest.
