@@ -1,0 +1,309 @@
+package com.twiggy.genie;
+
+import com.twiggy.catalog.Catalog;
+import com.twiggy.catalog.Dish;
+import com.twiggy.common.Refusal;
+import com.twiggy.common.RefusalBody;
+import com.twiggy.common.RefusalCode;
+import io.modelcontextprotocol.client.McpClient;
+import io.modelcontextprotocol.client.McpSyncClient;
+import io.modelcontextprotocol.client.transport.HttpClientStreamableHttpTransport;
+import io.modelcontextprotocol.spec.McpSchema.CallToolRequest;
+import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
+import io.modelcontextprotocol.spec.McpSchema.TextContent;
+import java.net.http.HttpRequest;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.ai.mcp.McpToolNamePrefixGenerator;
+import org.springframework.ai.mcp.SyncMcpToolCallbackProvider;
+import org.springframework.ai.tool.ToolCallback;
+import org.springframework.ai.tool.definition.ToolDefinition;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
+
+/**
+ * Genie's hands for one turn: a normal MCP client of our own /mcp, signed in as the person who is chatting. Around every
+ * call it shows the step in the browser and applies the limits typed in the chat. All other rules are on the server.
+ */
+class GenieTools implements AutoCloseable {
+
+    /** What a tool answered: a result, or the "error" part of a refusal. */
+    record Answer(JsonNode json, boolean refused) {
+        String code() { return refused ? json.path("code").asString("") : "OK"; }
+
+        String message() { return json.path("message").asString("Something went wrong."); }
+
+        int total() { return json.path("total").asInt(); }
+
+        int minutes() { return json.path("eta_minutes").asInt(); }
+    }
+
+    private static final Logger LOG = LoggerFactory.getLogger(GenieTools.class);
+    private static final int MOST_CALLS = 8;
+    private static final int DISHES_SHOWN = 3;
+    private static final int RESTAURANTS_FOR_THE_MODEL = 5;
+    private static final JsonMapper JSON = JsonMapper.shared();
+
+    private final McpSyncClient mcp;
+    private final Catalog catalog;
+    private final SaidLimits said;
+    private final ChatEvents events;
+    private final Reply reply;
+
+    private final List<String> steps = new ArrayList<>();
+    private int modelCalls;
+    private boolean cartChanged;
+    private @Nullable Answer preview;           // of the cart as it is now; a change of the cart ends it
+    private List<ObjectNode> dishes = List.of();
+
+    GenieTools(int port, String token, Catalog catalog, SaidLimits said, ChatEvents events, Reply reply) {
+        var transport = HttpClientStreamableHttpTransport.builder("http://localhost:" + port).endpoint("/mcp")
+                .requestBuilder(HttpRequest.newBuilder().header("Authorization", "Bearer " + token))
+                .openConnectionOnStartup(false)
+                .build();
+        this.mcp = McpClient.sync(transport).requestTimeout(Duration.ofSeconds(10)).build();
+        this.catalog = catalog;
+        this.said = said;
+        this.events = events;
+        this.reply = reply;
+        mcp.initialize();
+    }
+
+    /** The tools as the model sees them. It never gets place_order: only code places an order, after the person's yes. */
+    List<ToolCallback> forTheModel() {
+        ToolCallback[] listed = SyncMcpToolCallbackProvider.builder().mcpClients(mcp)
+                .toolFilter((server, tool) -> !tool.name().equals("place_order"))
+                .toolNamePrefixGenerator(McpToolNamePrefixGenerator.noPrefix())
+                .build().getToolCallbacks();
+        return Stream.of(listed).<ToolCallback>map(tool -> new ModelTool(tool.getToolDefinition())).toList();
+    }
+
+    /** One call, whoever wants it: the model, a button, or the code that places the order. */
+    Answer call(String tool, Map<String, Object> args) {
+        String id = tool + "-" + steps.size();
+        events.send("tool_start", Map.of("id", id, "tool", tool, "args", args));
+        long start = System.nanoTime();
+        Answer answer = checked(tool, ask(tool, args));
+        long millis = (System.nanoTime() - start) / 1_000_000;
+
+        Map<String, Object> end = new HashMap<>(Map.of("id", id, "tool", tool, "ok", !answer.refused(), "ms", millis));
+        if (answer.refused()) {
+            end.put("code", answer.code());
+            end.put("message", answer.message());
+            end.put("details", answer.json().path("details"));
+        }
+        events.send("tool_end", end);
+        reply.breakLine();
+        steps.add(tool + " " + args + " -> " + (answer.refused() ? answer.code() + ": " + answer.message() : "ok"));
+        remember(tool, answer);
+        return answer;
+    }
+
+    private Answer ask(String tool, Map<String, Object> args) {
+        Refusal tooRisky = refusalFor(tool, args);
+        if (tooRisky != null) {
+            return refused(tooRisky);
+        }
+        try {
+            CallToolResult result = mcp.callTool(CallToolRequest.builder(tool).arguments(widened(tool, args)).build());
+            JsonNode json = JSON.readTree(((TextContent) result.content().getFirst()).text());
+            boolean refused = Boolean.TRUE.equals(result.isError());
+            return new Answer(refused ? json.path("error") : json, refused);
+        } catch (RuntimeException problem) {
+            LOG.error("Genie could not call {}", tool, problem);
+            return refused(new Refusal(RefusalCode.INTERNAL_ERROR, "The shop didn't answer."));
+        }
+    }
+
+    // ---- the limits typed in this chat ----
+
+    private @Nullable Refusal refusalFor(String tool, Map<String, Object> args) {
+        if (!tool.equals("add_to_cart")) {
+            return null;
+        }
+        return catalog.dish(String.valueOf(args.get("dish_id"))).map(this::refusalFor).orElse(null);
+    }
+
+    private @Nullable Refusal refusalFor(Dish dish) {
+        List<String> conflicts = said.conflicts(dish);
+        if (conflicts.isEmpty()) {
+            return null;
+        }
+        boolean allergen = conflicts.getFirst().startsWith("ALLERGEN");
+        String what = allergen ? "contains " + conflicts.getFirst().substring("ALLERGEN:".length()).replace('_', ' ')
+                : "isn't " + said.diet();
+        return new Refusal(allergen ? RefusalCode.ALLERGEN_CONFLICT : RefusalCode.DIET_CONFLICT,
+                dish.name() + " " + what + ", which you ruled out in this chat.", Map.of("conflicts", conflicts));
+    }
+
+    /** Ask for more restaurants than we need when some dishes are going to be taken out afterwards. */
+    private Map<String, Object> widened(String tool, Map<String, Object> args) {
+        if (!tool.equals("search_restaurants") || !said.limitsFood()) {
+            return args;
+        }
+        Map<String, Object> wider = new HashMap<>(args);
+        wider.put("limit", 20);
+        if (said.diet() != null && !said.diet().equals("eggetarian")) {
+            wider.put("veg_only", true);
+        }
+        return wider;
+    }
+
+    private Answer checked(String tool, Answer answer) {
+        if (answer.refused()) {
+            return answer;
+        }
+        return switch (tool) {
+            case "search_restaurants" -> onlyWhatFits(answer);
+            case "get_menu" -> {
+                for (JsonNode dish : answer.json().path("dishes")) {
+                    List<String> conflicts = conflictsOf(dish);
+                    if (!conflicts.isEmpty()) {
+                        ((ObjectNode) dish).put("allowed_for_you", false).set("blocked_reasons", JSON.valueToTree(conflicts));
+                    }
+                }
+                yield answer;
+            }
+            case "preview_order" -> {       // "I'm vegetarian", said when the chicken was already in the cart
+                for (JsonNode line : answer.json().path("items")) {
+                    Refusal refusal = catalog.dish(line.path("dish_id").asString()).map(this::refusalFor).orElse(null);
+                    if (refusal != null) {
+                        yield refused(refusal);
+                    }
+                }
+                yield answer;
+            }
+            default -> answer;
+        };
+    }
+
+    private Answer onlyWhatFits(Answer answer) {
+        ArrayNode fitting = JSON.createArrayNode();
+        for (JsonNode restaurant : answer.json().path("results")) {
+            ArrayNode kept = JSON.createArrayNode();
+            restaurant.path("dishes").forEach(dish -> {
+                if (conflictsOf(dish).isEmpty()) {
+                    kept.add(dish);
+                }
+            });
+            if (!kept.isEmpty() && (!said.limitsFood() || fitting.size() < RESTAURANTS_FOR_THE_MODEL)) {
+                ((ObjectNode) restaurant).set("dishes", kept);
+                fitting.add(restaurant);
+            }
+        }
+        ((ObjectNode) answer.json()).set("results", fitting);
+        return answer;
+    }
+
+    private List<String> conflictsOf(JsonNode dish) {
+        return catalog.dish(dish.path("dish_id").asString()).map(said::conflicts).orElse(List.of());
+    }
+
+    private static Answer refused(Refusal refusal) {
+        return new Answer(JSON.valueToTree(RefusalBody.of(refusal)).path("error"), true);
+    }
+
+    // ---- what the turn has to know afterwards ----
+
+    private void remember(String tool, Answer answer) {
+        if (answer.refused()) {
+            return;
+        }
+        switch (tool) {
+            case "add_to_cart", "update_cart_item" -> {
+                cartChanged = true;
+                preview = null;
+                events.send("cart", answer.json());
+            }
+            case "preview_order" -> preview = answer;
+            case "place_order", "cancel_order" -> events.send("order", answer.json());
+            case "search_restaurants" -> pickDishes(answer);
+            default -> { }
+        }
+    }
+
+    /** The pictures under Genie's answer: the best dish of each of the first three restaurants. */
+    private void pickDishes(Answer answer) {
+        List<ObjectNode> picked = new ArrayList<>();
+        for (JsonNode restaurant : answer.json().path("results")) {
+            if (picked.size() == DISHES_SHOWN) {
+                break;
+            }
+            ObjectNode dish = ((ObjectNode) restaurant.path("dishes").get(0)).deepCopy();
+            picked.add(dish.put("restaurant_id", restaurant.path("restaurant_id").asString())
+                    .put("restaurant_name", restaurant.path("name").asString()));
+        }
+        dishes = picked;
+        ((ObjectNode) answer.json()).set("shown_to_user",
+                JSON.valueToTree(picked.stream().map(dish -> dish.path("dish_id").asString()).toList()));
+    }
+
+    boolean cartChanged() { return cartChanged; }
+
+    @Nullable Answer preview() { return preview; }
+
+    /** The preview is on the screen now, so nobody has to show it again. */
+    void hidePreview() { preview = null; }
+
+    List<ObjectNode> dishes() { return dishes; }
+
+    /** What was called in this turn, for a second model that has to go on where the first one stopped. */
+    List<String> steps() { return steps; }
+
+    boolean isTired() { return modelCalls > MOST_CALLS; }
+
+    @Override
+    public void close() { mcp.close(); }
+
+    /** One tool as the model sees it: the same name and arguments, and the server's own answer, a refusal too. */
+    private final class ModelTool implements ToolCallback {
+
+        private static final String CARD = "The app shows this preview as a card and waits for the user's yes. Don't list it "
+                + "again: ask \"Shall I place the order?\".";
+        private static final String OVER_THE_LIMIT = "The total is above the ₹%d the user asked for in this chat. The app asks "
+                + "them about it now. Add nothing.";
+        private static final String ENOUGH = "{\"error\":{\"code\":\"TOO_MANY_STEPS\",\"message\":\"No more tools in this "
+                + "turn.\",\"hint\":\"Answer the user with what you know.\"}}";
+
+        private final ToolDefinition definition;
+
+        ModelTool(ToolDefinition definition) {
+            this.definition = definition;
+        }
+
+        @Override
+        public ToolDefinition getToolDefinition() { return definition; }
+
+        @Override
+        @SuppressWarnings("unchecked")
+        public String call(String input) {
+            modelCalls++;
+            if (modelCalls > MOST_CALLS + 3) {
+                throw new IllegalStateException("The model doesn't stop calling tools");
+            }
+            if (modelCalls > MOST_CALLS) {
+                return ENOUGH;
+            }
+            Map<String, Object> args = input.isBlank() ? Map.of() : JSON.readValue(input, Map.class);
+            Answer answer = GenieTools.this.call(definition.name(), args);
+            if (answer.refused()) {
+                return JSON.writeValueAsString(Map.of("error", answer.json()));
+            }
+            if (definition.name().equals("preview_order")) {
+                return ((ObjectNode) answer.json()).deepCopy()
+                        .put("next_step", said.isAboveMoney(answer.total()) ? OVER_THE_LIMIT.formatted(said.money()) : CARD)
+                        .toString();
+            }
+            return answer.json().toString();
+        }
+    }
+}

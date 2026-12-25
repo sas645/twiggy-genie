@@ -18,6 +18,8 @@ public enum RefusalCode {
     INVALID_PASSWORD(400, "Use 8 to 72 characters."),
     INVALID_QUANTITY(400, "Use a whole number from 1 to 50. update_cart_item also takes 0, which removes the dish."),
 
+    INVALID_MESSAGE(400, "Send a message of at most 500 characters, or an action with its dish_id, quantity or confirmation_id."),
+
     // who is calling
     NOT_SIGNED_IN(401, "Send the header Authorization: Bearer <token>. POST /api/eval/token gives a test token."),
     WRONG_LOGIN(401, "Check both and try again."),
@@ -26,6 +28,7 @@ public enum RefusalCode {
 
     // the id doesn't exist, or it belongs to someone else: the answer is the same
     RESTAURANT_NOT_FOUND(404, "Use a restaurant_id from search_restaurants, like R001."),
+    CONVERSATION_NOT_FOUND(404, "Leave out conversation_id to start a new chat."),
     DISH_NOT_FOUND(404, "Use a dish_id from search_restaurants or get_menu, like D0001."),
     NOT_IN_CART(404, "Call view_cart to see which dishes are in the cart."),
     CONFIRMATION_NOT_FOUND(404, "Call preview_order, show the user the preview, and wait for their yes."),
@@ -51,6 +54,10 @@ public enum RefusalCode {
             + "again."),
     CANCEL_NOT_ALLOWED(409, "An order can be cancelled only while it is PLACED or ACCEPTED. Tell the user the status in "
             + "details.status."),
+
+    // the AI, not the shop
+    CHAT_LIMIT(429, "The shop and /mcp still work; Genie is back tomorrow."),
+    GENIE_BUSY(503, "Try again in a minute. The cart is safe."),
 
     // a bug of ours
     INTERNAL_ERROR(500, "Something broke on Twiggy's side. Check view_cart or track_order before trying again, and tell the user.");

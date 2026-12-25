@@ -14,7 +14,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-class AccountService {
+public class AccountService {
 
     /** BCrypt is slow on purpose: guessing millions of passwords takes years. */
     private static final BCryptPasswordEncoder BCRYPT = new BCryptPasswordEncoder();
@@ -84,6 +84,10 @@ class AccountService {
     @Transactional
     public User createTestUser(ProfileInput profile) {
         return create(User.Kind.eval, "Test user", null, null, profile);
+    }
+
+    public String nameOf(Long userId) {
+        return users.findById(userId).orElseThrow().name();
     }
 
     AccountView view(Long userId) {

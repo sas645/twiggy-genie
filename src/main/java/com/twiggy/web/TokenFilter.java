@@ -36,7 +36,7 @@ class TokenFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         String token = tokenIn(request);
         if (token != null) {
-            tokens.findUser(token).ifPresent(TokenFilter::remember);
+            tokens.findUser(token).ifPresent(userId -> remember(userId, token));
         }
         chain.doFilter(request, response);
     }
@@ -53,9 +53,10 @@ class TokenFilter extends OncePerRequestFilter {
         return cookie == null ? null : cookie.getValue();
     }
 
-    private static void remember(Long userId) {
+    /** The token stays with the request, because Genie signs in to /mcp with it. */
+    private static void remember(Long userId, String token) {
         SecurityContext context = SecurityContextHolder.createEmptyContext();
-        context.setAuthentication(new UsernamePasswordAuthenticationToken(userId, null, List.of()));
+        context.setAuthentication(new UsernamePasswordAuthenticationToken(userId, token, List.of()));
         SecurityContextHolder.setContext(context);
     }
 }
