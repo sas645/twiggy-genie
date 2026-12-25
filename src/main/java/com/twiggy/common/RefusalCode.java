@@ -24,6 +24,7 @@ public enum RefusalCode {
     NOT_SIGNED_IN(401, "Send the header Authorization: Bearer <token>. POST /api/eval/token gives a test token."),
     WRONG_LOGIN(401, "Check both and try again."),
     EMAIL_TAKEN(409, "Log in instead, or use another email."),
+    TEST_USERS_ONLY(403, "Use a token from POST /api/eval/token."),
     TOO_MANY_TRIES(429, "Wait a little, then try again."),
 
     // the id doesn't exist, or it belongs to someone else: the answer is the same
