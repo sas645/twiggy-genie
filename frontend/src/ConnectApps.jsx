@@ -8,7 +8,7 @@ const APPS = {
   'Claude Desktop': ['Open Settings, Developer, Edit config, and paste this:', (key) => JSON.stringify({
     mcpServers: { twiggy: {
       command: 'npx',
-      args: ['-y', 'mcp-remote', address, '--header', 'Authorization:${AUTH_HEADER}'],
+      args: ['-y', 'mcp-remote', address, '--no-oauth', '--header', 'Authorization:${AUTH_HEADER}'],
       env: { AUTH_HEADER: 'Bearer ' + key },
     } },
   }, null, 2)],
