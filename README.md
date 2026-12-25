@@ -2,10 +2,10 @@
 
 Order food from any AI assistant over MCP, safely. Built for India AI Open, Round 2 (AI Engineer · Build).
 
-**Status, 24 Dec (day 3 of 5):** the live link still runs the skeleton of 22 Dec. Sign-in, search, carts, orders and all ten
-MCP tools are written, but not deployed yet. Everything with a delivery time (search, menus, carts, orders) still needs the
-travel time formula and answers with an error until it's in.
-The rest of this page describes what I'm building; [Feature status](#feature-status) shows what works already.
+**Status, 25 Dec (day 4 of 5):** all parts are written: the Commerce API, the ten MCP tools, Genie and the web pages. The live
+link still runs the skeleton of 22 Dec. Two things are missing before the rest can go live: the travel time formula (search,
+menus, carts and orders answer with an error until it's in) and the first run against the real Gemini.
+[Feature status](#feature-status) shows what works on the link.
 
 **Live app:** https://twiggy-genie-2jst.onrender.com (the MCP endpoint will be at `/mcp`)
 
@@ -21,7 +21,8 @@ The rest of this page describes what I'm building; [Feature status](#feature-sta
 These work once the current build is deployed.
 
 - **Automated tests / MCP clients:** get a token from `POST /api/eval/token` (below); no sign-up needed.
-- **Web app (Genie):** demo account `<demo email>` / `<demo password>`: a throwaway test account on the live
+- **Web app (Genie), quickest:** press "Try it as a guest" on the start page.
+- **Web app (Genie), with a login:** demo account `<demo email>` / `<demo password>`: a throwaway test account on the live
   site, vegetarian, peanut allergy, Bengaluru, budget ₹500. Or sign up with any email.
 
 ## Get a test token
@@ -33,7 +34,7 @@ curl -X POST https://twiggy-genie-2jst.onrender.com/api/eval/token \
 # → {"token":"tw_..."}  use it as: Authorization: Bearer tw_...
 ```
 
-Signed-in users can also create a personal token on their profile page.
+Signed-in users can also make a personal key on their profile page ("Your plate"), with the text to paste into each app.
 
 Quick check that the MCP server answers (no client needed):
 
@@ -76,7 +77,8 @@ Contract: `docs/MCP_TOOLS.md`.
 
 ## Eval results
 
-No runs yet: the first one is planned for 25 Dec.
+No run against the real AI yet, so there are no numbers here. The script itself is tried out: against a stand-in that gives
+fixed answers it runs all 40 intents, and it notices runs that I broke on purpose.
 <!-- paste the table from evals/results/<latest>.md -->
 
 | Metric | Value |
@@ -96,16 +98,16 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
 
 | Item | Status | Notes |
 |---|---|---|
-| M1 Auth and profile | ❌ | API built and tested, not deployed yet; pages planned for 25 Dec |
+| M1 Auth and profile | ❌ | API and pages written and tested, not deployed yet |
 | M2 Commerce API (filters, ETA, lifecycle, closed rules) | ❌ | written, not deployed yet; waits for the travel time formula |
 | M3 MCP server (8 tools, per-user auth, confirmation id) | ❌ | all 10 tools written, not deployed yet; most wait for the travel time formula |
-| M4 Genie (multi-turn, one clarifying question, yes before ordering) | ❌ | planned for 25 Dec |
-| M5 Guardrails in code (allergen, diet, ₹2,000, injections) | ❌ | written under the tools, not deployed yet; Genie's part planned for 25 Dec |
-| M6 Evals (at least 25 intents) | ❌ | planned for 25 Dec |
-| G1 Streaming + tool-call trace | ❌ | planned for 25 Dec |
-| G2 Preference memory | ❌ | if there's time |
-| G3 Live tracking in chat | ❌ | if there's time |
-| Bonus: Hinglish / voice / time of day / group orders | ❌ | if there's time |
+| M4 Genie (multi-turn, one clarifying question, yes before ordering) | ❌ | written and tested with a stand-in for Gemini; not deployed yet |
+| M5 Guardrails in code (allergen, diet, ₹2,000, injections) | ❌ | written under the tools and in Genie, not deployed yet |
+| M6 Evals (at least 25 intents) | ❌ | the script is ready, no real run yet |
+| G1 Streaming + tool-call trace | ❌ | written: each step shows the tool's name, a click shows what was sent; not deployed yet |
+| G2 Preference memory | ❌ | not built |
+| G3 Live tracking in chat | ❌ | written: the card beside the chat follows the order; not deployed yet |
+| Bonus: Hinglish / voice / time of day / group orders | ❌ | Genie's prompt covers Hinglish and the time of day, not tried with the real AI yet; no voice, no group orders |
 
 ## AI usage log
 
@@ -114,9 +116,8 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
 
 - **Planning (21–22 Dec):** Claude (chat) analysed the dataset and drafted the plan in `docs/`, the Python
   reference rules in `tools/reference-rules/` and the golden test files in `testdata/golden/`.
-- **Build (22–26 Dec):** Claude Code wrote code from plans I approved
-  step by step; I reviewed each change and answered a check question after every task. Per-task detail,
-  including what broke and what I changed myself: `DEVLOG.md`.
+- **Build (22–26 Dec):** Claude Code wrote the Java code, the React pages, the tests, the eval scripts and these documents.
+  On 25 Dec I asked it to finish the remaining tasks in one go. Per-task detail, including what broke: `DEVLOG.md`.
 - **Screens and pictures (22 Dec):** the look was designed with Claude. The steel plate, the cloth and the 46 dish pictures are
   3D renders made by a Python script Claude wrote, with the free renderer Mitsuba 3. They aren't photos of real food.
 - **Where I didn't use AI:** the "Without AI" lines in `DEVLOG.md`. I'll collect them here before I submit.

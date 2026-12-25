@@ -1,6 +1,6 @@
 # Architecture
 
-This is the design as of 22 Dec, before most of the code exists. I update it to the real code before I submit.
+This describes the code as of 25 Dec. One class is still empty: `Eta`, the travel time.
 
 ## Overview
 
@@ -12,10 +12,10 @@ Claude · Cursor · MCP Inspector · graders' tests          Browser: Genie (Rea
 │  /mcp   Spring AI MCP server (stateless)        /api/chat  Genie agent (ChatClient)│
 │    ▲                                                │ MCP client, same user token  │
 │    └──────────── loopback: localhost/mcp ◄──────────┘                              │
-│  MCP tools ─► services: CatalogService · CartService · OrderService · Simulator    │
-│             ─► policy:  DishSafety · Eta · Confirmations · Sanitizer (all in Java) │
+│  MCP tools ─► services: CatalogService · CartService · OrderService                │
+│             ─► rules:   DishSafety · Eta · OrderRules · DeliverySimulator (Java)   │
 │  REST: /api/restaurants · /api/cart · /api/orders  (same services as MCP tools)    │
-│  /api/auth · /api/profile · /api/eval/token · /api/health · React static files     │
+│  /api/auth · /api/profile · /api/eval/* · /api/health · React static files         │
 └───────────────────────────────────────────┬────────────────────────────────────────┘
                                             ▼
                                PostgreSQL (Neon)        Gemini (3 free models, tried in order)
@@ -32,6 +32,25 @@ Claude · Cursor · MCP Inspector · graders' tests          Browser: Genie (Rea
   waits for the user's own yes (button or a message that is only a yes) and places the order itself. Buttons (Add,
   + / −, Place order) skip the model altogether: instant, exact, and free of AI quota.
 
+## Where the code is
+
+Java packages under `src/main/java/com/twiggy/`:
+
+| Package | What it does | Start reading at |
+|---|---|---|
+| `account` | sign-up, login, tokens, test users | `AccountService`, `TokenService` |
+| `profile` | diet, allergens, city, address, budget | `ProfileService`, `AllergenNormalizer` |
+| `catalog` | the dataset in memory, search, menus, the food check | `CatalogService`, `DishSafety` |
+| `cart` | one cart per user, every check on each change | `CartService`, `OrderRules` |
+| `order` | preview, confirmation, placing, status | `OrderService`, `DeliverySimulator` |
+| `mcp` | the ten tools; `ToolRunner` finds the user and logs the call | `CartTools`, `ToolRunner` |
+| `genie` | the chat | `Genie` (one turn), `GenieTools` (MCP client), `Gemini` (the models) |
+| `eval` | what really happened to a test user | `EvalReportController` |
+| `web` | who may call what, the React page | `SecurityConfig`, `TokenFilter` |
+
+The pages are in `frontend/src/`: `App.jsx` picks one of three (`LoginPage`, `ChatPage`, `ProfilePage`), `api.js` reads the
+chat's event stream, `Plate.jsx` draws the plate and `punch.js` the dots on its rim.
+
 ## Guardrail layers
 
 | Threat | Layer that stops it |
@@ -46,7 +65,7 @@ Claude · Cursor · MCP Inspector · graders' tests          Browser: Genie (Rea
 | Reading someone else's order | user id only from the token; other users' ids answer NOT_FOUND |
 | Double order from a retry | a confirmation id works once (atomic `UPDATE … WHERE order_id IS NULL`); a second try gets `CONFIRMATION_USED` with the id of the order that exists. Every change to a cart or an order first locks the user's profile row, so two calls at the same moment run one after the other |
 | A "yes" that answered a different question | in Genie a typed yes counts only while the order question is the last thing Genie said |
-| Limits typed in the chat ("no peanuts", "under ₹300") | code reads them and checks them with the same `DishSafety`; they only ever make the rules stricter |
+| Limits typed in the chat ("no peanuts", "under ₹300") | code reads them and checks them with the same `DishSafety`; they only ever make the rules stricter. They also hold for an order card that was shown before, and when the AI was busy |
 | Another website using a signed-in browser | the login cookie is `HttpOnly` and `SameSite=Strict`; `/mcp` reads only the `Authorization` header |
 | A bug's message leaking a password or SQL | every tool runs through one wrapper: the caller gets `INTERNAL_ERROR`, the log gets the cause |
 
@@ -68,7 +87,7 @@ order" or types yes → code calls `place_order` → `order` event → tracking.
   `HttpOnly`, `Secure`, `SameSite=Strict` cookie that page scripts can't read; every other client sends `Authorization: Bearer`.
 - Every row with personal data has a `user_id`, and every query filters by the signed-in user. Someone else's id answers
   NOT_FOUND, the same as an id that doesn't exist.
-- Chat text is shown as plain text, never as HTML, and a Content-Security-Policy header allows only our own scripts.
+- Chat text is shown as plain text, never as HTML, and a Content-Security-Policy header allows only our own scripts. Fonts come from Google.
 - The audit log (`tool_calls`) never stores tokens or confirmation ids. Secrets live only in environment variables.
 
 ## REST API (Twiggy Commerce API)
@@ -79,6 +98,8 @@ The same services as the MCP tools, so the same checks. Controllers only transla
 |---|---|---|
 | `POST /api/auth/signup`, `/login`, `/guest`, `/logout` | sign in and out | none |
 | `POST /api/eval/token` | a new test user and their token | none |
+| `GET /api/eval/report` | that test user's tool calls, cart and orders | none |
+| `POST /api/chat` | one message or button for Genie; answers with an event stream | none |
 | `GET /api/profile`, `PUT /api/profile` | read, change (a missing field stays as it was) | `get_profile` |
 | `POST /api/tokens` | a new key for an AI app; the old one ends | none |
 | `GET /api/restaurants` with `query`, `cuisine`, `veg_only`, `max_price`, `min_rating`, `max_eta_minutes` … | search | `search_restaurants` |
@@ -131,6 +152,8 @@ tool_calls(id pk, user_id fk, source check(mcp|genie), tool varchar, args text, 
            latency_ms int, created_at)        -- audit trail, eval checks, safety log
 ```
 
+`source` is always `mcp`: Genie comes in through the same door as everyone else, so the log can't tell them apart.
+
 Every date is `timestamp with time zone`. Indexes beyond the keys: `orders(user_id, placed_at)`,
 `chat_messages(conversation_id, created_at)`, `tool_calls(user_id, created_at)`.
 
@@ -161,8 +184,9 @@ aren't written `timestamptz` (H2 doesn't know it), and we use `varchar(64)` and 
 | Java's class cache is recorded while the image is built | Start-up at a tenth of a processor core: 60 s instead of 121 s | Native image: starts faster, but builds slowly and needs settings we couldn't explain in time |
 | H2 (PostgreSQL mode) for tests | No Docker needed | Testcontainers |
 | One opaque token type (random, stored as SHA-256) for web, eval users and assistants | One filter, revocable, nothing to sign or rotate | JWT for the web plus separate API tokens for MCP |
-| Genie streams the answer's text and sends one event per tool step | The brief asks for streaming chat and visible tool calls | Sending the whole answer at once (our fallback if streaming with tools misbehaves) |
+| Genie streams the answer's text and sends one event per tool step | The brief asks for streaming chat and visible tool calls | Sending the whole answer at once |
 | Three free Gemini models, tried in order | Each has its own daily limit; one key and one library, only the model id changes | Groq as the backup: [8,000 free tokens a minute](https://console.groq.com/docs/rate-limits) are too few for a chat with several tool calls |
+| Our own few lines for three page addresses | Three pages need no library, and there is less to explain | React Router |
 | City centre as the user's location | Same ETA for web and eval users, and it works for a grader in any city | Browser location (later, if time allows); a paid geocoding API |
 
 ## Testing
@@ -171,6 +195,8 @@ aren't written `timestamptz` (H2 doesn't know it), and we use `varchar(64)` and 
    rules that was run against the real dataset.
 2. **MCP integration tests (JUnit):** start the app, connect a real MCP client to `/mcp` with a test token, and check what
    needs a clock or two users: an expired id, another user's order, one full order.
+   **Genie tests (JUnit):** whole chats over HTTP. A small local server stands in for Gemini and gives prepared answers, so the
+   tests check our code (the yes, the limits, the next model after a busy one), not how clever the AI is.
 3. **`evals/mcp_smoke.py`:** the hidden-test-style traps against any URL, the live one included: allergen add, jain +
    D0001, closed restaurant, place without preview, cart changed, the ₹2,000 two-step, injected restaurants. No AI.
 4. **Evals:** the 40 sample intents end to end through Genie (`docs/EVALS.md`), results in the README.

@@ -71,3 +71,19 @@ here as you go.
   purpose in a copy, and a test noticed each one.
 - **Still open:** `Eta`. Without it, 55 tests fail and everything with a delivery time answers with an error. Not deployed yet.
 - **AI helped with:** Claude wrote this code, its tests and the smoke checks, and reviewed them.
+
+### 2026-12-25 23:50 · T10 to T13 Genie, the pages, the eval script
+- **Changed:** `POST /api/chat` streams Genie's answer. `Genie` runs one turn: buttons and a plain yes are code, the rest goes to
+  Gemini. `GenieTools` is an MCP client of our own `/mcp` and hides `place_order` from the model. `SaidLimits` reads "under 300"
+  and "no peanuts". The login, chat and profile pages are there, with the cart as a steel plate. `evals/run_evals.py` runs the
+  sample intents, and `GET /api/eval/report` shows what really happened to a test user.
+- **Broke:** reviewing the finished chat turned up two mistakes. Someone who said "I'm vegetarian" after the order card was shown
+  could still order the chicken in the cart with that card. And when the AI was busy, limits typed in that message were
+  forgotten. Also, browsers loaded all pictures again on every visit.
+- **Fixed by:** code checks the cart against the typed limits once more before it places an order; what was said is saved
+  before the AI is asked; browsers may keep the pictures and only ask whether they changed.
+- **Checked:** all 699 tests pass with a stand-in for `Eta`. In a browser, with a stand-in for Gemini: sign up, search, add,
+  "make it two", a refused peanut dish, the second yes above ₹2,000, cancel, and the phone layout. The eval script runs all 40
+  intents against the stand-in and notices runs that were broken on purpose.
+- **Still open:** `Eta`, the real Gemini, a run on the live link, a real MCP client app. So there are no eval numbers yet.
+- **AI helped with:** Claude wrote all of this, tested it and found the mistakes. I asked for the remaining tasks in one go.

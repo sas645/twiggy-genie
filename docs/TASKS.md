@@ -117,6 +117,7 @@ commits on the day the work is done, never with a changed date.
   and in total, so a public link can't use up the free quota before 31 Jan.
   *Done when:* with `curl` on the live URL, one message searches and fills the cart, and a "yes" after the preview
   places the order.
+  *Written on 25 Dec;* its tests pass with a stand-in for `Eta` and one for Gemini. Open: both real ones, and the live URL.
 - [ ] **T11 Genie frontend** (2.5 h) copy the finished design (link in `notes/PROMPTS.md`; look rules in `CLAUDE.md`; the
   46 dish pictures are ready in `notes/plates/`):
   three pages. Login and sign-up with the guest button; chat with visible tool calls, dish pictures, the live cart on your
@@ -124,14 +125,17 @@ commits on the day the work is done, never with a changed date.
   API when the page opens; while an order is active the page asks for its status every 5 seconds.
   Six of the screens name a step `suggest_alternatives`. We cut that tool: show `search_restaurants` or `get_menu` there.
   *Done when:* on the live URL a new account orders by chat, edits with "make it two", and the order shows PLACED.
+  *Written on 25 Dec,* and tried in a browser at desktop and phone size with the two stand-ins. Open: the live URL.
 - [ ] **T12 Multi-turn and limits** (0.75 h) swaps via `get_menu` and `update_cart_item`, ask-vs-act from
   `docs/GENIE_AGENT.md`, `SaidLimits` (money, allergens and diet typed in the message).
   *Done when:* "order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian" works on the
   live URL for a new account with an empty profile.
+  *Written on 25 Dec;* the limits are tested. Swaps depend on the real Gemini, so they are untested. Open: the live URL.
 - [ ] **T13 Evals** (2 h) `evals/run_evals.py` per `docs/EVALS.md`, `GET /api/eval/report`. A run of 25 intents (the brief's
   minimum; `--all` for 40 if quota allows) takes 20–25 minutes. Google resets the quota at midnight Pacific, **13:30 IST**, so
   Friday evening and Saturday morning share one day's quota. Friday evening: the script and the first run. Saturday: fix the
   top 2 failures, run again right after 13:30 → `EVAL_LOG.md` + README table.
+  *Script and report written on 25 Dec.* Open: every real run, so there are no numbers yet.
 
 **Fri night gate:** open the live link in an incognito window and go through M1–M6. A mandatory item that doesn't work live
 scores nothing, so from here on fix only those.
