@@ -1,45 +1,52 @@
 import { useEffect, useState } from 'react'
 import Button from '@mui/material/Button'
-import Container from '@mui/material/Container'
-import Typography from '@mui/material/Typography'
+import { ask } from './api.js'
+import ChatPage from './ChatPage.jsx'
+import LoginPage from './LoginPage.jsx'
+import ProfilePage from './ProfilePage.jsx'
+import { goTo, usePath } from './router.jsx'
 
-const MESSAGES = {
-  checking: 'Checking if the kitchen is awake…',
-  awake: 'The kitchen is awake. Ordering opens soon.',
-  silent: 'The kitchen didn’t answer. It can take a minute to wake up.',
-}
-
-// T00: shows that the page and the Java program reach each other. T11 replaces this with the real screens.
+/** Asks who is signed in, then shows one of the three pages. */
 export default function App() {
-  const [kitchen, setKitchen] = useState('checking')
+  const path = usePath()
+  const [person, setPerson] = useState(undefined) // undefined: we don't know yet, null: nobody
+  const [asleep, setAsleep] = useState(false)
 
-  async function check() {
-    setKitchen('checking')
+  async function whoIsThere() {
+    setAsleep(false)
     try {
-      const answer = await fetch('/api/health')
-      setKitchen(answer.ok ? 'awake' : 'silent')
-    } catch {
-      setKitchen('silent')
+      setPerson(await ask('GET', '/api/profile'))
+    } catch (refusal) {
+      if (refusal.status === 401) setPerson(null)
+      else setAsleep(true)
     }
   }
 
   useEffect(() => {
-    check()
+    whoIsThere()
   }, [])
 
-  return (
-    <Container component="main" maxWidth="sm" sx={{ py: 8 }}>
-      <Typography component="h1" variant="h3" color="primary">
-        twiggy
-      </Typography>
-      <Typography role="status" sx={{ mt: 2 }}>
-        {MESSAGES[kitchen]}
-      </Typography>
-      {kitchen === 'silent' && (
-        <Button variant="contained" onClick={check} sx={{ mt: 3 }}>
-          Try again
-        </Button>
-      )}
-    </Container>
-  )
+  function signedIn(newPerson, isFirstTime) {
+    setPerson(newPerson)
+    goTo(isFirstTime ? '/profile' : '/')
+  }
+
+  async function signOut() {
+    await ask('POST', '/api/auth/logout').catch(() => {})
+    setPerson(null)
+    goTo('/login')
+  }
+
+  if (person === undefined) {
+    return (
+      <main className="waiting" role="status">
+        <p className="brand">twiggy</p>
+        <p>{asleep ? 'The kitchen didn’t answer. It can take a minute to wake up.' : 'Checking if the kitchen is awake…'}</p>
+        {asleep && <Button variant="contained" onClick={whoIsThere}>Try again</Button>}
+      </main>
+    )
+  }
+  if (!person) return <LoginPage onSignedIn={signedIn} />
+  if (path === '/profile') return <ProfilePage person={person} onChange={setPerson} onSignOut={signOut} />
+  return <ChatPage person={person} onSignOut={signOut} />
 }

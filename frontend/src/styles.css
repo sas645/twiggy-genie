@@ -1,0 +1,156 @@
+/* Everything around the plate is plain. Colours of buttons and fields come from theme.js */
+h1, h2, p, ul, pre, fieldset { margin: 0; }
+h1 { font: 400 clamp(38px, 4.6vw, 60px)/1.12 Shrikhand, serif; color: #1D4F91; }
+h2, legend { font-size: 20px; line-height: 1.3; font-weight: 700; }
+fieldset { padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+legend { padding: 0 0 12px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid #7FB0E8; outline-offset: 2px; }
+.icon { flex: none; }
+.grey { color: #565D66; font-size: 15px; }
+.link { padding: 0; border: 0; background: none; color: #1D4F91; font-weight: 600; }
+button.link { padding: 8px 2px; text-decoration: underline; text-underline-offset: 3px; }
+.problem { color: #A31F1F; font-weight: 500; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.roomy { gap: 30px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lead { font-size: 19px; max-width: 48ch; }
+.brand { font: 400 34px/1.2 Shrikhand, serif; color: #1D4F91; text-decoration: none; }
+.waiting { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; }
+
+/* the frame */
+.shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(400px, 41%); min-height: 100vh; font-size: 16px; line-height: 1.5; }
+.shell.chat { height: 100vh; height: 100dvh; min-height: 0; }
+.left { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 18px 40px 26px; }
+.left > header { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-bottom: 12px; }
+.left nav { display: flex; align-items: center; gap: 24px; }
+.left nav > * { padding: 8px 0; border: 0; background: none; color: inherit; font-weight: 500; text-decoration: none; }
+.left nav > *:hover { color: #1D4F91; }
+.left nav [aria-current] { color: #1D4F91; font-weight: 600; box-shadow: inset 0 -3px 0 #1D4F91; }
+.cloth { background: #22579C url(/img/cloth.webp) center/cover; }
+aside { display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: 20px; overflow: auto; position: sticky; top: 0; height: 100vh; height: 100dvh; }
+.back, .bar { display: none; }
+
+/* the plate */
+.plate { position: relative; flex: none; aspect-ratio: 1; width: min(452px, 92%, 52vh); }
+.plate > img:first-child { display: block; width: 100%; height: 100%; filter: drop-shadow(1px 2px 2px rgba(6,18,42,.5)) drop-shadow(12px 24px 22px rgba(6,18,42,.5)); }
+.plate > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plate > .food { position: absolute; filter: drop-shadow(2px 3px 2px rgba(10,14,22,.5)) drop-shadow(7px 11px 9px rgba(10,14,22,.38)); }
+.plate.small { display: block; width: 172px; }
+.plate.small > img:first-child { filter: drop-shadow(1px 1px 1px rgba(20,28,40,.45)) drop-shadow(6px 11px 10px rgba(20,28,40,.3)); }
+.times { position: absolute; right: 3%; top: 6%; min-width: 58px; height: 58px; padding: 0 6px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 6px 14px rgba(6,18,42,.45); display: flex; align-items: center; justify-content: center; font: 25px Shrikhand, serif; color: #1D4F91; }
+.bill { position: relative; width: min(404px, 100%); flex: none; margin-top: -14px; padding: 18px 20px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(6,18,42,.35), 0 20px 34px -10px rgba(6,18,42,.6); display: flex; flex-direction: column; gap: 10px; }
+.title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.lines { display: flex; flex-direction: column; gap: 10px; max-height: 24vh; overflow: auto; }
+.line { display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid #DCE1E7; line-height: 1.3; }
+.line > :first-child { flex: 1 1 auto; min-width: 0; font-weight: 500; }
+.count { flex: none; display: flex; align-items: center; border: 1.5px solid #B9C4D1; border-radius: 8px; color: #1D4F91; font-weight: 700; }
+.count button { width: 38px; height: 38px; border: 0; background: none; font-size: 20px; line-height: 1; }
+.fact { display: flex; align-items: center; gap: 6px; font-size: 15px; color: #3D444C; }
+.warning { color: #8A4B00; }
+.small-print { text-align: center; font-size: 14px; }
+.second { display: flex; flex-direction: column; gap: 12px; margin: 2px -20px -18px; padding: 16px 20px 20px; border-radius: 0 0 12px 12px; background: #FFF1D6; }
+.second .MuiButton-root { flex: 1 1 0; min-height: 48px; }
+.second .MuiButton-outlined { background: #FFFFFF; }
+
+/* the chat */
+.talk { flex: 1 1 auto; min-height: 0; overflow: hidden auto; margin: 0 -12px; padding: 0 12px; display: flex; flex-direction: column-reverse; }
+.talk > div { flex: 1 0 auto; display: flex; flex-direction: column; }
+.hello { margin: auto 0; padding: 20px 0; max-width: 660px; display: flex; flex-direction: column; gap: 14px; }
+.idea { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 112px; padding: 14px 118px 14px 18px; border: 1.5px solid #C9D3DF; border-radius: 12px; background: #FFFFFF; text-align: left; line-height: 1.35; font-weight: 500; }
+.idea:hover { border-color: #1D4F91; }
+.idea .plate { position: absolute; right: -34px; top: 50%; width: 148px; margin-top: -74px; }
+.turns { margin-top: auto; padding: 22px 0 18px; display: flex; flex-direction: column; gap: 18px; }
+.said { align-self: flex-end; max-width: 78%; padding: 11px 18px; border-radius: 20px 20px 5px 20px; background: #1D4F91; color: #FFFFFF; font-size: 17px; overflow-wrap: anywhere; }
+.answer { display: flex; gap: 14px; }
+.answer > .stack { flex: 1 1 auto; padding-top: 5px; gap: 12px; }
+.genie { flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding-bottom: 3px; border-radius: 50%; background: #22579C url(/img/cloth.webp) 32% 12%/420px; color: #FFFFFF; font: 21px/1 Shrikhand, serif; }
+.reply { max-width: 62ch; font-size: 17px; white-space: pre-line; overflow-wrap: anywhere; }
+.steps { display: flex; flex-direction: column; gap: 3px; font-size: 15px; color: #565D66; }
+.step summary { list-style: none; display: flex; gap: 8px; cursor: pointer; }
+.step summary::-webkit-details-marker { display: none; }
+.step .icon, .spinner { margin-top: 3px; }
+.step code { margin-left: 4px; font: 13px/22px Consolas, Menlo, monospace; color: #4B5A6B; border-bottom: 1px dotted #8FA1B5; }
+.step summary:hover code { color: #1D4F91; border-bottom-style: solid; }
+.step pre, .connect pre { margin: 4px 0 6px 25px; padding: 8px 12px; border-radius: 8px; background: #EEF2F7; color: #1C1C1C; font: 13px/1.5 Consolas, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.note { padding-left: 25px; }
+.spinner { flex: none; width: 15px; height: 15px; box-sizing: border-box; border: 2px solid #C9D3DF; border-top-color: #1D4F91; border-radius: 50%; }
+.stopped { display: flex; align-items: center; gap: 20px; }
+.stopped .plate { width: 132px; }
+.stopped h2 { font: 400 32px/1.2 Shrikhand, serif; color: #C62828; }
+.stopped p { max-width: 40ch; font-size: 17px; }
+.dishes { display: flex; flex-wrap: wrap; gap: 20px 26px; padding: 0; list-style: none; }
+.dishes li { flex: 0 1 184px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.dishes .plate { margin-bottom: 14px; }
+.dish-name { display: flex; align-items: flex-start; gap: 7px; min-height: 45px; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.dish-name .icon { margin-top: 3px; }
+.facts { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.rating { padding: 0 6px; border-radius: 4px; background: #0F7A38; color: #FFFFFF; font-size: 13px; font-weight: 600; line-height: 20px; }
+.buy { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; margin-top: 6px; }
+.buy strong { font-size: 19px; }
+.box { flex: none; display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 7px 7px 7px 20px; border: 1.5px solid #9FB0C4; border-radius: 12px; }
+.box:focus-within { outline: 3px solid #7FB0E8; outline-offset: 1px; }
+.box input { flex: 1 1 auto; min-width: 0; min-height: 46px; padding: 0; border: 0; outline: none; background: none; font-size: 17px; }
+.box button { flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border: 0; border-radius: 8px; background: #1D4F91; color: #FFFFFF; }
+.box button:disabled { background: #9FB0C4; }
+
+/* sign-in and profile */
+.login main { margin: auto 0; padding: 24px 0; }
+.narrow { max-width: 500px; }
+.wide { max-width: 660px; padding-top: 30px; gap: 30px; }
+.wide h1 { font-size: clamp(34px, 3.6vw, 46px); margin-bottom: 8px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-weight: 600; }
+.field select { min-height: 50px; padding: 0 14px; border: 1.5px solid #9FB0C4; border-radius: 8px; background: #FFFFFF; font-size: 17px; }
+.guest { display: flex; align-items: center; gap: 16px; padding-top: 18px; border-top: 1px solid #DCE1E7; }
+.guest .MuiButton-root { flex: none; }
+.choice { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border: 1.5px solid #C9D3DF; border-radius: 8px; line-height: 1.35; cursor: pointer; }
+.choice:has(:checked) { border-color: #1D4F91; background: #EDF3FB; }
+.choice input { flex: none; width: 20px; height: 20px; accent-color: #1D4F91; }
+.allergen { min-height: 46px; padding: 0 14px; border: 1.5px solid #C9D3DF; border-radius: 8px; background: #FFFFFF; font-weight: 600; }
+.allergen[aria-pressed=true] { border-color: #1D4F91; background: #EDF3FB; color: #143A70; }
+.address { display: grid; grid-template-columns: 200px 1fr; gap: 12px; }
+.budget { max-width: 340px; }
+.connect { padding-top: 30px; border-top: 1px solid #DCE1E7; }
+.connect pre { margin: 0; }
+.key { min-width: 0; overflow-wrap: anywhere; font: 14px Consolas, Menlo, monospace; }
+.tabs { display: flex; gap: 22px; border-bottom: 1px solid #DCE1E7; }
+.tabs button { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; color: #565D66; }
+.tabs [aria-pressed=true] { color: #1D4F91; box-shadow: inset 0 -3px 0 #1D4F91; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .land { animation: land .46s cubic-bezier(.25, .9, .35, 1.12) both; }
+  @keyframes land { 0% { transform: translateY(-70px) scale(1.22) rotate(-5deg); } 62% { transform: translateY(0) scale(.985); } 100% { transform: none; } }
+  .spinner { animation: turn .8s linear infinite; }
+  @keyframes turn { to { transform: rotate(1turn); } }
+}
+
+/* a phone: the plate peeks out of a strip of cloth and opens over the chat */
+@media (max-width: 860px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .shell.chat { grid-template-rows: minmax(0, 1fr) auto; }
+  .left { padding: 12px 18px 14px; }
+  .brand { font-size: 28px; }
+  .left nav { gap: 16px; }
+  .two, .address { grid-template-columns: 1fr; }
+  .idea { min-height: 84px; }
+  .talk { margin: 0 -18px; padding: 0 18px; }
+  .chat aside { display: none; }
+  .chat aside.open { display: flex; position: fixed; inset: 0; z-index: 2; }
+  .login aside, .profile aside { position: static; height: auto; padding: 28px 14px; }
+  .plate { width: min(350px, 92%); }
+  .back { display: block; align-self: flex-start; margin-bottom: 10px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #FFFFFF; color: #1D4F91; font-weight: 700; }
+  .bar { position: relative; display: flex; align-items: center; height: 92px; padding: 0 14px 0 144px; border: 0; overflow: hidden; }
+  .bar .plate { position: absolute; left: 14px; bottom: -22px; width: 116px; }
+  .bar .bill { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; margin: 0; padding: 0 16px; }
+  .answer { display: block; }
+  .genie { display: none; }
+  .dishes { flex-wrap: nowrap; overflow-x: auto; margin: 0 -18px; padding: 2px 18px 12px; }
+  .dishes li { flex: 0 0 158px; }
+  .dishes .plate { width: 150px; }
+  .count button { width: 44px; height: 44px; }
+}

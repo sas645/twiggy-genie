@@ -96,6 +96,11 @@ class GenieTools implements AutoCloseable {
         long millis = (System.nanoTime() - start) / 1_000_000;
 
         Map<String, Object> end = new HashMap<>(Map.of("id", id, "tool", tool, "ok", !answer.refused(), "ms", millis));
+        catalog.dish(String.valueOf(args.get("dish_id"))).ifPresent(dish -> end.put("dish", dish.name()));
+        if (tool.equals("search_restaurants") && !answer.refused() && !said.limitsFood()) {
+            end.put("found", answer.json().path("total_matches"));
+            end.put("hidden", answer.json().path("hidden_by_profile"));
+        }
         if (answer.refused()) {
             end.put("code", answer.code());
             end.put("message", answer.message());
@@ -142,7 +147,7 @@ class GenieTools implements AutoCloseable {
         String what = allergen ? "contains " + conflicts.getFirst().substring("ALLERGEN:".length()).replace('_', ' ')
                 : "isn't " + said.diet();
         return new Refusal(allergen ? RefusalCode.ALLERGEN_CONFLICT : RefusalCode.DIET_CONFLICT,
-                dish.name() + " " + what + ", which you ruled out in this chat.", Map.of("conflicts", conflicts));
+                dish.name() + " " + what + ", which you ruled out in this chat.", Map.of("reasons", conflicts));
     }
 
     /** Ask for more restaurants than we need when some dishes are going to be taken out afterwards. */

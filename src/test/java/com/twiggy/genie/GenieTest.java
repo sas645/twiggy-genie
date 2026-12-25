@@ -204,6 +204,18 @@ class GenieTest {
     }
 
     @Test
+    void theStepsTellTheScreenWhatWasFoundAndWhatWasRefused() throws Exception {
+        JsonNode refused = press("add", Map.of("dish_id", CHICKEN)).first("tool_end");
+        assertThat(refused.get("dish").asString()).isNotBlank();
+        assertThat(refused.at("/details/reasons/0").asString()).isEqualTo("DIET:veg");
+
+        GEMINI.thenCalls("search_restaurants", Map.of("query", "chicken")).thenSays("None for you.");
+        JsonNode searched = say("chicken please").first("tool_end");
+        assertThat(searched.get("found").asInt()).isZero();
+        assertThat(searched.at("/hidden/DIET:veg").asInt()).isPositive();
+    }
+
+    @Test
     void aLimitTypedLateStopsTheOrder() throws Exception {
         asha = TestUsers.bearer(mvc, "nonveg", "Bengaluru");
         press("add", Map.of("dish_id", CHICKEN));

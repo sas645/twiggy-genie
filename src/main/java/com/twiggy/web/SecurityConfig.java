@@ -35,9 +35,11 @@ class SecurityConfig {
                         .requestMatchers("/api/**", "/mcp/**").authenticated()
                         .anyRequest().permitAll())      // the React page and its files
                 .exceptionHandling(errors -> errors.authenticationEntryPoint(askForAToken(json)))
-                // Only our own scripts may run on our pages. MUI writes its styles into the page, so styles may be inline
+                // Only our own scripts may run on our pages. MUI writes its styles into the page, so styles may be inline.
+                // The two fonts come from Google
                 .headers(headers -> headers.contentSecurityPolicy(policy -> policy.policyDirectives(
-                        "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'")))
+                        "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+                                + "font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'")))
                 .build();
     }
 
