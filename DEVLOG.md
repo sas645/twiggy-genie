@@ -80,9 +80,11 @@ here as you go.
 - **Broke:** reviewing the finished chat turned up two mistakes. Someone who said "I'm vegetarian" after the order card was shown
   could still order the chicken in the cart with that card. And when the AI was busy, limits typed in that message were
   forgotten. Also, browsers loaded all pictures again on every visit.
+  And with a total above the typed "under 300", the button "Check the order" only repeated the question.
 - **Fixed by:** code checks the cart against the typed limits once more before it places an order; what was said is saved
-  before the AI is asked; browsers may keep the pictures and only ask whether they changed.
-- **Checked:** all 699 tests pass with a stand-in for `Eta`. In a browser, with a stand-in for Gemini: sign up, search, add,
+  before the AI is asked; browsers may keep the pictures and only ask whether they changed;
+  that button is now an action of its own (`review`) that means "keep it, show me the card".
+- **Checked:** all 700 tests pass with a stand-in for `Eta`; without it 71 fail. In a browser, with a stand-in for Gemini: sign up, search, add,
   "make it two", a refused peanut dish, the second yes above ₹2,000, cancel, and the phone layout. The eval script runs all 40
   intents against the stand-in and notices runs that were broken on purpose.
 - **Still open:** `Eta`, the real Gemini, a run on the live link, a real MCP client app. So there are no eval numbers yet.
