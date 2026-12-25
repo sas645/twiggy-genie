@@ -19,11 +19,12 @@ marked "tried" ran on 22 Dec in a small test app with these exact libraries.
 
 `POST /api/chat` takes `{"conversation_id": 12, "message": "something spicy"}`, or for a button
 `{"conversation_id": 12, "action": {"type": "add", "dish_id": "D2114", "quantity": 1}}`. Leave out
-`conversation_id` to start a new chat. Three actions:
+`conversation_id` to start a new chat. Four actions:
 
 - `add` and `set_quantity` (0 removes) call the cart tool, then `preview_order`, then answer with a fixed sentence:
   "It's on your plate: ₹272, with you in about 20 min. Shall I place the order?" Instant, and it uses no AI quota.
 - `confirm` carries the card's `confirmation_id`, so an old card can never place a changed cart.
+- `review` ("Check the order") shows the card again. To the money question below it means "keep it".
 - If a tool refuses a button (closed, another restaurant in the cart), Genie shows the tool's own message. What the user
   types next goes to the model.
 

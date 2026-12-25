@@ -116,6 +116,7 @@ class Genie {
             }
             case set_quantity ->
                     changeCart(turn, "update_cart_item", Map.of("dish_id", action.dishId(), "quantity", action.quantity()));
+            case review -> showCard(turn);
             case confirm -> place(turn, action.confirmationId());
         }
     }
@@ -139,6 +140,7 @@ class Genie {
         return switch (action.type()) {
             case add -> "[pressed Add on " + dish + "]";
             case set_quantity -> "[changed " + dish + " to " + action.quantity() + "]";
+            case review -> "[pressed Check the order]";
             case confirm -> "[pressed Place order]";
         };
     }
@@ -175,11 +177,18 @@ class Genie {
 
     private void saidYes(Turn turn) {
         if (turn.chat().stage() == Stage.OVER_LIMIT) {
-            turn.chat().forgetSpendingLimit();
-            preview(turn);          // a yes to the money question only shows the card; the order needs its own yes
+            showCard(turn);
         } else {
             place(turn, turn.chat().confirmationId());
         }
+    }
+
+    /** "Keep it", said to the money question, only shows the card; the order still needs its own yes. */
+    private void showCard(Turn turn) {
+        if (turn.chat().stage() == Stage.OVER_LIMIT) {
+            turn.chat().forgetSpendingLimit();
+        }
+        preview(turn);
     }
 
     private void place(Turn turn, String confirmationId) {

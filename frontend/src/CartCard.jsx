@@ -107,7 +107,7 @@ export default function CartCard({ cart, card, order, address, busy, onQuantity,
           <span className="grey small-print">Or just reply “yes”. Good for 5 minutes.</span>
         </>
       ) : (
-        <Button variant="outlined" size="large" disabled={busy} onClick={() => onReview(cart.items[0])}>Check the order</Button>
+        <Button variant="outlined" size="large" disabled={busy} onClick={onReview}>Check the order</Button>
       )}
     </section>
   )

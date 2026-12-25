@@ -190,6 +190,17 @@ class GenieTest {
     }
 
     @Test
+    void theButtonAnswersTheMoneyQuestionToo() throws Exception {
+        GEMINI.thenSays("What kind of food?");
+        say("something under 300");
+        assertThat(press("add", Map.of("dish_id", DOSA)).names()).as("343 is above 300").doesNotContain("preview");
+
+        Answer kept = press("review", Map.of());
+        assertThat(kept.names()).contains("preview").doesNotContain("order");
+        assertThat(say("yes").names()).contains("order");
+    }
+
+    @Test
     void foodRuledOutInTheChatIsRefusedAndNotOffered() throws Exception {
         asha = TestUsers.bearer(mvc, "nonveg", "Bengaluru");        // the profile allows everything
         GEMINI.thenCalls("search_restaurants", Map.of("query", "chicken"))

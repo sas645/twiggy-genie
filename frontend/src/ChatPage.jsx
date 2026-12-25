@@ -112,7 +112,7 @@ export default function ChatPage({ person, onSignOut }) {
         onQuantity={(line, quantity) =>
           press(quantity ? `Make it ${quantity} ${line.name}` : `Take ${line.name} off`,
             { type: 'set_quantity', dish_id: line.dish_id, quantity })}
-        onReview={(line) => press('Check my order', { type: 'set_quantity', dish_id: line.dish_id, quantity: line.quantity })}
+        onReview={() => press('Check my order', { type: 'review' })}
         onPlace={() => {
           setCard(null) // the answer brings the order, a new card or the second question
           press('Yes, place it', { type: 'confirm', confirmation_id: card.confirmation_id })

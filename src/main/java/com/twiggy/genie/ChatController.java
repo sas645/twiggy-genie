@@ -103,6 +103,7 @@ class ChatController {
                 : action.type() != null && switch (action.type()) {
                     case add -> action.dishId() != null;
                     case set_quantity -> action.dishId() != null && action.quantity() != null;
+                    case review -> true;
                     case confirm -> action.confirmationId() != null;
                 };
         if (!fine) {
