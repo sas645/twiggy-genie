@@ -5,6 +5,15 @@ import ChatPage from './ChatPage.jsx'
 import LoginPage from './LoginPage.jsx'
 import ProfilePage from './ProfilePage.jsx'
 import { goTo, usePath } from './router.jsx'
+import { forgetChat, useChat } from './useChat.js'
+
+/** Keeps the chat while the person goes from page to page. */
+function SignedIn({ person, path, onChange, onSignOut }) {
+  const genie = useChat()
+  return path === '/profile'
+    ? <ProfilePage person={person} onChange={onChange} onSignOut={onSignOut} />
+    : <ChatPage person={person} genie={genie} onSignOut={onSignOut} />
+}
 
 /** Asks who is signed in, then shows one of the three pages. */
 export default function App() {
@@ -27,12 +36,14 @@ export default function App() {
   }, [])
 
   function signedIn(newPerson, isFirstTime) {
+    forgetChat()
     setPerson(newPerson)
     goTo(isFirstTime ? '/profile' : '/')
   }
 
   async function signOut() {
     await ask('POST', '/api/auth/logout').catch(() => {})
+    forgetChat()
     setPerson(null)
     goTo('/login')
   }
@@ -47,6 +58,5 @@ export default function App() {
     )
   }
   if (!person) return <LoginPage onSignedIn={signedIn} />
-  if (path === '/profile') return <ProfilePage person={person} onChange={setPerson} onSignOut={signOut} />
-  return <ChatPage person={person} onSignOut={signOut} />
+  return <SignedIn person={person} path={path} onChange={setPerson} onSignOut={signOut} />
 }

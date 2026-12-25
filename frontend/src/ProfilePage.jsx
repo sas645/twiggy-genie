@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Button from '@mui/material/Button'
 import { ask } from './api.js'
+import Band from './Band.jsx'
 import ConnectApps from './ConnectApps.jsx'
 import Field from './Field.jsx'
 import { Plate, rulesOf } from './Plate.jsx'
@@ -52,15 +53,16 @@ export default function ProfilePage({ person, onChange, onSignOut }) {
     }
   }
 
+  const mine = { name: person.name, joined: person.joined, rules: rulesOf(form) }
   const plate = (
     <>
-      <Plate name={person.name} joined={person.joined} rules={rulesOf(form)} />
+      <Plate {...mine} />
       <div className="bill"><p>These rules hold in this chat and in every app you connect.</p></div>
     </>
   )
 
   return (
-    <Shell page="profile" person={person} onSignOut={onSignOut} plate={plate}>
+    <Shell page="profile" person={person} onSignOut={onSignOut} plate={plate} band={<Band plate={mine} />}>
       <main className="stack wide">
         <div>
           <h1>What goes on your plate?</h1>

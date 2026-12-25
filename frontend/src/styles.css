@@ -28,12 +28,12 @@ button.link { padding: 8px 2px; text-decoration: underline; text-underline-offse
 .left { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 18px 40px 26px; }
 .left > header { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding-bottom: 12px; }
 .left nav { display: flex; align-items: center; gap: 24px; }
-.left nav > * { padding: 8px 0; border: 0; background: none; color: inherit; font-weight: 500; text-decoration: none; }
+.left nav > * { white-space: nowrap; padding: 8px 0; border: 0; background: none; color: inherit; font-weight: 500; text-decoration: none; }
 .left nav > *:hover { color: #1D4F91; }
 .left nav [aria-current] { color: #1D4F91; font-weight: 600; box-shadow: inset 0 -3px 0 #1D4F91; }
 .cloth { background: #22579C url(/img/cloth.webp) center/cover; }
 aside { display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: 20px; overflow: auto; position: sticky; top: 0; height: 100vh; height: 100dvh; }
-.back, .bar { display: none; }
+.back, .band { display: none; }
 
 /* the plate */
 .plate { position: relative; flex: none; aspect-ratio: 1; width: min(452px, 92%, 52vh); }
@@ -43,9 +43,13 @@ aside { display: flex; flex-direction: column; align-items: center; justify-cont
 .plate.small { display: block; width: 172px; }
 .plate.small > img:first-child { filter: drop-shadow(1px 1px 1px rgba(20,28,40,.45)) drop-shadow(6px 11px 10px rgba(20,28,40,.3)); }
 .times { position: absolute; right: 3%; top: 6%; min-width: 58px; height: 58px; padding: 0 6px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 6px 14px rgba(6,18,42,.45); display: flex; align-items: center; justify-content: center; font: 25px Shrikhand, serif; color: #1D4F91; }
-.bill { position: relative; width: min(404px, 100%); flex: none; margin-top: -14px; padding: 18px 20px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(6,18,42,.35), 0 20px 34px -10px rgba(6,18,42,.6); display: flex; flex-direction: column; gap: 10px; }
+/* with food on it the plate makes room, so that the button under the cart is never out of sight */
+aside:has(.lines) .plate { width: min(452px, 92%, max(180px, 100vh - 460px)); }
+.bill { position: relative; box-sizing: border-box; width: min(404px, 100%); flex: 0 1 auto; min-height: 0; margin-top: -14px; padding: 18px 20px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(6,18,42,.35), 0 20px 34px -10px rgba(6,18,42,.6); display: flex; flex-direction: column; gap: 10px; }
 .title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.lines { display: flex; flex-direction: column; gap: 10px; max-height: 24vh; overflow: auto; }
+.lines { flex: 0 1 auto; min-height: 98px; display: flex; flex-direction: column; gap: 10px; overflow: auto; }
+.lines:not(:has(.line + .line)) { min-height: 49px; }
+.lines > .line { flex: none; }
 .line { display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid #DCE1E7; line-height: 1.3; }
 .line > :first-child { flex: 1 1 auto; min-width: 0; font-weight: 500; }
 .count { flex: none; display: flex; align-items: center; border: 1.5px solid #B9C4D1; border-radius: 8px; color: #1D4F91; font-weight: 700; }
@@ -92,21 +96,44 @@ aside { display: flex; flex-direction: column; align-items: center; justify-cont
 .rating { padding: 0 6px; border-radius: 4px; background: #0F7A38; color: #FFFFFF; font-size: 13px; font-weight: 600; line-height: 20px; }
 .buy { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; margin-top: 6px; }
 .buy strong { font-size: 19px; }
+.from { align-self: flex-start; overflow: hidden; max-width: 100%; text-align: left; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 500; }
+button.from { padding: 3px 0; color: #565D66; text-decoration-color: #B9C4D1; }
+button.from:hover { color: #1D4F91; }
+.more { align-self: flex-start; }
+/* a menu: smaller plates, four in a row, and no restaurant name because it is in the title */
+.menu .from { display: none; }
+.menu .dishes { gap: 14px 18px; }
+.menu .dishes li { flex: 0 1 134px; }
+.menu .dishes .plate { width: 112px; margin-bottom: 6px; }
+.menu .dish-name { min-height: 40px; font-size: 15px; }
+.menu .buy { gap: 6px; margin-top: 0; }
+.menu .buy strong { font-size: 17px; }
+.menu .buy .link { font-size: 14px; line-height: 1.2; }
+.menu .buy .MuiButton-root { min-width: 0; min-height: 40px; padding: 2px 14px; }
+.plan { max-width: 500px; padding: 16px 18px; border: 1.5px solid #C9D3DF; border-radius: 12px; display: flex; flex-direction: column; gap: 10px; }
+.plan .line > .plate { flex: none; width: 58px; margin: -4px 0; }
+.plan .line > :nth-child(2):not(:last-child) { flex: 1 1 auto; min-width: 0; font-weight: 500; }
 .box { flex: none; display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 7px 7px 7px 20px; border: 1.5px solid #9FB0C4; border-radius: 12px; }
 .box:focus-within { outline: 3px solid #7FB0E8; outline-offset: 1px; }
 .box input { flex: 1 1 auto; min-width: 0; min-height: 46px; padding: 0; border: 0; outline: none; background: none; font-size: 17px; }
 .box button { flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border: 0; border-radius: 8px; background: #1D4F91; color: #FFFFFF; }
 .box button:disabled { background: #9FB0C4; }
+.box .mic { background: none; color: #1D4F91; }
+.box .mic[aria-pressed=true] { background: #EDF3FB; box-shadow: inset 0 0 0 2px #1D4F91; }
 
 /* sign-in and profile */
-.login main { margin: auto 0; padding: 24px 0; }
-.narrow { max-width: 500px; }
+.login main { margin: auto 0; }
+.login h1 { font-size: clamp(32px, min(4.6vw, 8.6vh), 60px); }
+.login .lead { font-size: 18px; }
+.narrow { max-width: 540px; gap: clamp(9px, 2vh, 16px); }
+.who { display: grid; grid-template-columns: 2fr 3fr; gap: 12px; }
+.enter { gap: 6px 18px; }
 .wide { max-width: 660px; padding-top: 30px; gap: 30px; }
 .wide h1 { font-size: clamp(34px, 3.6vw, 46px); margin-bottom: 8px; }
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .field label { font-weight: 600; }
 .field select { min-height: 50px; padding: 0 14px; border: 1.5px solid #9FB0C4; border-radius: 8px; background: #FFFFFF; font-size: 17px; }
-.guest { display: flex; align-items: center; gap: 16px; padding-top: 18px; border-top: 1px solid #DCE1E7; }
+.guest { display: flex; align-items: center; gap: 16px; padding-top: clamp(10px, 2.2vh, 18px); border-top: 1px solid #DCE1E7; }
 .guest .MuiButton-root { flex: none; }
 .choice { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border: 1.5px solid #C9D3DF; border-radius: 8px; line-height: 1.35; cursor: pointer; }
 .choice:has(:checked) { border-color: #1D4F91; background: #EDF3FB; }
@@ -129,28 +156,51 @@ aside { display: flex; flex-direction: column; align-items: center; justify-cont
   @keyframes turn { to { transform: rotate(1turn); } }
 }
 
-/* a phone: the plate peeks out of a strip of cloth and opens over the chat */
+/* a phone: the plate peeks out of a strip of cloth under the header, on every page */
 @media (max-width: 860px) {
   .shell { grid-template-columns: minmax(0, 1fr); }
   .shell.chat { grid-template-rows: minmax(0, 1fr) auto; }
   .left { padding: 12px 18px 14px; }
   .brand { font-size: 28px; }
   .left nav { gap: 16px; }
+  .chat nav button + a[aria-current] { display: none; } /* "New chat" takes its place */
   .two, .address { grid-template-columns: 1fr; }
-  .idea { min-height: 84px; }
+  .idea { min-height: 62px; padding: 8px 104px 8px 16px; }
+  .idea .plate { right: -18px; width: 104px; margin-top: -52px; }
+  .two { gap: 9px; }
   .talk { margin: 0 -18px; padding: 0 18px; }
-  .chat aside { display: none; }
+  aside { display: none; }
   .chat aside.open { display: flex; position: fixed; inset: 0; z-index: 2; }
-  .login aside, .profile aside { position: static; height: auto; padding: 28px 14px; }
   .plate { width: min(350px, 92%); }
+  aside:has(.lines) .plate { width: min(350px, 92%, max(150px, 100dvh - 520px)); }
   .back { display: block; align-self: flex-start; margin-bottom: 10px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #FFFFFF; color: #1D4F91; font-weight: 700; }
-  .bar { position: relative; display: flex; align-items: center; height: 92px; padding: 0 14px 0 144px; border: 0; overflow: hidden; }
-  .bar .plate { position: absolute; left: 14px; bottom: -22px; width: 116px; }
-  .bar .bill { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; margin: 0; padding: 0 16px; }
+  .left { padding-top: 6px; }
+  .left > header { flex-wrap: nowrap; padding-bottom: 6px; }
+  .band { --band: 116px; flex: none; position: relative; display: flex; align-items: center; height: var(--band); margin: 0 -18px; padding: 0 14px 0 calc(var(--band) * 1.42 + 26px); overflow: hidden; }
+  .band .plate { position: absolute; left: 14px; top: 9px; width: calc(var(--band) * 1.42); }
+  .band .times { min-width: 34px; height: 34px; font-size: 15px; }
+  .band .bill { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; margin: 0; padding: 0 16px; border: 0; text-align: left; font-size: 17px; }
+  .band:not(:has(.bill)) { --band: clamp(100px, 100dvh - 510px, 240px); }
+  .band:not(:has(.bill)) .plate { left: 50%; width: calc(var(--band) * 1.36); translate: -50% 0; }
+  .profile .band { position: sticky; top: 0; z-index: 1; --band: 150px; }
+  .login { min-height: 100dvh; }
+  .login main { margin: 0; padding-top: 14px; }
+  .login .band { flex: 1 1 0; height: auto; min-height: 60px; max-height: 270px; }
+  .login h1 { font-size: 31px; }
+  .login .lead { font-size: 16px; }
+  .narrow { gap: 9px; }
+  .who { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .login .field { gap: 2px; }
+  .login .MuiOutlinedInput-input { padding: 9px 14px; }
+  .enter .MuiButton-root { width: 100%; min-height: 48px; }
+  .enter p { margin: -4px auto; }
+  .hello { padding: 14px 0; gap: 10px; }
+  .chat .lead { font-size: 16px; }
   .answer { display: block; }
   .genie { display: none; }
   .dishes { flex-wrap: nowrap; overflow-x: auto; margin: 0 -18px; padding: 2px 18px 12px; }
   .dishes li { flex: 0 0 158px; }
   .dishes .plate { width: 150px; }
+  .menu .dishes li { flex: 0 0 134px; }
   .count button { width: 44px; height: 44px; }
 }

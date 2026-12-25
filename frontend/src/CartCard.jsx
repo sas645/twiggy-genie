@@ -45,9 +45,11 @@ function OrderCard({ order, onCancel }) {
       </div>
       <Track status={order.status} />
       <div role="status"><strong>{title}</strong><br /><span className="grey">{next}</span></div>
-      {order.items.map((line) => (
-        <div className="line" key={line.dish_id}><span>{line.quantity} × {line.name}</span><strong>{rupees(line.line_total)}</strong></div>
-      ))}
+      <div className="lines">
+        {order.items.map((line) => (
+          <div className="line" key={line.dish_id}><span>{line.quantity} × {line.name}</span><strong>{rupees(line.line_total)}</strong></div>
+        ))}
+      </div>
       {order.items.length > 1 && <div className="line"><strong>Total</strong><strong>{rupees(order.total)}</strong></div>}
       <p className="fact"><Icon name="pin" />{order.delivery_address}</p>
       {['PLACED', 'ACCEPTED'].includes(order.status) && (

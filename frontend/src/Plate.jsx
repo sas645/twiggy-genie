@@ -24,6 +24,9 @@ function Dots({ path, width = 2.3 }) {
   )
 }
 
+// For each dish: how far from the middle of the plate, in percent. Two lie side by side, three in a triangle, inside the rim.
+const PLACES = { 1: [[0, 0]], 2: [[-14, 7], [14, -7]], 3: [[0, -16], [-16, 11], [16, 11]] }
+
 /** Which pictures lie on the plate and where. One dish several times is a stack of up to three. */
 function foodOn(items) {
   const pictures =
@@ -31,17 +34,18 @@ function foodOn(items) {
       ? Array(Math.min(items[0].quantity, 3)).fill(pictureOf(items[0].name))
       : items.slice(0, 3).map((item) => pictureOf(item.name))
   const shown = pictures.filter(Boolean)
-  const spread = items.length === 1 ? [3, -13] : [27, -19]
-  const size = shown.length === 1 ? 1.2 : items.length === 1 ? 1.08 : 0.74
+  const isStack = items.length === 1
+  const size = isStack ? (shown.length === 1 ? 1.2 : 1.08) : { 1: 1.2, 2: 0.62, 3: 0.54 }[shown.length]
   return shown.map((picture, i) => {
     const width = Math.min(picture.width * size, 90)
     const step = i - (shown.length - 1) / 2
+    const [x, y] = isStack ? [step * 3, step * -13] : PLACES[shown.length][i]
     return {
       src: picture.src,
       style: {
         width: width + '%',
-        left: (100 - width) / 2 + step * spread[0] + '%',
-        top: (100 - width) / 2 + step * spread[1] + '%',
+        left: (100 - width) / 2 + x + '%',
+        top: (100 - width) / 2 + y + '%',
         rotate: step * 5 + 'deg',
         animationDelay: i * 0.11 + 's',
       },
