@@ -65,7 +65,7 @@ A graders' agent sees only these words, so they say what the tool does, when to 
 | Tool | Description |
 |---|---|
 | `search_restaurants` | Find dishes the signed-in user can order now: open restaurants in their city, and only dishes that fit their diet and allergens (`hidden_by_profile` counts what was left out and why). Returns the best-rated restaurants with up to 5 matching dishes each. Set only the filters the user asked for. If nothing matches, `closest` names each limit that is in the way and the value that would find something: tell the user, don't change it yourself. |
-| `plan_meal` | Plan one dish per person for a group, from one restaurant and within one total. The user's own diet and allergens count for every dish. This changes nothing: show the plan, and after the user agrees call `add_to_cart` for each dish. |
+| `plan_meal` | Plan one dish per person for a group, from one restaurant and within one total. Use it for requests like "dinner for 4 under 1200, one is Jain", but not when they name the dish: "biryani for two" is a search and quantity 2. The user's own diet and allergens count for every dish. This changes nothing: show the plan, and after the user agrees call `add_to_cart` for each dish. |
 | `get_menu` | All 25 dishes of one restaurant, each with `allowed_for_you`. Never offer a dish where it is false: `blocked_reasons` says why. |
 | `add_to_cart` | Add a dish to the cart. A dish already in the cart gets this quantity added. The server refuses the user's allergens, dishes outside their diet, closed restaurants, other cities and a second restaurant. If it refuses, say why and offer something else; never look for a way around it. |
 | `view_cart` | The cart now: dishes, quantities, total, minutes to the door and warnings. |

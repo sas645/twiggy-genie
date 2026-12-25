@@ -73,7 +73,8 @@ class CatalogTools {
 
     @McpTool(name = "plan_meal", generateOutputSchema = true,
             description = "Plan one dish per person for a group, from one restaurant and within one total. Use it for requests "
-                    + "like \"dinner for 4 under 1200, one is Jain\", not for a number of one dish. The user's own diet and "
+                    + "like \"dinner for 4 under 1200, one is Jain\", but not when they name the dish: \"biryani for two\" is a "
+                    + "search and quantity 2. The user's own diet and "
                     + "allergens count for every dish. This changes nothing: show the plan, and after the user agrees call "
                     + "add_to_cart for each dish.",
             annotations = @McpTool.McpAnnotations(title = "Plan a meal for a group", readOnlyHint = true, destructiveHint = false,

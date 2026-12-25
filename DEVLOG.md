@@ -110,7 +110,7 @@ here as you go.
 - **Still open:** a second eval run after the deploy, a full order on the live page, a real MCP client app.
 - **AI helped with:** Claude ran the checks, found the causes in the recorded chats and changed the prompt.
 
-### 2026-12-26 02:00 · T10 and T11 The chat when things don't go straight
+### 2026-12-26 01:45 · T10 and T11 The chat when things don't go straight
 - **Changed:** I tried the live page and asked for this. Pages: no needless scrolling, the plate is always visible on a phone, the
   chat stays when you open another page. Chat: undo, go back, "my usual", more dishes of the same kitchen, a choice when a dish
   is from a second restaurant, the nearest match when nothing fits, a meal for a group (`plan_meal`), speaking instead of typing.
