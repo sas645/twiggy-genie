@@ -53,7 +53,26 @@ public class CatalogService {
                 found.dishes().size(),
                 best.size() > limit,
                 found.hiddenByProfile(),
-                new SearchResult.ProfileFilters(profile.city(), profile.diet(), List.copyOf(profile.allergens())));
+                new SearchResult.ProfileFilters(profile.city(), profile.diet(), List.copyOf(profile.allergens())),
+                found.dishes().isEmpty() ? closest(filters, profile) : List.of());
+    }
+
+    /** Leaves out one limit at a time and looks how far it would have to move. "Nothing" alone would be a dead end. */
+    private List<SearchResult.Closest> closest(SearchFilters filters, Profile profile) {
+        List<SearchResult.Closest> closest = new ArrayList<>();
+        if (filters.maxEtaMinutes() != null) {
+            findMatches(filters.withoutTime(), profile).dishes().stream().mapToInt(Match::etaMinutes).min()
+                    .ifPresent(minutes -> closest.add(new SearchResult.Closest("max_eta_minutes", minutes)));
+        }
+        if (filters.maxPrice() != null) {
+            findMatches(filters.withoutPrice(), profile).dishes().stream().mapToInt(match -> match.dish().price()).min()
+                    .ifPresent(price -> closest.add(new SearchResult.Closest("max_price", price)));
+        }
+        if (filters.spiceMin() != null) {
+            findMatches(filters.withoutSpiceMin(), profile).dishes().stream().mapToInt(match -> match.dish().spiceLevel()).max()
+                    .ifPresent(spice -> closest.add(new SearchResult.Closest("spice_min", spice)));
+        }
+        return closest;
     }
 
     /** Every dish that fits the filters and the person. What only the profile rules out is counted by its first reason. */

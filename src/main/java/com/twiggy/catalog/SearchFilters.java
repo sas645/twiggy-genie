@@ -5,6 +5,21 @@ public record SearchFilters(String query, String restaurantName, String cuisine,
                             Double minRating, Integer maxEtaMinutes, Integer spiceMin, Integer spiceMax,
                             Boolean includeClosed, Integer limit) {
 
+    SearchFilters withoutPrice() {
+        return new SearchFilters(query, restaurantName, cuisine, vegOnly, null, minRating, maxEtaMinutes, spiceMin, spiceMax,
+                includeClosed, limit);
+    }
+
+    SearchFilters withoutTime() {
+        return new SearchFilters(query, restaurantName, cuisine, vegOnly, maxPrice, minRating, null, spiceMin, spiceMax,
+                includeClosed, limit);
+    }
+
+    SearchFilters withoutSpiceMin() {
+        return new SearchFilters(query, restaurantName, cuisine, vegOnly, maxPrice, minRating, maxEtaMinutes, null, spiceMax,
+                includeClosed, limit);
+    }
+
     /** The limits that a single dish must keep. The words are checked in CatalogService. */
     boolean allow(Dish dish, int etaMinutes) {
         return (!Boolean.TRUE.equals(vegOnly) || dish.vegType() == VegType.veg)
