@@ -96,5 +96,7 @@ here as you go.
 - **Broke:** nothing. All 3,000 golden cases were right the first time.
 - **Checked:** all 700 tests and all 13 smoke checks pass in the real project. The Docker file's steps for the jar and the class
   cache work outside Docker. With Render's memory settings, 120 chats three at a time used 405 MB at most.
-- **Still open:** the real Gemini, Neon, the deploy and the eval numbers.
+- **Checked on Neon (00:42):** the app created its tables and loaded the restaurants on the real database, and all 13 smoke
+  checks pass there. This ran on my computer, not on Render.
+- **Still open:** the real Gemini, the deploy and the eval numbers.
 - **AI helped with:** Claude wrote it. I had planned to write this class myself, but asked Claude for it to save time.
