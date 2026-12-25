@@ -100,3 +100,12 @@ here as you go.
   checks pass there. This ran on my computer, not on Render.
 - **Still open:** the real Gemini, the deploy and the eval numbers.
 - **AI helped with:** Claude wrote it. I had planned to write this class myself, but asked Claude for it to save time.
+
+### 2026-12-26 01:20 · T13 First run on the live link
+- **Changed:** the app is live with Neon and the real Gemini. After the first eval run, Genie's prompt got three clearer rules:
+  choose when the user leaves it to you, search only for dish names, answer in the language of the message.
+- **Broke:** 10 of 25 eval requests. Genie kept asking instead of choosing. "Something spicy under ₹300" found 0 dishes, because
+  it looked for dishes with "spicy" in the name, and an English question got a Hinglish answer.
+- **Checked:** all 13 smoke checks on the live link, 25 eval requests (0 broken rules), and the first page and the chat as a guest.
+- **Still open:** a second eval run after the deploy, a full order on the live page, a real MCP client app.
+- **AI helped with:** Claude ran the checks, found the causes in the recorded chats and changed the prompt.

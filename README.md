@@ -2,11 +2,11 @@
 
 Order food from any AI assistant over MCP, safely. Built for India AI Open, Round 2 (AI Engineer · Build).
 
-**Status, 26 Dec (day 5 of 5):** all parts are written and tested on my computer: the Commerce API, the ten MCP tools, Genie
-and the web pages. The live link still runs the skeleton of 22 Dec until the next deploy, and Genie hasn't talked to the real
-Gemini yet. [Feature status](#feature-status) shows what works on the link.
+**Status, 26 Dec (day 5 of 5):** the Commerce API, the ten MCP tools, Genie and the web pages are live. All 13 safety checks
+pass on the live link. The first eval run there passed 15 of 25 requests and broke no food or price rule; I'm improving Genie
+now. [Feature status](#feature-status) shows what works.
 
-**Live app:** https://twiggy-genie-2jst.onrender.com (the MCP endpoint will be at `/mcp`)
+**Live app:** https://twiggy-genie-2jst.onrender.com (the MCP endpoint is at `/mcp`)
 
 ## What it is
 
@@ -76,17 +76,21 @@ Contract: `docs/MCP_TOOLS.md`.
 
 ## Eval results
 
-No run against the real AI yet, so there are no numbers here. The script itself is tried out: against a stand-in that gives
-fixed answers it runs all 40 intents, and it notices runs that I broke on purpose.
-<!-- paste the table from evals/results/<latest>.md -->
+Run 1, 26 Dec 2026, 01:15, on the live link (commit 6d1ceb5). The checks are code; no AI judges the answers.
 
-| Metric | Value |
+| Metric | Result |
 |---|---|
-| Task success (of N intents, at least 25) | |
-| Constraint violations | |
-| Avg tool calls per task | |
-| Latency p50 / p95 per turn | |
-| Cost | |
+| Task success | 15 of 25 (60%) |
+| Constraint violations | 0 |
+| Tool calls per task | 2.6 |
+| Time per AI turn | half within 6.0 s, 95% within 12.2 s |
+| Time per task, without the script's pauses | half within 10.7 s, 95% within 25.8 s |
+| Tokens | 267,571 in, 2,974 out |
+| Cost at list price | $0.0861, that is $0.00344 per task. Free tier bill: ₹0 |
+| Models that answered | gemini-3.5-flash-lite (37 turns), gemini-3.1-flash-lite (4 turns) |
+
+What failed: when the person said "anything that fits my profile is fine", Genie asked again instead of choosing (9 times), and
+once it asked two questions at the same time. The prompt is changed since; the next run will show whether that helped.
 
 Reproduce: `python evals/run_evals.py --base-url https://twiggy-genie-2jst.onrender.com`. History: `EVAL_LOG.md`.
 The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.py --base-url https://twiggy-genie-2jst.onrender.com`.
@@ -97,16 +101,16 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
 
 | Item | Status | Notes |
 |---|---|---|
-| M1 Auth and profile | ❌ | API and pages written and tested, not deployed yet |
-| M2 Commerce API (filters, ETA, lifecycle, closed rules) | ❌ | written and tested, not deployed yet |
-| M3 MCP server (8 tools, per-user auth, confirmation id) | ❌ | all 10 tools written and tested, not deployed yet |
-| M4 Genie (multi-turn, one clarifying question, yes before ordering) | ❌ | written and tested with a stand-in for Gemini; not deployed yet |
-| M5 Guardrails in code (allergen, diet, ₹2,000, injections) | ❌ | written under the tools and in Genie, not deployed yet |
-| M6 Evals (at least 25 intents) | ❌ | the script is ready, no real run yet |
-| G1 Streaming + tool-call trace | ❌ | written: each step shows the tool's name, a click shows what was sent; not deployed yet |
+| M1 Auth and profile | 🟡 | guest login and the API work live; sign-up not tried on the live page yet |
+| M2 Commerce API (filters, ETA, lifecycle, closed rules) | ✅ | checked live by the smoke script |
+| M3 MCP server (8 tools, per-user auth, confirmation id) | ✅ | 10 tools; checked live by the smoke script |
+| M4 Genie (multi-turn, one clarifying question, yes before ordering) | 🟡 | works live, but often asks again instead of choosing (eval run 1) |
+| M5 Guardrails in code (allergen, diet, ₹2,000, injections) | ✅ | checked live; no rule broken in 25 eval requests |
+| M6 Evals (at least 25 intents) | ✅ | 25 requests on the live link, results above |
+| G1 Streaming + tool-call trace | ✅ | each step shows the tool's name, a click shows what was sent |
 | G2 Preference memory | ❌ | not built |
-| G3 Live tracking in chat | ❌ | written: the card beside the chat follows the order; not deployed yet |
-| Bonus: Hinglish / voice / time of day / group orders | ❌ | Genie's prompt covers Hinglish and the time of day, not tried with the real AI yet; no voice, no group orders |
+| G3 Live tracking in chat | ❌ | written: the card beside the chat follows the order; not tried on the live link yet |
+| Bonus: Hinglish / voice / time of day / group orders | 🟡 | Genie answers in Hinglish, in run 1 too often; it knows the time of day; no voice, no group orders |
 
 ## AI usage log
 
