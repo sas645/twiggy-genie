@@ -131,6 +131,11 @@ them. Genie says that she did this herself. If the AI stopped after it had chang
 it stopped. There is one cart for all chats, so a cart change in one chat clears "undo" in the others, and a yes in an old chat only
 counts if its order card is still valid for the cart of today. Otherwise Genie shows a new card.
 
+**Coming back:** `Welcome.jsx` asks for the user's own orders and chats. The last order that wasn't cancelled comes with "Order again"
+(or "Where is my food?" while it is on its way), and a chat that started after it with "Go on with it". Someone new gets the
+introduction. "Order again" sends `reorder` with that `order_id`: code reads the order, fills the cart with today's prices and rules, and
+asks for a yes.
+
 **What Genie remembers across chats:** the latest order and the three dishes ordered most often go into the prompt.
 
 ## Limits typed in the message (code, not the model)

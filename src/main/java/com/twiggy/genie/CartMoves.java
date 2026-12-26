@@ -121,20 +121,20 @@ class CartMoves {
         }
     }
 
-    /** The last order once more. Prices, rules and opening are checked today, not as they were. */
-    void orderAgain(Turn turn) {
-        Answer last = turn.tools().call("track_order", Map.of());
+    /** An old order once more, without an id the last one. Prices, rules and opening are checked today, not as they were. */
+    void orderAgain(Turn turn, @Nullable String orderId) {
+        Answer last = turn.tools().call("track_order", orderId == null ? Map.of() : Map.of("order_id", orderId));
         if (last.refused()) {
-            turn.say("You haven't ordered here yet, so I don't know your usual. What would you like today?");
+            turn.say(orderId != null ? last.message() : "You haven't ordered here yet, so I don't know your usual. What would you like today?");
             return;
         }
         Map<String, Integer> dishes = new LinkedHashMap<>();
         last.json().path("items").forEach(line -> dishes.put(line.path("dish_id").asString(), line.path("quantity").asInt()));
         Answer refused = setTo(turn, dishes);
         if (refused != null) {
-            turn.say("I can't repeat your last order: " + refused.message());
+            turn.say("I can't repeat that order: " + refused.message());
         } else {
-            turn.say("Same as last time, from " + last.json().path("restaurant_name").asString() + ".");
+            turn.say((orderId == null ? "Same as last time" : "The same again") + ", from " + last.json().path("restaurant_name").asString() + ".");
             question.preview(turn);
         }
     }

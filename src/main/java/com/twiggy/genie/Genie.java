@@ -157,7 +157,7 @@ class Genie {
             }
             case UNDO -> cartMoves.undo(turn);
             case EMPTY -> cartMoves.empty(turn);
-            case REORDER -> cartMoves.orderAgain(turn);
+            case REORDER -> cartMoves.orderAgain(turn, null);
             case TRACK -> afterOrder.track(turn);
             case CANCEL_ORDER -> afterOrder.cancel(turn);
             case NONE -> throw new IllegalArgumentException("Not a command");
@@ -179,7 +179,7 @@ class Genie {
             case start_fresh -> cartMoves.startFresh(turn, action.dishId(), quantity);
             case put_on_plate -> cartMoves.putOnPlate(turn, action.items().stream().collect(
                     Collectors.toMap(ChatRequest.Item::dishId, ChatRequest.Item::quantity, Integer::sum, LinkedHashMap::new)));
-            case reorder -> cartMoves.orderAgain(turn);
+            case reorder -> cartMoves.orderAgain(turn, action.orderId());
             case empty -> cartMoves.empty(turn);
             case undo -> cartMoves.undo(turn);
             case track -> afterOrder.track(turn);
@@ -299,7 +299,8 @@ class Genie {
         turn.events().send("plan", plan);
         List<ChatRequest.Item> items = plan.path("dishes").valueStream()
                 .map(dish -> new ChatRequest.Item(dish.path("dish_id").asString(), dish.path("quantity").asInt())).toList();
-        turn.offer("Put it on my plate", new ChatRequest.Action(ChatRequest.ActionType.put_on_plate, null, null, null, null, items, null));
+        turn.offer("Put it on my plate", new ChatRequest.Action(ChatRequest.ActionType.put_on_plate, null, null, null, null, items, null,
+                null));
     }
 
     private String systemPrompt(Turn turn) {

@@ -27,22 +27,22 @@ record ChatRequest(@Nullable Long conversationId, @Nullable String message, @Nul
     @JsonInclude(JsonInclude.Include.NON_NULL)
     record Action(@Nullable ActionType type, @Nullable String dishId, @Nullable Integer quantity,
                   @Nullable String confirmationId, @Nullable String restaurantId, @Nullable List<Item> items,
-                  @Nullable Map<String, Object> filters) {
+                  @Nullable Map<String, Object> filters, @Nullable String orderId) {
 
-        static Action of(ActionType type) { return new Action(type, null, null, null, null, null, null); }
+        static Action of(ActionType type) { return new Action(type, null, null, null, null, null, null, null); }
 
         static Action dish(ActionType type, String dishId, @Nullable Integer quantity) {
-            return new Action(type, dishId, quantity, null, null, null, null);
+            return new Action(type, dishId, quantity, null, null, null, null, null);
         }
 
         static Action confirm(String confirmationId) {
-            return new Action(ActionType.confirm, null, null, confirmationId, null, null, null);
+            return new Action(ActionType.confirm, null, null, confirmationId, null, null, null, null);
         }
 
-        static Action menu(String restaurantId) { return new Action(ActionType.menu, null, null, null, restaurantId, null, null); }
+        static Action menu(String restaurantId) { return new Action(ActionType.menu, null, null, null, restaurantId, null, null, null); }
 
         static Action search(Map<String, Object> filters) {
-            return new Action(ActionType.search, null, null, null, null, null, filters);
+            return new Action(ActionType.search, null, null, null, null, null, filters, null);
         }
     }
 }

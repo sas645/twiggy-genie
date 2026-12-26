@@ -83,6 +83,24 @@ class BackAndForthTest extends PlayedChat {
     }
 
     @Test
+    void anyOldOrderCanComeAgainButOnlyOnesOwn() throws Exception {
+        press("add", Map.of("dish_id", DOSA, "quantity", 2));
+        String older = say("yes").first("order").get("order_id").asString();
+        press("add", Map.of("dish_id", UPMA));
+        assertThat(say("yes").first("order").get("placed_at").asString()).startsWith("2026-");
+
+        Answer again = press("reorder", Map.of("order_id", older));
+        assertThat(cartOf(again)).isEqualTo("D0001x2");
+        assertThat(again.text()).startsWith("The same again, from Chaat Hub 1.").endsWith("Shall I place the order?");
+
+        chat = null;
+        asha = TestUsers.bearer(mvc, "veg", "Bengaluru");
+        Answer stranger = press("reorder", Map.of("order_id", older));
+        assertThat(stranger.text()).isEqualTo("There is no order " + older + ".");
+        assertThat(stranger.names()).doesNotContain("cart", "preview");
+    }
+
+    @Test
     void theUsualIsTheLastOrderCheckedAgain() throws Exception {
         press("add", Map.of("dish_id", DOSA, "quantity", 2));
         say("yes");

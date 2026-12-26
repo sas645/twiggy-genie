@@ -11,6 +11,7 @@ import java.security.SecureRandom;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
@@ -147,7 +148,8 @@ public class OrderService {
     private OrderView view(PlacedOrder order) {
         String restaurantName = catalog.restaurant(order.restaurantId()).orElseThrow().name();
         return new OrderView(PlacedOrder.publicId(order.id()), simulator.statusOf(order), order.restaurantId(), restaurantName,
-                order.lines(), order.total(), order.etaMinutes(), simulator.minutesLeft(order), order.deliveryAddress());
+                order.lines(), order.total(), order.etaMinutes(), simulator.minutesLeft(order), order.deliveryAddress(),
+                order.placedAt().truncatedTo(ChronoUnit.SECONDS).toString());
     }
 
     /** Assistants sometimes send an empty text for an argument that they mean to leave out. */
