@@ -174,6 +174,21 @@ input::-ms-reveal { display: none; }
 .tabs button { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; color: #565D66; }
 .tabs [aria-pressed=true] { color: #1D4F91; box-shadow: inset 0 -3px 0 #1D4F91; }
 
+/* ordering together */
+.friends { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 6px; border-top: 1px solid #DCE1E7; font-size: 15px; }
+.friends .link { padding: 4px 0; }
+.share { display: flex; align-items: center; gap: 16px; }
+.share .MuiButton-root { min-height: 40px; }
+.friends p { max-height: 66px; overflow: auto; overflow-wrap: anywhere; }
+.friends p span { display: block; }
+/* the button to order stays in sight: the plate makes room for the friends */
+aside:has(.share) .plate { width: min(452px, 92%, max(110px, 100vh - 560px)); }
+.group main { padding: 24px 0; gap: 20px; }
+.group h1 { margin-bottom: 6px; }
+.group .off .plate, .group .off .dish-name { opacity: .5; }
+.group .buy .count { font-size: 15px; }
+.group .buy .count button { width: 30px; height: 38px; }
+
 @media (prefers-reduced-motion: no-preference) {
   .land { animation: land .46s cubic-bezier(.25, .9, .35, 1.12) both; }
   @keyframes land { 0% { transform: translateY(-70px) scale(1.22) rotate(-5deg); } 62% { transform: translateY(0) scale(.985); } 100% { transform: none; } }
@@ -198,6 +213,7 @@ input::-ms-reveal { display: none; }
   .chat aside.open { display: flex; position: fixed; inset: 0; z-index: 2; }
   .plate { width: min(350px, 92%); }
   aside:has(.lines) .plate { width: min(350px, 92%, max(150px, 100dvh - 520px)); }
+  aside:has(.share) .plate { width: min(350px, 92%, max(110px, 100dvh - 640px)); }
   .back { display: block; align-self: flex-start; margin-bottom: 10px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #FFFFFF; color: #1D4F91; font-weight: 700; }
   .left { padding-top: 6px; }
   .left > header { flex-wrap: nowrap; padding-bottom: 6px; }
@@ -228,6 +244,9 @@ input::-ms-reveal { display: none; }
   .dishes .plate { width: 150px; }
   .menu .dishes li { flex: 0 0 134px; }
   .count button { width: 44px; height: 44px; }
+  .group .band { position: sticky; top: 0; z-index: 1; }
+  .group .dishes { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; overflow: visible; }
+  .group .buy .count button { width: 34px; height: 42px; }
 }
 
 /* a small phone: the four ideas still fit without scrolling */

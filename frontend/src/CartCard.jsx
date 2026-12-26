@@ -1,5 +1,6 @@
 import Button from '@mui/material/Button'
 import { rupees } from './dishes.js'
+import Friends from './Friends.jsx'
 import { Icon } from './Icons.jsx'
 
 const STATUSES = ['PLACED', 'ACCEPTED', 'PREPARING', 'OUT_FOR_DELIVERY', 'DELIVERED']
@@ -63,7 +64,7 @@ function OrderCard({ order, onCancel }) {
 }
 
 /** The white card over the plate's lower edge: the cart, then the question, then the order. */
-export default function CartCard({ cart, card, order, address, busy, onQuantity, onReview, onPlace, onBack, onCancel }) {
+export default function CartCard({ cart, card, order, address, busy, onQuantity, onReview, onPlace, onBack, onCancel, onFriend }) {
   if (!cart?.items.length) {
     return (
       <section className="bill" aria-label="Your order">
@@ -95,6 +96,7 @@ export default function CartCard({ cart, card, order, address, busy, onQuantity,
       {cart.warnings.includes('UNVERIFIED_ALLERGENS') && (
         <p className="fact warning"><Icon name="warn" />We have no data on one of your allergies. Ask the restaurant.</p>
       )}
+      <Friends onChange={onFriend} />
       {card?.isSecond ? (
         <div className="second">
           <p><strong>Above ₹2,000, so I’m asking again.</strong> Place it for {rupees(card.total)}?</p>

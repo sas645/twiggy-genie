@@ -7,7 +7,7 @@ import { Icon } from './Icons.jsx'
 import { Plate } from './Plate.jsx'
 import Shell from './Shell.jsx'
 
-export default function LoginPage({ onSignedIn }) {
+export default function LoginPage({ isInvited, onSignedIn }) {
   const [isNew, setIsNew] = useState(true)
   const [form, setForm] = useState({ name: '', email: '', password: '' })
   const [problem, setProblem] = useState('')
@@ -55,7 +55,8 @@ export default function LoginPage({ onSignedIn }) {
         <form className="stack narrow" onSubmit={submit}>
           <h1>{isNew ? 'Get your own plate' : 'Welcome back'}</h1>
           <p className="lead">
-            {isNew ? 'Tell Genie what you can’t eat. It never lands on your plate.' : 'Your plate is where you left it.'}
+            {isInvited ? 'A friend is sharing an order with you. The quickest way in: try it as a guest, below.'
+              : isNew ? 'Tell Genie what you can’t eat. It never lands on your plate.' : 'Your plate is where you left it.'}
           </p>
           <div className={isNew ? 'who' : undefined}>
             {isNew && <Field label="Name" autoComplete="given-name" required maxLength={60} {...field('name')} />}

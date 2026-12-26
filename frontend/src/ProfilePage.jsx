@@ -5,6 +5,7 @@ import Band from './Band.jsx'
 import ConnectApps from './ConnectApps.jsx'
 import Field from './Field.jsx'
 import { Plate, rulesOf } from './Plate.jsx'
+import { Link } from './router.jsx'
 import Shell from './Shell.jsx'
 
 const DIETS = [
@@ -20,7 +21,7 @@ const CITIES = ['Bengaluru', 'Chennai', 'Delhi', 'Hyderabad', 'Mumbai', 'Pune']
 /** The form keeps "something else" as text; the server gets one list of allergens. */
 const toForm = (profile) => ({ ...profile, other: profile.unverified_allergens.join(', '), budget: String(profile.budget) })
 
-export default function ProfilePage({ person, onChange, onSignOut }) {
+export default function ProfilePage({ person, back, onChange, onSignOut }) {
   const [form, setForm] = useState(() => toForm(person.profile))
   const [message, setMessage] = useState({})
 
@@ -115,6 +116,7 @@ export default function ProfilePage({ person, onChange, onSignOut }) {
           <div className="row">
             <Button type="submit" variant="contained" size="large">Save</Button>
             <span role="status">{message.good}</span>
+            {back && <Link to={back} className="link">Back to the group order</Link>}
             {message.bad && <span role="alert" className="problem">{message.bad}</span>}
           </div>
         </form>

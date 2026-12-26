@@ -42,7 +42,15 @@ export function useChat() {
   const [busy, setBusy] = useState(false)
   const chatId = useRef(savedChat().chatId)
 
-  const loadCart = () => ask('GET', '/api/cart').then(setCart).catch(() => {})
+  const shown = useRef('') // the dishes on the page, to notice when a friend adds one
+  shown.current = JSON.stringify(cart?.items)
+
+  async function loadCart() {
+    const now = await ask('GET', '/api/cart').catch(() => null)
+    if (!now) return
+    if (JSON.stringify(now.items) !== shown.current) setCard(null) // the question was about another cart
+    setCart(now)
+  }
 
   // what was on the plate before this page was opened
   useEffect(() => {

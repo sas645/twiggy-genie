@@ -50,6 +50,7 @@ export default function ChatPage({ person, genie, onSignOut }) {
       <button type="button" className="back" onClick={() => setCartOpen(false)}>Back to the chat</button>
       <Plate {...onPlate} />
       <CartCard cart={cart} card={card} order={order} address={profile.delivery_address} busy={busy} onCancel={genie.cancelOrder}
+        onFriend={() => busy || genie.loadCart()}
         onQuantity={(line, quantity) =>
           press(quantity ? `Make it ${quantity} ${line.name}` : `Take ${line.name} off`,
             { type: 'set_quantity', dish_id: line.dish_id, quantity })}

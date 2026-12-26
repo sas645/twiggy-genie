@@ -1,22 +1,30 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Button from '@mui/material/Button'
 import { ask } from './api.js'
 import ChatPage from './ChatPage.jsx'
+import GroupPage from './GroupPage.jsx'
 import HistoryPage from './HistoryPage.jsx'
 import LoginPage from './LoginPage.jsx'
 import ProfilePage from './ProfilePage.jsx'
 import { goTo, usePath } from './router.jsx'
 import { forgetChat, useChat } from './useChat.js'
 
+const GROUP = '/group/' // then comes the code of a shared link
+
 /** Keeps the chat while the person goes from page to page. */
 function SignedIn({ person, path, onChange, onSignOut }) {
   const genie = useChat()
-  if (path === '/profile') return <ProfilePage person={person} onChange={onChange} onSignOut={onSignOut} />
+  const lastGroup = useRef(null) // the way back for a friend who first sets their food rules
+  if (path.startsWith(GROUP)) {
+    lastGroup.current = path
+    return <GroupPage key={path} person={person} code={path.slice(GROUP.length)} onSignOut={onSignOut} />
+  }
+  if (path === '/profile') return <ProfilePage person={person} back={lastGroup.current} onChange={onChange} onSignOut={onSignOut} />
   if (path === '/history') return <HistoryPage person={person} genie={genie} onSignOut={onSignOut} />
   return <ChatPage person={person} genie={genie} onSignOut={onSignOut} />
 }
 
-/** Asks who is signed in, then shows one of the four pages. */
+/** Asks who is signed in, then shows one of the five pages. */
 export default function App() {
   const path = usePath()
   const [person, setPerson] = useState(undefined) // undefined: we don't know yet, null: nobody
@@ -39,7 +47,7 @@ export default function App() {
   function signedIn(newPerson, isFirstTime) {
     forgetChat()
     setPerson(newPerson)
-    goTo(isFirstTime ? '/profile' : '/')
+    if (!path.startsWith(GROUP)) goTo(isFirstTime ? '/profile' : '/')
   }
 
   async function signOut() {
@@ -58,6 +66,6 @@ export default function App() {
       </main>
     )
   }
-  if (!person) return <LoginPage onSignedIn={signedIn} />
+  if (!person) return <LoginPage isInvited={path.startsWith(GROUP)} onSignedIn={signedIn} />
   return <SignedIn person={person} path={path} onChange={setPerson} onSignOut={signOut} />
 }
