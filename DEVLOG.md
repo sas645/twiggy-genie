@@ -165,3 +165,14 @@ here as you go.
   computer also an order without a chat, as another AI app would place it.
 - **Still open:** orders from before this change have no link to their chat. The same on the live link.
 - **AI helped with:** Claude wrote it. How orders and chats belong together was my decision.
+
+### 2026-12-26 22:33 · T13 Group orders and Hinglish
+- **Changed:** "Order with friends" under the cart makes a link. Friends open it, as guests too, and put their dishes on the same plate;
+  everyone sees who wants what. Two new tables (V4). 12 Hinglish requests for the eval script.
+- **Why it is safe:** a friend's dish goes through the same `CartService.add`. It must fit the friend's rules and the host's. Only the host
+  orders, and a dish that comes after the preview needs a new yes.
+- **What broke:** "undo" in the host's chat would have thrown a friend's dish away, so a friend's change now clears the undo. The cart card
+  got too tall for small screens. The Hinglish run showed that "mungfali se allergy" wasn't read as a peanut allergy; fixed.
+- **Checked:** all 821 tests pass, and two people in a browser on my computer. Hinglish on the live link: 11 of 12.
+- **Still open:** group orders on the live link. One Hinglish request was answered in English.
+- **AI helped with:** Claude wrote the code, the tests and the Hinglish requests. I asked for both features.

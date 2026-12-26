@@ -43,12 +43,13 @@ Java packages under `src/main/java/com/twiggy/`:
 | `catalog` | the dataset in memory, search, menus, the food check | `CatalogService`, `DishSafety` |
 | `cart` | one cart per user, every check on each change | `CartService`, `OrderRules` |
 | `order` | preview, confirmation, placing, status | `OrderService`, `DeliverySimulator` |
+| `group` | a cart that friends fill through a link | `GroupService` |
 | `mcp` | the eleven tools; `ToolRunner` finds the user and logs the call | `CartTools`, `ToolRunner` |
 | `genie` | the chat | `Genie` (one turn), `GenieTools` (MCP client), `Gemini` (the models) |
 | `eval` | what really happened to a test user | `EvalReportController` |
 | `web` | who may call what, the React page | `SecurityConfig`, `TokenFilter` |
 
-The pages are in `frontend/src/`: `App.jsx` picks one of three (`LoginPage`, `ChatPage`, `ProfilePage`), `api.js` reads the
+The pages are in `frontend/src/`: `App.jsx` picks one of five (`LoginPage`, `ChatPage`, `HistoryPage`, `ProfilePage`, `GroupPage`), `api.js` reads the
 chat's event stream, `Plate.jsx` draws the plate and `punch.js` the dots on its rim.
 
 ## Guardrail layers
@@ -66,6 +67,7 @@ chat's event stream, `Plate.jsx` draws the plate and `punch.js` the dots on its 
 | Double order from a retry | a confirmation id works once (atomic `UPDATE … WHERE order_id IS NULL`); a second try gets `CONFIRMATION_USED` with the id of the order that exists. Every change to a cart or an order first locks the user's profile row, so two calls at the same moment run one after the other |
 | A "yes" that answered a different question | in Genie a typed yes counts only while the order question is the last thing Genie said |
 | Limits typed in the chat ("no peanuts", "under ₹300") | code reads them and checks them with the same `DishSafety`; they only ever make the rules stricter. They also hold for an order card that was shown before, and when the AI was busy |
+| A friend with the link of a group order | can only add dishes of that restaurant and take their own off again. Every dish is checked against the friend's rules and the host's; only the host can order, and a dish added after the preview makes that preview invalid (`CART_CHANGED`). The link is 128 random bits, ends with the order or after two hours, and shows no address, budget or food rules |
 | Another website using a signed-in browser | the login cookie is `HttpOnly` and `SameSite=Strict`; `/mcp` reads only the `Authorization` header |
 | A bug's message leaking a password or SQL | every tool runs through one wrapper: the caller gets `INTERNAL_ERROR`, the log gets the cause |
 
@@ -107,6 +109,8 @@ The same services as the MCP tools, so the same checks. Controllers only transla
 | `GET /api/restaurants/{id}/menu` | menu | `get_menu` |
 | `GET /api/cart`, `DELETE /api/cart` | view, empty it | `view_cart` |
 | `POST /api/cart/items`, `PATCH /api/cart/items/{dish_id}` | add, set the quantity | `add_to_cart`, `update_cart_item` |
+| `POST /api/group-orders`, `GET` and `DELETE /api/group-orders/mine` | share your cart with a link, see it, close it | none |
+| `GET /api/group-orders/{code}`, `PUT /api/group-orders/{code}/dishes/{dish_id}` | what a friend sees, and how many of a dish they want | none |
 | `POST /api/orders/preview` | preview with a confirmation id | `preview_order` |
 | `POST /api/orders` | place, with that confirmation id | `place_order` |
 | `GET /api/orders`, `GET /api/orders/{id}` | list, track | `track_order` |
@@ -149,6 +153,8 @@ conversations(id pk, user_id fk, pending_confirmation_id null, pending_stage nul
               said_diet varchar null, said_allergens varchar null, created_at)      -- limits typed in this chat
 chat_messages(id pk, conversation_id fk, role varchar, content text, model varchar null, tokens_in int null,
               tokens_out int null, created_at, order_id fk null)      -- daily chat cap, eval cost, the order this line placed
+group_orders(code varchar(40) pk, host_id fk, restaurant_id fk, created_at, closes_at)
+group_wishes(code fk, user_id fk, person varchar(60), dish_id fk, quantity int check(> 0), pk(code, user_id, dish_id))
 tool_calls(id pk, user_id fk, source check(mcp|genie), tool varchar, args text, result_code varchar,
            latency_ms int, created_at)        -- audit trail, eval checks, safety log
 ```
@@ -189,7 +195,8 @@ aren't written `timestamptz` (H2 doesn't know it), and we use `varchar(64)` and 
 | One opaque token type (random, stored as SHA-256) for web, eval users and assistants | One filter, revocable, nothing to sign or rotate | JWT for the web plus separate API tokens for MCP |
 | Genie streams the answer's text and sends one event per tool step | The brief asks for streaming chat and visible tool calls | Sending the whole answer at once |
 | Three free Gemini models, tried in order | Each has its own daily limit; one key and one library, only the model id changes | Groq as the backup: [8,000 free tokens a minute](https://console.groq.com/docs/rate-limits) are too few for a chat with several tool calls |
-| Our own few lines for three page addresses | Three pages need no library, and there is less to explain | React Router |
+| Friends fill the host's own cart | Every rule, the preview and the yes stay as they are | A cart of its own for the group: a second way to an order that would need all checks again |
+| Our own few lines for five page addresses | Five pages need no library, and there is less to explain | React Router |
 | City centre as the user's location | Same ETA for web and eval users, and it works for a grader in any city | Browser location (later, if time allows); a paid geocoding API |
 
 ## Testing
@@ -210,4 +217,6 @@ aren't written `timestamptz` (H2 doesn't know it), and we use `varchar(64)` and 
   after it 15 to 25 seconds.
 - Free LLM tiers: limited daily requests, so chat has a daily cap per user and in total; past it Genie says so,
   while the REST API and `/mcp` keep working. Google may use free-tier prompts to improve its products.
+- Group orders: a dish must fit the host's food rules too, because it is the host's order. So a vegetarian host can't order
+  chicken for a friend. Closing the link leaves the friends' dishes in the cart. Friends don't pay their part in the app.
 - Allergen data covers the dataset's 7 allergens only; other words are kept and flagged as unverified.

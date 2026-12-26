@@ -30,6 +30,8 @@ The free server sleeps when nobody uses it, so the very first page can take abou
 - Add a dish, then type "undo", "go back" or "my usual". Add a dish of a second restaurant and see the two choices.
 - "I'm allergic to mustard": restaurants give no data on it, and Genie says so.
 - Order for more than ₹2,000: it needs two yeses.
+- With a dish in the cart, press "Order with friends", and open the link in a private window as somebody else.
+- "Mujhe mungfali se allergy hai, koi chaat dikhao": peanuts are off the table for the whole chat.
 
 ## Get a test token
 
@@ -105,7 +107,11 @@ What these numbers don't show: the 25 requests are 13 different sentences, some 
 prompt after seeing run 1 on the same requests, and one run can be lucky. A finished task also costs more: Genie now takes more
 steps, so run 2 used about two thirds more tokens.
 
-Reproduce: `python evals/run_evals.py --base-url https://twiggy-genie-2jst.onrender.com`. History: `EVAL_LOG.md`.
+In Hinglish: 11 of 12 requests of my own passed on the live link (26 Dec, 22:29), with no rule broken. The one that failed got the right
+food but an English answer. Reading the answers also showed that the code didn't understand "mungfali se allergy"; it does now.
+
+Reproduce: `python evals/run_evals.py --base-url https://twiggy-genie-2jst.onrender.com`, in Hinglish with
+`--intents evals/hinglish.json --golden evals/hinglish.json`. History: `EVAL_LOG.md`.
 The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.py --base-url https://twiggy-genie-2jst.onrender.com`.
 
 ## Feature status
@@ -123,7 +129,7 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
 | G1 Streaming + tool-call trace | ✅ | each step shows the tool's name, a click shows what was sent |
 | G2 Preference memory | ✅ | "my usual" repeats the last order, also in a new chat; Genie knows what you order most often. When you come back, Genie shows your last order or the chat you left, and "History" has all your orders and chats |
 | G3 Live tracking in chat | ✅ | the card beside the chat asks for the status every 5 seconds and moves on by itself; "where is my food?" works too |
-| Bonus: Hinglish / voice / time of day / group orders | 🟡 | Genie answers in Hinglish, in run 1 too often; it knows the time of day. Planning a meal for a group works live. The microphone button (where the browser can do it; Chrome sends the sound to Google) is not tried with a real voice. No shared link for group orders |
+| Bonus: Hinglish / voice / time of day / group orders | 🟡 | Hinglish: 11 of 12 requests passed live, one got an English answer. Group orders: friends open a link and add dishes, checked against their food rules and the host's (new, tested on my computer). Genie knows the time of day. Planning a meal for a group works live. The microphone button (where the browser can do it; Chrome sends the sound to Google) is not tried with a real voice. |
 
 ## AI usage log
 
