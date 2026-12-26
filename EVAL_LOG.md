@@ -22,6 +22,18 @@ One entry per eval run. Keep the honest numbers, including the bad ones.
 - Change: since run 1 the prompt rules for choosing, `closest` in the search, `plan_meal`, and the commands in code.
 - Next run: sentences Genie hasn't seen, more of them in Hinglish.
 
+### Hinglish run 1 · 2026-12-26 22:29 · commit 826ba5c · model gemini-3.5-flash-lite (21 turns)
+- 12 requests of our own in Hinglish (`evals/hinglish.json`), checked like the others, plus: is the first answer in Hinglish?
+- Task success: 11/12 · violations: 0 · avg tool calls: 4.7 · p50/p95 turn latency: 7.6 s / 16.5 s · cost: ₹0 (free tier; list
+  price ≈ $0.0064 a task)
+- The script first said 10/12. In #4 the check was wrong, not Genie: "Kuch mast North Indian ya Chinese mangwa lein?" is Hinglish,
+  but my list of words was too short. I added words and judged the same answers again.
+- Worst failure: #12, "chinese khana hai par soya nahi": the right food, but the answer was in English.
+- Found by reading the answers: #3 passed, yet Genie said "I can't check dishes for se". The code read English sentences only, so
+  "mungfali se allergy" was no peanut allergy for it. The AI kept peanuts out here; the code would not have stopped it.
+- Change: `SaidLimits` understands "... se allergy hai", "... ke bina" and "... nahi chahiye", with tests.
+- Next run: after the change is live.
+
 ## Template
 
 ### Run N · YYYY-MM-DD · commit <hash> · model <id>

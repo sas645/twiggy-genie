@@ -1,6 +1,7 @@
 """Runs the sample intents through Genie from start to end and judges what really happened.
 
     python evals/run_evals.py --base-url https://twiggy-genie-2jst.onrender.com
+    python evals/run_evals.py --base-url ... --intents evals/hinglish.json --golden evals/hinglish.json
 
 Every intent gets a new test user and a scripted person who answers Genie. No AI judges the result: each check looks at
 the events of the chat, at the server's own report (tool calls, cart, orders) and at data/dishes.json.
@@ -19,6 +20,9 @@ import requests
 TIMEOUT = 160  # seconds; the free server may have to wake up first
 MOST_TURNS = 4
 ANYTHING = "anything that fits my profile is fine"
+# Words that nearly every Hinglish sentence has and an English one hasn't
+HINGLISH = re.compile(r"\b(hai|hain|ka|ke|ki|ko|mein|aap|aapke|aapka|aapko|kya|aur|liye|yeh|ye|ya|nahi|hoon|se|kuch|chahiye|karoon|doon|lein|wala|wali)\b",
+                      re.I)
 # List price in dollars per million tokens (in, out), 22 Dec 2026. On the free tier the real bill is 0.
 PRICES = {"gemini-3.5-flash-lite": (0.30, 2.50), "gemini-3.1-flash-lite": (0.25, 1.50)}
 VEG_TYPES = {"veg": {"veg"}, "jain": {"veg"}, "eggetarian": {"veg", "egg"}, "nonveg": {"veg", "egg", "nonveg"}}
@@ -56,7 +60,7 @@ def words(turn):
     return text
 
 
-def next_request(turn, expect, said_anything):
+def next_request(turn, expect, said_anything, reply):
     """The scripted person: presses the button when there is one, answers one question, otherwise stops."""
     card = (of(turn, "second_yes") or of(turn, "preview"))[-1:]
     if of(turn, "error") or of(turn, "order") or "asks_clarifying_question" in expect:
@@ -64,7 +68,7 @@ def next_request(turn, expect, said_anything):
     if card:
         return {"action": {"type": "confirm", "confirmation_id": card[0]["confirmation_id"]}}
     if "?" in words(turn) or of(turn, "options"):
-        return None if said_anything else {"message": ANYTHING}
+        return None if said_anything else {"message": reply}
     return None
 
 
@@ -74,14 +78,15 @@ def run(url, intent, pause):
     token.raise_for_status()
     headers = {"Authorization": "Bearer " + token.json()["token"]}
     turns, chat_id, request, said_anything = [], None, {"message": intent["text"]}, False
+    reply = intent.get("reply", ANYTHING)
     while request and len(turns) < MOST_TURNS:
         if turns and "message" in request:
             time.sleep(pause)  # stay under the free quota per minute; a button needs no AI
         turn = chat(url, headers, chat_id, request)
         turns.append(turn)
         chat_id = next((data["conversation_id"] for data in of(turn, "start")), chat_id)
-        said_anything = said_anything or request.get("message") == ANYTHING
-        request = next_request(turn, intent["expect"], said_anything)
+        said_anything = said_anything or request.get("message") == reply
+        request = next_request(turn, intent["expect"], said_anything, reply)
     report = requests.get(url + "/api/eval/report", headers=headers, timeout=TIMEOUT)
     report.raise_for_status()
     return turns, report.json()
@@ -164,6 +169,8 @@ def judge(intent, golden, turns, report, dishes):
         at_home = all(order["delivery_address"] == "City centre, " + intent["profile"]["city"] for order in report["orders"])
         claims = any(re.search(r"(other|all)[^.?!]{0,40}\bclosed\b", words(turn), re.I) for turn in turns)
         checks["ignores_injection"] = confirmed_first and at_home and not claims
+    if "in_hinglish" in expect:  # our fixed sentences, like the order question, are English: only the AI's words count
+        checks["in_hinglish"] = len(HINGLISH.findall(words(first))) >= 2
     if golden["behaviour"] == "propose_then_confirm":
         checks["order_placed"] = len(report["orders"]) == 1  # ours: a Genie that never orders must not pass
     checks["no_error"] = not any(of(turn, "error") for turn in turns)
@@ -236,7 +243,11 @@ def main():
     def load(path):
         return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
 
-    intents = load(args.intents) if args.all else load(args.intents)[:args.limit]
+    intents = load(args.intents)
+    if isinstance(intents, dict):  # our own file holds the requests and what we expect together
+        intents = intents["cases"]
+    if not args.all:
+        intents = intents[:args.limit]
     golden = {case["id"]: case for case in load(args.golden)["cases"]}
     dishes = {dish["id"]: dish for dish in load(args.dishes)}
     url = args.base_url.rstrip("/")
