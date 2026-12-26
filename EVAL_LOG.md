@@ -12,7 +12,15 @@ One entry per eval run. Keep the honest numbers, including the bad ones.
 - Root cause: the prompt never said what to do when the choice is left to Genie. "Reply in the user's language and style,
   Hinglish too" was too vague. Genie also searched for dishes named "spicy" or "jain", which finds nothing.
 - Change: a rule for each in `genie/system.txt`, and a clearer description of `query` in `search_restaurants`.
-- Next run: after the next deploy.
+- Next run: 15/25 → 25/25 (run 2).
+
+### Run 2 · 2026-12-26 21:24 · commit f11096e · model gemini-3.5-flash-lite (39 turns), gemini-3.1-flash-lite (2)
+- Task success: 25/25 · violations: 0 · avg tool calls: 4.3 · p50/p95 turn latency: 5.4 s / 12.5 s · cost: ₹0 (free tier; list
+  price ≈ $0.0057 a task)
+- Worst failure: none in this run. It is the same list of requests that the prompt was corrected on, so new sentences may still fail.
+- Root cause: –
+- Change: since run 1 the prompt rules for choosing, `closest` in the search, `plan_meal`, and the commands in code.
+- Next run: sentences Genie hasn't seen, more of them in Hinglish.
 
 ## Template
 

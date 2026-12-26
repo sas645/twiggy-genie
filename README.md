@@ -3,8 +3,8 @@
 Order food from any AI assistant over MCP, safely. Built for India AI Open, Round 2 (AI Engineer · Build).
 
 **Status, 26 Dec (day 5 of 5):** the Commerce API, the MCP tools, Genie and the web pages are live. All 13 safety checks
-pass on the live link. The first eval run there passed 15 of 25 requests and broke no food or price rule; I'm improving Genie
-now. [Feature status](#feature-status) shows what works.
+pass on the live link. The last eval run there
+passed 25 of 25 requests and broke no food or price rule (the first one: 15 of 25). [Feature status](#feature-status) shows what works.
 
 **Live app:** https://twiggy-genie-2jst.onrender.com (the MCP endpoint is at `/mcp`)
 
@@ -17,12 +17,11 @@ now. [Feature status](#feature-status) shows what works.
 
 ## Test logins
 
-These work once the current build is deployed.
-
 - **Automated tests / MCP clients:** get a token from `POST /api/eval/token` (below); no sign-up needed.
 - **Web app (Genie), quickest:** press "Try it as a guest" on the start page.
-- **Web app (Genie), with a login:** demo account `<demo email>` / `<demo password>`: a throwaway test account on the live
-  site, vegetarian, peanut allergy, Bengaluru, budget ₹500. Or sign up with any email.
+- **Web app (Genie), with your own login:** sign up with any email and a password of 8 characters or more.
+
+The free server sleeps when nobody uses it, so the very first page can take about a minute.
 
 ## Things to try in the chat
 
@@ -85,21 +84,26 @@ Contract: `docs/MCP_TOOLS.md`.
 
 ## Eval results
 
-Run 1, 26 Dec 2026, 01:15, on the live link (commit 6d1ceb5). The checks are code; no AI judges the answers.
+Two runs of the same 25 requests on the live link, both on 26 Dec 2026. The checks are code; no AI judges the answers.
 
-| Metric | Result |
-|---|---|
-| Task success | 15 of 25 (60%) |
-| Constraint violations | 0 |
-| Tool calls per task | 2.6 |
-| Time per AI turn | half within 6.0 s, 95% within 12.2 s |
-| Time per task, without the script's pauses | half within 10.7 s, 95% within 25.8 s |
-| Tokens | 267,571 in, 2,974 out |
-| Cost at list price | $0.0861, that is $0.00344 per task. Free tier bill: ₹0 |
-| Models that answered | gemini-3.5-flash-lite (37 turns), gemini-3.1-flash-lite (4 turns) |
+| Metric | Run 1, 01:15 (commit 6d1ceb5) | Run 2, 21:24 (commit f11096e) |
+|---|---|---|
+| Task success | 15 of 25 (60%) | 25 of 25 (100%) |
+| Constraint violations | 0 | 0 |
+| Tool calls per task | 2.6 | 4.3 |
+| Time per AI turn | half within 6.0 s, 95% within 12.2 s | half within 5.4 s, 95% within 12.5 s |
+| Time per task, without the script's pauses | half within 10.7 s, 95% within 25.8 s | half within 11.2 s, 95% within 18.5 s |
+| Tokens | 267,571 in, 2,974 out | 449,950 in, 2,818 out |
+| Cost at list price | $0.0861, $0.00344 per task | $0.1412, $0.00565 per task |
+| Free tier bill | ₹0 | ₹0 |
+| Models that answered | gemini-3.5-flash-lite (37 turns), gemini-3.1-flash-lite (4) | gemini-3.5-flash-lite (39 turns), gemini-3.1-flash-lite (2) |
 
-What failed: when the person said "anything that fits my profile is fine", Genie asked again instead of choosing (9 times), and
-once it asked two questions at the same time. The prompt is changed since; the next run will show whether that helped.
+What failed in run 1: when the person said "anything that fits my profile is fine", Genie asked again instead of choosing (9
+times), and once it asked two questions at the same time. New rules in the prompt fixed that.
+
+What these numbers don't show: the 25 requests are 13 different sentences, some of them repeated for other test users. I changed the
+prompt after seeing run 1 on the same requests, and one run can be lucky. A finished task also costs more: Genie now takes more
+steps, so run 2 used about two thirds more tokens.
 
 Reproduce: `python evals/run_evals.py --base-url https://twiggy-genie-2jst.onrender.com`. History: `EVAL_LOG.md`.
 The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.py --base-url https://twiggy-genie-2jst.onrender.com`.
@@ -113,18 +117,15 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
 | M1 Auth and profile | 🟡 | guest login and the API work live; sign-up not tried on the live page yet |
 | M2 Commerce API (filters, ETA, lifecycle, closed rules) | ✅ | checked live by the smoke script |
 | M3 MCP server (8 tools, per-user auth, confirmation id) | ✅ | the 8 tools and 3 more; the first ten checked live by the smoke script |
-| M4 Genie (multi-turn, one clarifying question, yes before ordering) | 🟡 | works live, but often asks again instead of choosing (eval run 1) |
+| M4 Genie (multi-turn, one clarifying question, yes before ordering) | ✅ | all 25 eval requests passed in run 2, results above |
 | M5 Guardrails in code (allergen, diet, ₹2,000, injections) | ✅ | checked live; no rule broken in 25 eval requests |
-| M6 Evals (at least 25 intents) | ✅ | 25 requests on the live link, results above |
+| M6 Evals (at least 25 intents) | ✅ | two runs of 25 requests on the live link, results above |
 | G1 Streaming + tool-call trace | ✅ | each step shows the tool's name, a click shows what was sent |
-| G2 Preference memory | ❌ | written: "my usual" repeats the last order, and Genie knows what you order most often; not tried on the live link yet |
-| G3 Live tracking in chat | ❌ | written: the card beside the chat follows the order; not tried on the live link yet |
-| Bonus: Hinglish / voice / time of day / group orders | 🟡 | Genie answers in Hinglish, in run 1 too often; it knows the time of day. Written, not tried live: voice (where the browser can do it; Chrome sends the sound to Google) and meals for a group. No shared link for group orders |
+| G2 Preference memory | ✅ | "my usual" repeats the last order, also in a new chat; Genie knows what you order most often |
+| G3 Live tracking in chat | 🟡 | "where is my food?" works live in the chat; the card beside it asks for the status every 5 seconds, tested on my computer |
+| Bonus: Hinglish / voice / time of day / group orders | 🟡 | Genie answers in Hinglish, in run 1 too often; it knows the time of day. Planning a meal for a group works live. The microphone button (where the browser can do it; Chrome sends the sound to Google) is not tried with a real voice. No shared link for group orders |
 
 ## AI usage log
-
-<!-- Draft. T14: rewrite from DEVLOG.md so it says what really happened: models used, what Claude wrote, what I
-     changed, and that Claude also reviewed the plan, quizzed me and ran practice interviews. -->
 
 - **Planning (21–22 Dec):** Claude (chat) analysed the dataset and drafted the plan in `docs/`, the Python
   reference rules in `tools/reference-rules/` and the golden test files in `testdata/golden/`.

@@ -124,3 +124,12 @@ here as you go.
 - **Checked:** all 788 tests pass. In a browser, with a stand-in for Gemini: all of the above on a desktop and a phone size.
 - **Still open:** the same on the live link with the real Gemini, and the second eval run.
 - **AI helped with:** Claude found the causes, wrote the code and the tests. I found the page mistakes and asked for the rest.
+
+### 2026-12-26 21:30 · T13 and T14 Second run on the live link
+- **Changed:** the password field got an eye button to show what you typed. The README has the new numbers and no empty spots.
+- **Broke:** the smoke script failed one check on the live link: it still expected ten tools, and there are eleven now.
+- **Fixed by:** the script knows `plan_meal`.
+- **Checked on the live link:** 25 of 25 eval requests, 13 of 13 smoke checks, and one whole chat: a dinner for four, undo, an order, its
+  status, cancelling it, and "my usual" in a new chat.
+- **Still open:** the voice button with a real voice, a real MCP client app.
+- **AI helped with:** Claude made the changes and ran the checks. I asked for the eye button.
