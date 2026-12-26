@@ -3,8 +3,8 @@
 Order food from any AI assistant over MCP, safely. Built for India AI Open, Round 2 (AI Engineer · Build).
 
 **Status, 26 Dec (day 5 of 5):** the Commerce API, the MCP tools, Genie and the web pages are live. All 13 safety checks
-pass on the live link. The last eval run there
-passed 25 of 25 requests and broke no food or price rule (the first one: 15 of 25). [Feature status](#feature-status) shows what works.
+pass on the live link. The last eval run there passed 25 of 25 requests and broke no food or price rule (the first one: 15 of
+25). The chat history came after that run. [Feature status](#feature-status) shows what works.
 
 **Live app:** https://twiggy-genie-2jst.onrender.com (the MCP endpoint is at `/mcp`)
 
@@ -116,13 +116,13 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
 |---|---|---|
 | M1 Auth and profile | 🟡 | guest login and the API work live; sign-up not tried on the live page yet |
 | M2 Commerce API (filters, ETA, lifecycle, closed rules) | ✅ | checked live by the smoke script |
-| M3 MCP server (8 tools, per-user auth, confirmation id) | ✅ | the 8 tools and 3 more; the first ten checked live by the smoke script |
+| M3 MCP server (8 tools, per-user auth, confirmation id) | ✅ | the 8 tools and 3 more; the smoke script checks them live, `plan_meal` was tried live in the chat |
 | M4 Genie (multi-turn, one clarifying question, yes before ordering) | ✅ | all 25 eval requests passed in run 2, results above |
 | M5 Guardrails in code (allergen, diet, ₹2,000, injections) | ✅ | checked live; no rule broken in 25 eval requests |
 | M6 Evals (at least 25 intents) | ✅ | two runs of 25 requests on the live link, results above |
 | G1 Streaming + tool-call trace | ✅ | each step shows the tool's name, a click shows what was sent |
-| G2 Preference memory | ✅ | "my usual" repeats the last order, also in a new chat; Genie knows what you order most often. When you come back, Genie shows your last order or the chat you left, and "History" has all your orders and chats (new, tested on my computer) |
-| G3 Live tracking in chat | 🟡 | "where is my food?" works live in the chat; the card beside it asks for the status every 5 seconds, tested on my computer |
+| G2 Preference memory | ✅ | "my usual" repeats the last order, also in a new chat; Genie knows what you order most often. When you come back, Genie shows your last order or the chat you left, and "History" has all your orders and chats |
+| G3 Live tracking in chat | ✅ | the card beside the chat asks for the status every 5 seconds and moves on by itself; "where is my food?" works too |
 | Bonus: Hinglish / voice / time of day / group orders | 🟡 | Genie answers in Hinglish, in run 1 too often; it knows the time of day. Planning a meal for a group works live. The microphone button (where the browser can do it; Chrome sends the sound to Google) is not tried with a real voice. No shared link for group orders |
 
 ## AI usage log
