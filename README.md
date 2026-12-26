@@ -121,7 +121,7 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
 | M5 Guardrails in code (allergen, diet, ₹2,000, injections) | ✅ | checked live; no rule broken in 25 eval requests |
 | M6 Evals (at least 25 intents) | ✅ | two runs of 25 requests on the live link, results above |
 | G1 Streaming + tool-call trace | ✅ | each step shows the tool's name, a click shows what was sent |
-| G2 Preference memory | ✅ | "my usual" repeats the last order, also in a new chat; Genie knows what you order most often. Your old chats are under "History" (new, tested on my computer) |
+| G2 Preference memory | ✅ | "my usual" repeats the last order, also in a new chat; Genie knows what you order most often. When you come back, Genie shows your last order or the chat you left, and "History" has all your orders and chats (new, tested on my computer) |
 | G3 Live tracking in chat | 🟡 | "where is my food?" works live in the chat; the card beside it asks for the status every 5 seconds, tested on my computer |
 | Bonus: Hinglish / voice / time of day / group orders | 🟡 | Genie answers in Hinglish, in run 1 too often; it knows the time of day. Planning a meal for a group works live. The microphone button (where the browser can do it; Chrome sends the sound to Google) is not tried with a real voice. No shared link for group orders |
 

@@ -144,3 +144,15 @@ here as you go.
   outdated cart. In a browser on my computer: desktop and phone sizes.
 - **Still open:** the same on the live link.
 - **AI helped with:** Claude wrote it. The idea was mine.
+
+### 2026-12-26 21:55 · T11 Welcome back
+- **Changed:** the start page looks up what belongs to this person: the last order with "Order again", or the chat they left. "History" also
+  lists every order with its dishes, price, address and status, and each one can be ordered again. Orders now carry their time
+  (`placed_at`).
+- **Broke:** right after ordering, the time had more digits than later from the database, so one order looked different twice. A test that
+  compares both noticed it. The pictures in the order list covered the text.
+- **Fixed by:** the time is cut to whole seconds; the pictures have a fixed size.
+- **Checked:** all 795 tests pass. In a browser on my computer with two accounts: each sees only their own orders, and logging in again
+  brings them back.
+- **Still open:** the same on the live link.
+- **AI helped with:** Claude wrote it. I asked for it, because a list of old chats alone didn't help someone who has ordered before.
