@@ -104,6 +104,7 @@ The same services as the MCP tools, so the same checks. Controllers only transla
 | `POST /api/chat` | one message or button for Genie; answers with an event stream | none |
 | `GET /api/conversations`, `GET /api/conversations/{id}` | your own earlier chats with the orders placed in them, and one of them to read again | none |
 | `GET /api/profile`, `PUT /api/profile` | read, change (a missing field stays as it was) | `get_profile` |
+| `PUT /api/profile/language` | `english` (default) or `hinglish`: only Genie's words change, never a rule | none |
 | `POST /api/tokens` | a new key for an AI app; the old one ends | none |
 | `GET /api/restaurants` with `query`, `cuisine`, `veg_only`, `max_price`, `min_rating`, `max_eta_minutes` … | search | `search_restaurants` |
 | `GET /api/restaurants/{id}/menu` | menu | `get_menu` |
@@ -127,7 +128,8 @@ Carts, confirmations and orders live only in the database.
 
 ```sql
 users(id bigserial pk, email varchar unique null, password_hash varchar null, name varchar,
-      kind varchar(10) check(kind in ('member','guest','eval')), created_at)
+      kind varchar(10) check(kind in ('member','guest','eval')), created_at,
+      language varchar(10) default 'english' check(language in ('english','hinglish')))
 profiles(user_id pk fk users, diet varchar check(diet in ('veg','jain','eggetarian','nonveg')),
          city varchar check(city in (6 cities)), budget int check(budget > 0), address varchar,
          lat double precision, lng double precision)

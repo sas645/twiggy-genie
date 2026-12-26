@@ -183,3 +183,11 @@ here as you go.
 - **Fixed:** all three. For the first two I had tests that failed before the fix and pass now.
 - **Checked:** all 827 tests pass, and one group order from the first dish to the history page in a browser on my computer.
 - **AI helped with:** Claude found the mistakes in its own code when I asked if all bugs were gone, and fixed them.
+
+### 2026-12-26 22:56 · T14 Genie's language
+- **Built:** a choice between English and Hinglish on "My plate". It is saved with the account, English is the default. Genie's own
+  sentences stand in the code in both languages side by side, and the AI is told which one to use.
+- **Why with the account and not with the food rules:** `get_profile` for other AI apps stays exactly as it was.
+- **Left in English on purpose:** the page itself, and the shop's refusals, so an allergy warning is the same sentence everywhere.
+- **Checked:** 834 tests pass (7 new), and a Hinglish order in the browser on my computer. The AI's own Hinglish is not checked live yet.
+- **AI helped with:** the idea is mine; Claude wrote the code, the Hinglish sentences and the tests.
