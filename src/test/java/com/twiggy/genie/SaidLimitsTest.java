@@ -36,6 +36,14 @@ class SaidLimitsTest {
             dinner for up to 4 people                                                               | -   | -    | []
             something under 5                                                                       | -   | -    | []
             I'm allergic to peanut butter                                                           | -   | -    | [dairy, peanut]
+            mujhe mungfali se allergy hai, koi chaat dikhao                                         | -   | -    | [peanut]
+            mujhe mungfali se allergy nahi hai                                                      | -   | -    | []
+            chinese khana hai par soya nahi                                                         | -   | -    | [soy]
+            doodh wali cheez nahi chalegi, kuch healthy do                                          | -   | -    | [dairy]
+            anda nahi chahiye, 200 ke andar                                                         | 200 | -    | [egg]
+            kaju ke bina kuch meetha                                                                | -   | -    | [tree_nut]
+            paneer nahi hai kya?                                                                    | -   | -    | []
+            pyaaz lehsun ke bina khana chahiye                                                      | -   | -    | []
             """)
     void readsWhatThePersonTyped(String message, Integer money, String diet, String allergens) {
         SaidLimits said = SaidLimits.in(message);
@@ -55,6 +63,9 @@ class SaidLimitsTest {
             any allergies in this?                   | []
             I have no allergies                      | []
             no onion please                          | []
+            mujhe mungfali se allergy hai            | []
+            til se allergy hai                       | [til]
+            mujhe koi allergy nahi hai               | []
             """)
     void noticesAllergiesThatNoDishHasDataFor(String message, String unchecked) {
         assertThat(SaidLimits.uncheckedAllergies(message)).hasToString(unchecked);

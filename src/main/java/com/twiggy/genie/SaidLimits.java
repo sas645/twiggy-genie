@@ -9,11 +9,13 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -41,9 +43,16 @@ record SaidLimits(@Nullable Integer money, @Nullable String diet, SortedSet<Alle
             "\\b(?:no|without|avoid|(?<!not )allergic to|allergy to|(?:can'?t|cannot|don'?t) (?:eat|have))\\s+([^.;!?]+)"
                     + "|\\b((?:tree )?[a-z]+)[- ]free\\b|\\b((?:tree )?[a-z]+) allergy\\b");
 
+    // Hinglish: "doodh ke bina", "anda nahi chahiye", "mungfali se allergy hai". A bare "nahi" counts only at the end:
+    // "paneer nahi hai kya?" asks for paneer
+    private static final String HAS_ALLERGY = "\\b([a-z]+) (?:se|ki|ka) allerg(?:y|ic)\\b(?! na?hi)";
+    private static final Pattern HINGLISH_WITHOUT = Pattern.compile(HAS_ALLERGY + "|\\b([a-z]+) ke bina\\b|\\bbina ([a-z]+)\\b"
+            + "|\\b([a-z]+)(?: wal[aie](?: [a-z]+)?)? (?:na?hin?|mat)\\b(?= chahiye| chaleg| kha| da?al|\\s*[.!,]?\\s*$)");
+
     private static final Pattern ALLERGY = Pattern.compile(
             "(?<!not )\\b(?:allergic|allergy|allergies) to\\s+([^.;!?]+)"
-                    + "|\\b(?!(?:an?|any|my|no|the|have|has|food|his|her|their|with|and|other)\\b)([a-z]+) allerg(?:y|ies)\\b(?! to)");
+                    + "|\\b(?!(?:an?|any|my|no|the|have|has|food|his|her|their|with|and|other|se|ki|ka|koi|mujhe|bhi)\\b)([a-z]+)"
+                    + " allerg(?:y|ies)\\b(?! to)|" + HAS_ALLERGY);
     private static final Pattern END_OF_LIST = Pattern.compile("\\b(?:show|give|get|find|order|i|we|what|which|is|are|can|but|so)\\b");
     private static final String SEPARATORS =
             "\\s*(?:,|&|/|\\b(?:and|or|but|so|please|under|below|in|for|give|show|get|find|i|which|what)\\b)\\s*";
@@ -72,13 +81,20 @@ record SaidLimits(@Nullable Integer money, @Nullable String diet, SortedSet<Alle
 
         Matcher without = WITHOUT.matcher(text);
         while (without.find()) {
-            String words = without.group(1) != null ? without.group(1)
-                    : without.group(2) != null ? without.group(2) : without.group(3);
-            for (String food : words.split(SEPARATORS)) {
+            for (String food : wordsIn(without).split(SEPARATORS)) {
                 allergens.addAll(asProfile(null, withSingleWords(food)).allergens());
             }
         }
+        Matcher hinglish = HINGLISH_WITHOUT.matcher(text);
+        while (hinglish.find()) {
+            allergens.addAll(asProfile(null, List.of(wordsIn(hinglish))).allergens());
+        }
         return new SaidLimits(money, diet, allergens);
+    }
+
+    /** Each way to say it has its own brackets in the pattern; only one of them is filled. */
+    private static String wordsIn(Matcher found) {
+        return IntStream.rangeClosed(1, found.groupCount()).mapToObj(found::group).filter(Objects::nonNull).findFirst().orElseThrow();
     }
 
     /** "1,500" and "1.5k" are the same. */
@@ -101,7 +117,7 @@ record SaidLimits(@Nullable Integer money, @Nullable String diet, SortedSet<Alle
         List<String> unchecked = new ArrayList<>();
         Matcher allergy = ALLERGY.matcher(message.toLowerCase(Locale.ROOT).replace('’', '\''));
         while (allergy.find()) {
-            String words = END_OF_LIST.split(allergy.group(1) != null ? allergy.group(1) : allergy.group(2))[0];
+            String words = END_OF_LIST.split(wordsIn(allergy))[0];
             for (String food : words.split(SEPARATORS)) {
                 String name = Arrays.stream(food.strip().split("\\s+")).limit(2).collect(Collectors.joining(" "));
                 if (!name.isEmpty() && asProfile(null, withSingleWords(name)).allergens().isEmpty()) {
