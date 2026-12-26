@@ -24,6 +24,7 @@ class PretendGemini {
     private final Deque<List<Object>> answers = new ArrayDeque<>();
     final List<JsonNode> requests = new ArrayList<>();
     final List<String> models = new ArrayList<>();
+    private volatile Runnable meanwhile;
 
     static PretendGemini start() {
         try {
@@ -32,6 +33,10 @@ class PretendGemini {
             server.createContext("/", exchange -> {
                 gemini.requests.add(JSON.readTree(exchange.getRequestBody().readAllBytes()));
                 gemini.models.add(exchange.getRequestURI().getPath().replaceAll(".*/models/|:.*", ""));
+                if (gemini.meanwhile != null) {
+                    gemini.meanwhile.run();
+                    gemini.meanwhile = null;
+                }
                 List<Object> prepared = gemini.answers.poll();
                 List<Object> parts = prepared == null || prepared.isEmpty() ? null : prepared;
                 byte[] body = (parts == null ? "{\"error\":{\"code\":429,\"message\":\"Quota exceeded\",\"status\":\"RESOURCE_EXHAUSTED\"}}"
@@ -53,6 +58,13 @@ class PretendGemini {
         answers.clear();
         requests.clear();
         models.clear();
+        meanwhile = null;
+    }
+
+    /** Something that happens while the AI is still thinking. */
+    PretendGemini meanwhile(Runnable event) {
+        meanwhile = event;
+        return this;
     }
 
     PretendGemini thenCalls(String tool, Map<String, Object> args) {

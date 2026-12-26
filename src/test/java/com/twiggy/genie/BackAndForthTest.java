@@ -47,6 +47,26 @@ class BackAndForthTest extends PlayedChat {
         assertThat(cartOf(press("add", Map.of("dish_id", DOSA)))).isEqualTo("D0001x2 D0009x1");
     }
 
+    @Test
+    void aFriendsDishThatComesWhileGenieThinksSurvivesUndoToo() throws Exception {
+        press("add", Map.of("dish_id", DOSA));
+        GEMINI.meanwhile(() -> aFriendAdds(UPMA)).thenCalls("add_to_cart", Map.of("dish_id", DOSA)).thenSays("Added.");
+        say("one more of those for my sister");
+        assertThat(contents()).isEqualTo("D0001x2 D0009x1");
+
+        say("undo");
+        assertThat(contents()).isEqualTo("D0001x2 D0009x1");
+    }
+
+    /** The cart as the shop has it. */
+    private String contents() throws Exception {
+        var answer = mvc.get().uri("/api/cart").header("Authorization", asha).exchange();
+        StringBuilder text = new StringBuilder();
+        JSON.readTree(answer.getResponse().getContentAsString()).get("items").forEach(line ->
+                text.append(' ').append(line.get("dish_id").asString()).append('x').append(line.get("quantity").asInt()));
+        return text.toString().strip();
+    }
+
     /** The question was about 343 rupees. A yes to it must not order 571. */
     @Test
     void aFriendsDishAfterTheQuestionNeedsANewYes() throws Exception {
@@ -59,12 +79,16 @@ class BackAndForthTest extends PlayedChat {
         assertThat(say("yes").first("order").get("total").asInt()).isEqualTo(343 + 228);
     }
 
-    private void aFriendAdds(String dishId) throws Exception {
-        var shared = mvc.post().uri("/api/group-orders").header("Authorization", asha).exchange();
-        String code = JSON.readTree(shared.getResponse().getContentAsString()).get("code").asString();
-        assertThat(mvc.put().uri("/api/group-orders/" + code + "/dishes/" + dishId)
-                .header("Authorization", TestUsers.bearer(mvc, "veg", "Pune")).contentType(MediaType.APPLICATION_JSON)
-                .content("{\"quantity\": 1, \"person\": \"Ravi\"}")).hasStatusOk();
+    private void aFriendAdds(String dishId) {
+        try {
+            var shared = mvc.post().uri("/api/group-orders").header("Authorization", asha).exchange();
+            String code = JSON.readTree(shared.getResponse().getContentAsString()).get("code").asString();
+            assertThat(mvc.put().uri("/api/group-orders/" + code + "/dishes/" + dishId)
+                    .header("Authorization", TestUsers.bearer(mvc, "veg", "Pune")).contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"quantity\": 1, \"person\": \"Ravi\"}")).hasStatusOk();
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     @Test

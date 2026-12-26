@@ -6,6 +6,7 @@ import com.twiggy.cart.CartView;
 import com.twiggy.catalog.Catalog;
 import com.twiggy.common.Refusal;
 import com.twiggy.genie.Conversation.Stage;
+import com.twiggy.group.GroupService;
 import com.twiggy.order.OrderService;
 import com.twiggy.order.OrderStatus;
 import com.twiggy.order.OrderView;
@@ -50,6 +51,7 @@ class Genie {
     private final CartMoves cartMoves;
     private final MoreDishes moreDishes;
     private final AfterOrder afterOrder;
+    private final GroupService groups;
     private final Catalog catalog;
     private final Environment env;
     private final Clock clock;
@@ -57,7 +59,8 @@ class Genie {
 
     Genie(Gemini gemini, ConversationRepository conversations, ChatMessageRepository messages, AiQuota quota,
           AccountService accounts, ProfileService profiles, CartService carts, OrderService orders, OrderQuestion question,
-          CartMoves cartMoves, MoreDishes moreDishes, AfterOrder afterOrder, Catalog catalog, Environment env, Clock clock)
+          CartMoves cartMoves, MoreDishes moreDishes, AfterOrder afterOrder, GroupService groups, Catalog catalog, Environment env,
+          Clock clock)
             throws IOException {
         this.gemini = gemini;
         this.conversations = conversations;
@@ -71,6 +74,7 @@ class Genie {
         this.cartMoves = cartMoves;
         this.moreDishes = moreDishes;
         this.afterOrder = afterOrder;
+        this.groups = groups;
         this.catalog = catalog;
         this.env = env;
         this.clock = clock;
@@ -95,6 +99,7 @@ class Genie {
         Reply reply = new Reply(events);
         Gemini.Usage used;
         Map<String, Integer> cartBefore = cartMoves.contents(userId);
+        Map<String, Integer> friendsBefore = groups.fromFriends(userId);
         int port = env.getRequiredProperty("local.server.port", Integer.class);
         try (GenieTools tools = new GenieTools(port, token, catalog, chat.said(), events, reply)) {
             Turn turn = new Turn(userId, chat, tools, events, reply, new ArrayList<>());
@@ -109,6 +114,9 @@ class Genie {
                 if (tools.cartChanged()) {
                     chat.rememberCart(cartBefore);
                 }
+            }
+            if (!friendsBefore.equals(groups.fromFriends(userId))) {     // a friend was quicker than this answer
+                chat.forgetCart();      // "undo" would throw the friend's dish away
             }
             turn.showNextSteps();
             ChatMessage answer = new ChatMessage(chat.id(), ChatMessage.Role.assistant, reply + shownDishes(tools) + shownPlan(tools), used,

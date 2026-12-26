@@ -18,6 +18,7 @@ import java.security.SecureRandom;
 import java.time.Clock;
 import java.util.Base64;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,7 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
  * dish added after the preview makes that preview invalid (CART_CHANGED).
  */
 @Service
-class GroupService {
+public class GroupService {
 
     private static final int MOST_FOR_ONE_FRIEND = 20;
     private static final int LONGEST_NAME = 60;
@@ -71,6 +72,12 @@ class GroupService {
     @Transactional(readOnly = true)
     Optional<GroupView> mine(Long hostId) {
         return findOpen(hostId).map(group -> view(group, hostId));
+    }
+
+    /** What friends have added so far, dish id to quantity. Genie compares it before and after an answer. */
+    @Transactional(readOnly = true)
+    public Map<String, Integer> fromFriends(Long hostId) {
+        return findOpen(hostId).map(GroupOrder::wishedFor).orElse(Map.of());
     }
 
     /** From now on nobody can add anything with the link. What is in the cart stays. */

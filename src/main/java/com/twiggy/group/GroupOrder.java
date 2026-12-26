@@ -14,6 +14,8 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /** One shared link. Friends who have it may add dishes of this restaurant to the host's cart, for two hours. */
 @Entity
@@ -74,6 +76,10 @@ class GroupOrder {
             parts.addFirst(new Wish(hostId, hostName, dishId, left));
         }
         return parts;
+    }
+
+    Map<String, Integer> wishedFor() {
+        return wishes.stream().collect(Collectors.toMap(Wish::dishId, Wish::quantity, Integer::sum));
     }
 
     void close(Instant now) { closesAt = now; }
