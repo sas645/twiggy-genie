@@ -4,6 +4,7 @@ import { ask } from './api.js'
 import Band from './Band.jsx'
 import ConnectApps from './ConnectApps.jsx'
 import Field from './Field.jsx'
+import LanguageChoice from './LanguageChoice.jsx'
 import { Plate, rulesOf } from './Plate.jsx'
 import { Link } from './router.jsx'
 import Shell from './Shell.jsx'
@@ -120,6 +121,7 @@ export default function ProfilePage({ person, back, onChange, onSignOut }) {
             {message.bad && <span role="alert" className="problem">{message.bad}</span>}
           </div>
         </form>
+        <LanguageChoice language={person.language} onChange={onChange} />
         <ConnectApps />
       </main>
     </Shell>

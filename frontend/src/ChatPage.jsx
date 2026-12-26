@@ -15,7 +15,15 @@ const IDEAS = [
   ['Kuch meetha chahiye, 150 ke andar', 'Gulab Jamun'],
   ['Dinner for the team: 8 dosas', 'Masala Dosa'],
 ]
+const HINGLISH_IDEAS = [
+  ['4 logon ka dinner, 1200 ke andar, ek Jain hai', 'Veg Thali'],
+  ['Kuch spicy 300 ke andar, 30 minute mein', 'Mysore Masala Dosa'],
+  ['Kuch meetha chahiye, 150 ke andar', 'Gulab Jamun'],
+  ['Team ke liye dinner: 8 dosa', 'Masala Dosa'],
+]
 const DIET_WORDS = { veg: 'vegetarian', jain: 'Jain', eggetarian: 'vegetarian with egg', nonveg: 'you eat everything' }
+const HINGLISH_DIETS = { veg: 'aap vegetarian hain', jain: 'aap Jain khana khate hain', eggetarian: 'aap veg aur egg khate hain',
+  nonveg: 'aap sab kuch khate hain' }
 
 export default function ChatPage({ person, genie, onSignOut }) {
   const { turns, cart, card, order, busy, say, press } = genie
@@ -44,6 +52,7 @@ export default function ChatPage({ person, genie, onSignOut }) {
   const onPlate = { name: person.name, joined: person.joined, rules: rulesOf(profile), items, hit: refused && ruleOf(refused) }
   const never = profile.allergens.map((allergen) => allergen.replace('_', ' ')).join(' or ')
   const isNew = turns.length === 0
+  const hinglish = person.language === 'hinglish'
 
   const plate = (
     <>
@@ -70,6 +79,10 @@ export default function ChatPage({ person, genie, onSignOut }) {
     </Band>
   )
 
+  const hint = card
+    ? (hinglish ? 'Haan likhiye, ya jo badalna hai' : 'Reply yes, or say what to change')
+    : (hinglish ? 'Aaj kya khane ka mood hai?' : 'What are you in the mood for?')
+
   return (
     <Shell page="chat" person={person} onSignOut={onSignOut} plate={plate} band={band} open={cartOpen}
       extra={!isNew && <button type="button" onClick={genie.startAgain} disabled={busy}>New chat</button>}>
@@ -78,14 +91,15 @@ export default function ChatPage({ person, genie, onSignOut }) {
           {isNew ? (
             <div className="hello">
               <h1>Hungry, {person.name.split(' ')[0]}?</h1>
-              <Welcome genie={genie} onPast={setKnowsYou}>
+              <Welcome genie={genie} hinglish={hinglish} onPast={setKnowsYou}>
                 <p className="lead">
-                  Tell me a dish, a price or how fast you need it. I know the rest: {DIET_WORDS[profile.diet]}
-                  {never && `, and never any ${never}`}.
+                  {hinglish
+                    ? `Dish, price ya time bataiye. Baaki mujhe pata hai: ${HINGLISH_DIETS[profile.diet]}${never && `, aur ${never} kabhi nahi`}.`
+                    : `Tell me a dish, a price or how fast you need it. I know the rest: ${DIET_WORDS[profile.diet]}${never && `, and never any ${never}`}.`}
                 </p>
               </Welcome>
               <div className="two">
-                {IDEAS.slice(0, knowsYou ? 2 : 4).map(([idea, dish]) => (
+                {(hinglish ? HINGLISH_IDEAS : IDEAS).slice(0, knowsYou ? 2 : 4).map(([idea, dish]) => (
                   <button key={idea} type="button" className="idea" onClick={() => say(idea)}>
                     {idea}
                     <SmallPlate dish={dish} />
@@ -106,7 +120,7 @@ export default function ChatPage({ person, genie, onSignOut }) {
       <form className="box" onSubmit={submit}>
         <label htmlFor="message" className="hidden">Message</label>
         <input id="message" autoComplete="off" maxLength={500} value={text} onChange={(event) => setText(event.target.value)}
-          placeholder={voice.listening ? 'Listening…' : card ? 'Reply yes, or say what to change' : 'What are you in the mood for?'} />
+          placeholder={voice.listening ? 'Listening…' : hint} />
         {voice.canListen && (
           <button type="button" className="mic" aria-label="Speak" aria-pressed={voice.listening} onClick={voice.toggle}>
             <Icon name="mic" size={21} />

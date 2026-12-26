@@ -10,7 +10,7 @@ const isOver = (order) => ['DELIVERED', 'CANCELLED'].includes(order.status)
  * Genie's first words. She looks up this person's own orders and chats: the last order can come again, and a chat that
  * was left without an order can go on. Someone new gets the short introduction (children).
  */
-export default function Welcome({ genie, onPast, children }) {
+export default function Welcome({ genie, hinglish, onPast, children }) {
   const [past, setPast] = useState(null) // null: not loaded yet
 
   useEffect(() => {
@@ -25,7 +25,9 @@ export default function Welcome({ genie, onPast, children }) {
 
   if (!past?.order && !past?.leftOff) return children
   const { order, leftOff } = past
+  const words = (english, inHinglish) => (hinglish ? inHinglish : english)
   const open = (id) => genie.open(id).catch(() => {})
+  const where = words('Where is my food?', 'Mera khana kahan hai?')
   return (
     <div className="answer">
       <span className="genie" aria-hidden="true">g</span>
@@ -34,28 +36,34 @@ export default function Welcome({ genie, onPast, children }) {
           <div className="last">
             <SmallPlate dish={order.items[0].name} />
             <p>
-              {isOver(order) ? `Last time, ${day(order.placed_at)}, you had ` : 'On its way to you: '}
+              {isOver(order)
+                ? words(`Last time, ${day(order.placed_at)}, you had `, 'Pichhli baar aapne khaya: ')
+                : words('On its way to you: ', 'Raaste mein hai: ')}
               <strong>{dishesOf(order)}</strong> from {order.restaurant_name}, {rupees(order.total)}.
             </p>
           </div>
         )}
-        {leftOff && <p>Continue from where you left off: <strong>“{leftOff.title}”</strong></p>}
+        {leftOff && <p>{words('Continue from where you left off: ', 'Jahan chhoda tha, wahin se: ')}<strong>“{leftOff.title}”</strong></p>}
         <div className="row">
           {order && isOver(order) && (
-            <Button variant="contained" disabled={genie.busy} onClick={() => genie.orderAgain(order)}>Order again</Button>
+            <Button variant="contained" disabled={genie.busy} onClick={() => genie.orderAgain(order)}>
+              {words('Order again', 'Dobara order karo')}
+            </Button>
           )}
           {order && !isOver(order) && (
-            <Button variant="contained" disabled={genie.busy} onClick={() => genie.press('Where is my food?', { type: 'track' })}>
-              Where is my food?
+            <Button variant="contained" disabled={genie.busy} onClick={() => genie.press(where, { type: 'track' })}>
+              {where}
             </Button>
           )}
           {leftOff && (
             <Button variant={order ? 'outlined' : 'contained'} disabled={genie.busy} onClick={() => open(leftOff.conversation_id)}>
-              Continue
+              {words('Continue', 'Aage badho')}
             </Button>
           )}
           {order?.chatId && !leftOff && (
-            <button type="button" className="link" disabled={genie.busy} onClick={() => open(order.chatId)}>See the chat</button>
+            <button type="button" className="link" disabled={genie.busy} onClick={() => open(order.chatId)}>
+              {words('See the chat', 'Chat dekho')}
+            </button>
           )}
         </div>
       </div>
