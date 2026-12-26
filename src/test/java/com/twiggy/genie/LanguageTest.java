@@ -58,6 +58,10 @@ class LanguageTest extends PlayedChat {
         assertThat(say("undo").text()).isEqualTo("Wapas karne ko kuch nahi hai.");
         choose("english");
         assertThat(say("undo").text()).isEqualTo("There is nothing to undo.");
+
+        GEMINI.thenSays("Idli is light.");
+        say("something light please");
+        assertThat(lastRequest()).contains("Only the last message counts").doesNotContain("always reply in simple Hinglish");
     }
 
     @Test

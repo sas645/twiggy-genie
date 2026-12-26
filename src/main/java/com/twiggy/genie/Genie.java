@@ -58,11 +58,12 @@ class Genie {
     private final Clock clock;
     private static final String FOLLOW_THE_PERSON = """
             Reply in the language of the user's last message: English gets plain English without Hindi words, Hinglish gets Hinglish.
-              A Hindi dish name in an English message doesn't make it Hinglish.""";
+              A Hindi dish name in an English message doesn't make it Hinglish. Only the last message counts: answer an English
+              message in English even when all earlier answers in this chat are in Hinglish.""";
     private static final String HINGLISH = """
             The user chose Hinglish: always reply in simple Hinglish, also when they write English. Hinglish is everyday Hindi in
               Latin letters with common English words. Say "aap". Keep dish, restaurant and allergen names exactly as the tools give
-              them. Instead of "Shall I place the order?" ask "Order place kar doon?".""";
+              them. After preview_order, and only then, ask "Order place kar doon?" instead of "Shall I place the order?".""";
     private final String prompt;
 
     Genie(Gemini gemini, ConversationRepository conversations, ChatMessageRepository messages, AiQuota quota,
