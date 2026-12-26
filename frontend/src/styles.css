@@ -132,6 +132,13 @@ button.from:hover { color: #1D4F91; }
 .wide h1 { font-size: clamp(34px, 3.6vw, 46px); margin-bottom: 8px; }
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .field label { font-weight: 600; }
+.chats { padding: 0; list-style: none; border-top: 1px solid #DCE1E7; }
+.chats li { border-bottom: 1px solid #DCE1E7; }
+.chats button { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 20px; width: 100%; min-height: 56px; padding: 14px 4px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.chats button:hover strong { color: #1D4F91; }
+.chats strong { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.chats .grey { flex: none; }
+.before { padding-left: 20px; }
 .eye { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -8px; border: 0; border-radius: 8px; background: none; color: #1D4F91; cursor: pointer; }
 .eye:hover { background: #EDF3FB; }
 .eye svg { animation: blink .22s ease-out; }
@@ -169,8 +176,8 @@ input::-ms-reveal { display: none; }
   .shell.chat { grid-template-rows: minmax(0, 1fr) auto; }
   .left { padding: 12px 18px 14px; }
   .brand { font-size: 28px; }
-  .left nav { gap: 16px; }
-  .chat nav button + a[aria-current] { display: none; } /* "New chat" takes its place */
+  .left nav { gap: 14px; font-size: 16px; }
+  .chat nav button + a, .chat nav button + a + .history-link { display: none; } /* "New chat" takes their place */
   .two, .address { grid-template-columns: 1fr; }
   .idea { min-height: 62px; padding: 8px 104px 8px 16px; }
   .idea .plate { right: -18px; width: 104px; margin-top: -52px; }
@@ -218,4 +225,11 @@ input::-ms-reveal { display: none; }
   .hello { padding: 6px 0; gap: 8px; }
   .idea { min-height: 54px; padding-block: 3px; }
   .two { gap: 7px; }
+}
+
+/* four links have to fit next to the name */
+@media (max-width: 430px) {
+  .left > header { gap: 10px; }
+  .left nav { gap: 11px; font-size: 15px; }
+  .brand { font-size: 24px; }
 }

@@ -11,6 +11,7 @@ export default function Shell({ page, person, onSignOut, plate, band, open, extr
             <nav aria-label="Main">
               {extra}
               <Link to="/" aria-current={page === 'chat' ? 'page' : undefined}>Chat</Link>
+              <Link to="/history" className="history-link" aria-current={page === 'history' ? 'page' : undefined}>History</Link>
               <Link to="/profile" aria-current={page === 'profile' ? 'page' : undefined}>My plate</Link>
               <button type="button" onClick={onSignOut}>Log out</button>
             </nav>

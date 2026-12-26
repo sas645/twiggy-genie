@@ -138,6 +138,7 @@ export default function ChatTurn({ turn, city, onPlate, busy, isLast, press, say
           )}
           {turn.text && <p className="reply">{turn.text}</p>}
           {!turn.text && !turn.isDone && turn.steps.every((step) => step.end) && <p className="grey">Genie is thinking…</p>}
+          {turn.shownBefore?.length > 0 && <ul className="before">{turn.shownBefore.map((dish) => <li key={dish}>{dish}</li>)}</ul>}
           {turn.dishes.length > 0 && <Dishes dishes={turn.dishes} first={3} {...dishes} />}
           {turn.plan && <Plan plan={turn.plan} />}
           {turn.problem && <p role="alert" className="problem">{turn.problem}</p>}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-/** Three pages need no library: remember the address, and change it without loading the page again. */
+/** Four pages need no library: remember the address, and change it without loading the page again. */
 export function goTo(path) {
   window.history.pushState(null, '', path)
   window.dispatchEvent(new PopStateEvent('popstate'))

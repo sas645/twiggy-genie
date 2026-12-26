@@ -3,6 +3,18 @@ import { ask, chat } from './api.js'
 
 const SAVED_AS = 'twiggy-chat'
 const isActive = (order) => !['DELIVERED', 'CANCELLED'].includes(order.status)
+/** The saved lines of an old chat as turns: what the person said, and everything Genie answered to it. */
+function turnsOf(lines) {
+  const turns = []
+  for (const line of lines) {
+    if (line.role === 'user') turns.push({ ...newTurn(line.text), isDone: true })
+    else if (turns.length) Object.assign(turns.at(-1), { text: line.text, shownBefore: line.dishes })
+  }
+  const last = turns.at(-1)
+  if (last?.shownBefore?.length) last.next = [{ label: 'Show the dishes again', message: 'go back' }]
+  return turns
+}
+
 const newTurn = (said) => ({ said, steps: [], text: '', dishes: [], next: [], problem: '' })
 
 /** The chat of this browser tab, for when the page is loaded again. */
@@ -119,6 +131,13 @@ export function useChat() {
     press: (said, action) => {
       if (action.type === 'confirm') setCard(null) // the answer brings the order, a new card or the second question
       send(said, { action })
+    },
+    /** An old chat, to read it or to go on with it. The plate stays as it is now. */
+    open: async (id) => {
+      const lines = await ask('GET', '/api/conversations/' + id)
+      chatId.current = id
+      setTurns(turnsOf(lines))
+      setCard(null)
     },
     /** A new talk. What is on the plate stays there. */
     startAgain: () => {
