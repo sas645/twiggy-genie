@@ -132,6 +132,13 @@ button.from:hover { color: #1D4F91; }
 .wide h1 { font-size: clamp(34px, 3.6vw, 46px); margin-bottom: 8px; }
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .field label { font-weight: 600; }
+.eye { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -8px; border: 0; border-radius: 8px; background: none; color: #1D4F91; cursor: pointer; }
+.eye:hover { background: #EDF3FB; }
+.eye svg { animation: blink .22s ease-out; }
+@keyframes blink { from { transform: scaleY(.1); } }
+@media (prefers-reduced-motion: reduce) { .eye svg { animation: none; } }
+/* Edge draws an eye of its own */
+input::-ms-reveal { display: none; }
 .field select { min-height: 50px; padding: 0 14px; border: 1.5px solid #9FB0C4; border-radius: 8px; background: #FFFFFF; font-size: 17px; }
 .guest { display: flex; align-items: center; gap: 16px; padding-top: clamp(10px, 2.2vh, 18px); border-top: 1px solid #DCE1E7; }
 .guest .MuiButton-root { flex: none; }
