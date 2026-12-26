@@ -133,3 +133,14 @@ here as you go.
   status, cancelling it, and "my usual" in a new chat.
 - **Still open:** the voice button with a real voice, a real MCP client app.
 - **AI helped with:** Claude made the changes and ran the checks. I asked for the eye button.
+
+### 2026-12-26 21:45 · T11 Chat history
+- **Changed:** "History" lists a person's earlier chats. A click opens one, and they can go on from there. The chats were already in the
+  database, so there is no new table: two addresses that only read, and one page.
+- **Broke:** with a fourth link the menu was up to 35 px too wide on small phones, and "Log out" was cut off. And old chats made a new
+  mistake possible: "undo" in an old chat would have brought back an outdated cart.
+- **Fixed by:** smaller gaps on phones; a cart change in one chat clears "undo" in the person's other chats.
+- **Checked:** all 794 tests pass, six of them new: nobody can read someone else's chat, and a yes in an old chat never orders an
+  outdated cart. In a browser on my computer: desktop and phone sizes.
+- **Still open:** the same on the live link.
+- **AI helped with:** Claude wrote it. The idea was mine.
