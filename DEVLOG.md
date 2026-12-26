@@ -176,3 +176,10 @@ here as you go.
 - **Checked:** all 821 tests pass, and two people in a browser on my computer. Hinglish on the live link: 11 of 12.
 - **Still open:** group orders on the live link. One Hinglish request was answered in English.
 - **AI helped with:** Claude wrote the code, the tests and the Hinglish requests. I asked for both features.
+
+### 2026-12-26 22:38 · T14 Second look at the new code
+- **What broke:** a friend's dish that came while Genie was still answering was lost after "undo". "doodh aur mungfali se allergy" was read
+  as one allergy, not two. The page asked for the cart in the middle of an answer, and the order card could vanish.
+- **Fixed:** all three. For the first two I had tests that failed before the fix and pass now.
+- **Checked:** all 827 tests pass, and one group order from the first dish to the history page in a browser on my computer.
+- **AI helped with:** Claude found the mistakes in its own code when I asked if all bugs were gone, and fixed them.
