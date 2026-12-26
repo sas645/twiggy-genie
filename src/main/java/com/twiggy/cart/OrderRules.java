@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /** May this person order this dish now? Adding, previewing and placing all ask here, so nobody finds a way around it. */
-final class OrderRules {
+public final class OrderRules {
 
     private static final String ALLERGEN = "ALLERGEN:";
 
@@ -23,6 +23,11 @@ final class OrderRules {
             throw new Refusal(RefusalCode.OUT_OF_DELIVERY_AREA,
                     restaurant.name() + " is in " + restaurant.city() + ", the delivery address is in " + profile.city() + ".");
         }
+        checkFood(profile, dish);
+    }
+
+    /** Only the dish against one person's allergies and diet. In a group order it is asked for the friend as well. */
+    public static void checkFood(Profile profile, Dish dish) {
         List<String> reasons = DishSafety.conflicts(profile, dish);
         String allergens = reasons.stream().filter(reason -> reason.startsWith(ALLERGEN))
                 .map(reason -> reason.substring(ALLERGEN.length()).replace('_', ' '))

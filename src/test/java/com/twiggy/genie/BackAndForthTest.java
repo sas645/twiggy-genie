@@ -6,6 +6,7 @@ import com.twiggy.TestUsers;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.MediaType;
 import tools.jackson.databind.JsonNode;
 
 /** Changing one's mind, dead ends, and the questions people ask although no shop has a button for them. */
@@ -34,6 +35,36 @@ class BackAndForthTest extends PlayedChat {
         assertThat(labels(emptied)).containsExactly("Undo");
         assertThat(say("yes").tools()).as("there is no order question any more").isEmpty();
         assertThat(cartOf(press("undo", Map.of()))).isEqualTo("D0001x1");
+    }
+
+    /** Without this, "undo" would bring back the cart from before the friend came. */
+    @Test
+    void undoDoesNotThrowAFriendsDishAway() throws Exception {
+        press("add", Map.of("dish_id", DOSA));
+        aFriendAdds(UPMA);
+
+        assertThat(say("undo").text()).isEqualTo("There is nothing to undo.");
+        assertThat(cartOf(press("add", Map.of("dish_id", DOSA)))).isEqualTo("D0001x2 D0009x1");
+    }
+
+    /** The question was about 343 rupees. A yes to it must not order 571. */
+    @Test
+    void aFriendsDishAfterTheQuestionNeedsANewYes() throws Exception {
+        press("add", Map.of("dish_id", DOSA));
+        aFriendAdds(UPMA);
+
+        Answer yes = say("yes");
+        assertThat(yes.names()).doesNotContain("order").contains("preview");
+        assertThat(yes.first("preview").get("total").asInt()).isEqualTo(343 + 228);
+        assertThat(say("yes").first("order").get("total").asInt()).isEqualTo(343 + 228);
+    }
+
+    private void aFriendAdds(String dishId) throws Exception {
+        var shared = mvc.post().uri("/api/group-orders").header("Authorization", asha).exchange();
+        String code = JSON.readTree(shared.getResponse().getContentAsString()).get("code").asString();
+        assertThat(mvc.put().uri("/api/group-orders/" + code + "/dishes/" + dishId)
+                .header("Authorization", TestUsers.bearer(mvc, "veg", "Pune")).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"quantity\": 1, \"person\": \"Ravi\"}")).hasStatusOk();
     }
 
     @Test

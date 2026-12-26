@@ -36,6 +36,8 @@ public enum RefusalCode {
     CONFIRMATION_NOT_FOUND(404, "Call preview_order, show the user the preview, and wait for their yes."),
     ORDER_NOT_FOUND(404, "Use an order_id from place_order, or call track_order without one for the latest order."),
 
+    GROUP_NOT_FOUND(404, "Ask the person who sent the link for a new one."),
+
     // a rule says no
     RESTAURANT_CLOSED(409, "This restaurant isn't taking orders. Offer open restaurants."),
     OUT_OF_DELIVERY_AREA(409, "Twiggy only delivers within the user's city. Search their city instead."),
@@ -45,6 +47,8 @@ public enum RefusalCode {
     CART_HAS_OTHER_RESTAURANT(409, "A cart holds one restaurant. Ask the user whether to stay with it or empty the cart "
             + "first: update_cart_item with quantity 0 for each dish."),
     NO_MEAL_PLAN(409, "Tell the user why, and the lowest possible total if details.least_total is there. Ask what to change."),
+    GROUP_CLOSED(409, "Ask the person who sent the link for a new one."),
+    HOST_CANT_ORDER(409, "Offer another dish: the person who orders has food rules too."),
     CART_EMPTY(409, "Add dishes before preview_order."),
     CONFIRMATION_USED(409, "This confirmation already placed the order in details.order_id, and nothing new was ordered. "
             + "Call track_order to see it. To order again, fill the cart and call preview_order."),
