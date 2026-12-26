@@ -156,3 +156,12 @@ here as you go.
   brings them back.
 - **Still open:** the same on the live link.
 - **AI helped with:** Claude wrote it. I asked for it, because a list of old chats alone didn't help someone who has ordered before.
+
+### 2026-12-26 21:59 · T11 Orders and their chats
+- **Changed:** the database now knows which chat led to which order (`chat_messages.order_id`, migration V3). "History" shows an order with
+  its details, "Order again" and "See the chat" on one card. Chats without an order have their own list, and the one used last stands on top
+  as "Continue from where you left off".
+- **Checked:** all 797 tests pass: a chat with two orders, an order above ₹2,000 that counts only after the second yes. In a browser on my
+  computer also an order without a chat, as another AI app would place it.
+- **Still open:** orders from before this change have no link to their chat. The same on the live link.
+- **AI helped with:** Claude wrote it. How orders and chats belong together was my decision.
