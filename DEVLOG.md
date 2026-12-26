@@ -191,3 +191,10 @@ here as you go.
 - **Left in English on purpose:** the page itself, and the shop's refusals, so an allergy warning is the same sentence everywhere.
 - **Checked:** 834 tests pass (7 new), and a Hinglish order in the browser on my computer. The AI's own Hinglish is not checked live yet.
 - **AI helped with:** the idea is mine; Claude wrote the code, the Hinglish sentences and the tests.
+
+### 2026-12-26 23:07 · T14 Language, tried live
+- **Checked live:** the choice is saved, Genie answers English messages in Hinglish, and all 13 safety checks pass.
+- **What broke:** back on English in the same chat, the AI went on in Hinglish, because it copied its earlier answers. It also asked
+  "Order place kar doon?" before there was an order card. No order was placed by that: the code still wants a card and a yes.
+- **Fixed:** two clearer sentences in the AI's instructions.
+- **AI helped with:** Claude found both in a live test and changed the sentences.
