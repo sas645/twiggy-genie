@@ -7,8 +7,8 @@ import { Icon } from './Icons.jsx'
 import { Plate, ruleOf, rulesOf, SmallPlate } from './Plate.jsx'
 import Shell from './Shell.jsx'
 import { useVoice } from './useVoice.js'
+import Welcome from './Welcome.jsx'
 
-const USUAL = ['My usual', 'Idli Sambar']
 const IDEAS = [
   ['Dinner for 4 under ₹1,200, one is Jain', 'Veg Thali'],
   ['Something spicy under ₹300, in 30 minutes', 'Mysore Masala Dosa'],
@@ -21,6 +21,7 @@ export default function ChatPage({ person, genie, onSignOut }) {
   const { turns, cart, card, order, busy, say, press } = genie
   const [text, setText] = useState('')
   const [cartOpen, setCartOpen] = useState(false) // only matters on a phone
+  const [knowsYou, setKnowsYou] = useState(false) // has orders or chats from before
   const voice = useVoice(setText)
   const { profile } = person
 
@@ -76,12 +77,14 @@ export default function ChatPage({ person, genie, onSignOut }) {
           {isNew ? (
             <div className="hello">
               <h1>Hungry, {person.name.split(' ')[0]}?</h1>
-              <p className="lead">
-                Tell me a dish, a price or how fast you need it. I know the rest: {DIET_WORDS[profile.diet]}
-                {never && `, and never any ${never}`}.
-              </p>
+              <Welcome genie={genie} onPast={setKnowsYou}>
+                <p className="lead">
+                  Tell me a dish, a price or how fast you need it. I know the rest: {DIET_WORDS[profile.diet]}
+                  {never && `, and never any ${never}`}.
+                </p>
+              </Welcome>
               <div className="two">
-                {(genie.hasOrdered ? [USUAL, ...IDEAS.slice(0, 3)] : IDEAS).map(([idea, dish]) => (
+                {IDEAS.slice(0, knowsYou ? 2 : 4).map(([idea, dish]) => (
                   <button key={idea} type="button" className="idea" onClick={() => say(idea)}>
                     {idea}
                     <SmallPlate dish={dish} />

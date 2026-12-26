@@ -138,6 +138,13 @@ button.from:hover { color: #1D4F91; }
 .chats button:hover strong { color: #1D4F91; }
 .chats strong { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
 .chats .grey { flex: none; }
+.chats .order { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; padding: 12px 0; }
+.order .plate { width: 72px; }
+.order > div { display: flex; flex-direction: column; gap: 2px; }
+.chats .order button { width: auto; min-height: 42px; padding: 6px 16px; border: 1.5px solid #1D4F91; color: #1D4F91; }
+.last { display: flex; align-items: center; gap: 14px; }
+.last .plate { flex: none; width: 84px; }
+.hello .answer { max-width: 560px; }
 .before { padding-left: 20px; }
 .eye { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -8px; border: 0; border-radius: 8px; background: none; color: #1D4F91; cursor: pointer; }
 .eye:hover { background: #EDF3FB; }
@@ -223,6 +230,7 @@ input::-ms-reveal { display: none; }
 @media (max-width: 860px) and (max-height: 700px) {
   .band:not(:has(.bill)) { --band: clamp(84px, 100dvh - 540px, 240px); }
   .hello { padding: 6px 0; gap: 8px; }
+  .last .plate { width: 60px; }
   .idea { min-height: 54px; padding-block: 3px; }
   .two { gap: 7px; }
 }
@@ -231,5 +239,8 @@ input::-ms-reveal { display: none; }
 @media (max-width: 430px) {
   .left > header { gap: 10px; }
   .left nav { gap: 11px; font-size: 15px; }
+  .chats .order { grid-template-columns: 60px minmax(0, 1fr); }
+  .order .plate { width: 60px; align-self: start; }
+  .chats .order button { grid-column: 2; justify-self: start; margin-top: 6px; }
   .brand { font-size: 24px; }
 }

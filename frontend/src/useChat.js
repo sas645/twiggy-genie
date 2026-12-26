@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ask, chat } from './api.js'
+import { dishesOf } from './past.js'
 
 const SAVED_AS = 'twiggy-chat'
 const isActive = (order) => !['DELIVERED', 'CANCELLED'].includes(order.status)
@@ -38,7 +39,6 @@ export function useChat() {
   const [cart, setCart] = useState(null)
   const [card, setCard] = useState(null) // the preview or the second question that waits for a yes
   const [order, setOrder] = useState(null)
-  const [hasOrdered, setHasOrdered] = useState(false)
   const [busy, setBusy] = useState(false)
   const chatId = useRef(savedChat().chatId)
 
@@ -47,10 +47,7 @@ export function useChat() {
   // what was on the plate before this page was opened
   useEffect(() => {
     loadCart()
-    ask('GET', '/api/orders').then((orders) => {
-      setHasOrdered(orders.length > 0)
-      setOrder(orders.find(isActive) ?? null)
-    }).catch(() => {})
+    ask('GET', '/api/orders').then((orders) => setOrder(orders.find(isActive) ?? null)).catch(() => {})
   }, [])
 
   useEffect(() => {
@@ -97,7 +94,6 @@ export function useChat() {
     order: (data) => {
       setOrder(data)
       setCard(null)
-      setHasOrdered(true)
       loadCart() // empty after placing, untouched after cancelling
     },
     error: (data) => add({ problem: data.message }),
@@ -125,8 +121,16 @@ export function useChat() {
     }
   }
 
+  /** A new talk. What is on the plate stays there. */
+  function startAgain() {
+    chatId.current = undefined
+    setTurns([])
+    setCard(null)
+  }
+
   return {
-    turns, cart, card, order, hasOrdered, busy, cancelOrder, loadCart,
+    startAgain,
+    turns, cart, card, order, busy, cancelOrder, loadCart,
     say: (message) => send(message, { message }),
     press: (said, action) => {
       if (action.type === 'confirm') setCard(null) // the answer brings the order, a new card or the second question
@@ -139,11 +143,10 @@ export function useChat() {
       setTurns(turnsOf(lines))
       setCard(null)
     },
-    /** A new talk. What is on the plate stays there. */
-    startAgain: () => {
-      chatId.current = undefined
-      setTurns([])
-      setCard(null)
+    /** An old order once more, in a new chat. The server checks today's prices and rules, and it still needs a yes. */
+    orderAgain: (old) => {
+      startAgain()
+      send('Order again: ' + dishesOf(old), { action: { type: 'reorder', order_id: old.order_id } })
     },
   }
 }
