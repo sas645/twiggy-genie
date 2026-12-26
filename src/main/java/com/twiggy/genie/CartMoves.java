@@ -46,9 +46,9 @@ class CartMoves {
             turn.say(cart.message());
             wayOut(turn, cart, String.valueOf(args.get("dish_id")));
         } else if (cart.json().path("items").isEmpty()) {
-            sayItIsEmpty(turn, "Your plate is empty now.");
+            sayItIsEmpty(turn, "Your plate is empty now.", "Aapki plate ab khaali hai.");
         } else {
-            turn.say("It's on your plate.");
+            turn.say("It's on your plate.", "Plate mein aa gaya.");
             question.preview(turn);
         }
     }
@@ -56,12 +56,12 @@ class CartMoves {
     /** A refusal is never the end of the road. */
     private void wayOut(Turn turn, Answer refused, String dishId) {
         if (turn.tools().otherKitchen() != null) {
-            turn.say("One order comes from one kitchen, so which one is it?");
+            turn.say("One order comes from one kitchen, so which one is it?", "Ek order ek hi kitchen se aata hai, toh kaunsa rakhein?");
             offerToStartFresh(turn);
         } else if (List.of("ALLERGEN_CONFLICT", "DIET_CONFLICT", "RESTAURANT_CLOSED").contains(refused.code())) {
             catalog.dish(dishId).ifPresent(dish -> {
                 String name = dish.name().replaceAll("\\s*\\(.*", "");
-                turn.offer("Find " + name + " I can order", Action.search(Map.of("query", name)));
+                turn.offer(turn.in("Find %s I can order", "%s jo main order kar sakoon", name), Action.search(Map.of("query", name)));
             });
         }
     }
@@ -69,18 +69,19 @@ class CartMoves {
     /** One order comes from one kitchen. So there are two honest choices, and the person makes them. */
     void offerToStartFresh(Turn turn) {
         catalog.dish(turn.tools().otherKitchen()).ifPresent(dish -> {
-            turn.offer("Start fresh with " + dish.name(), Action.dish(ActionType.start_fresh, dish.id(), 1));
-            turn.offer("Keep my plate", Action.of(ActionType.review));
+            turn.offer(turn.in("Start fresh with %s", "%s se nayi plate", dish.name()), Action.dish(ActionType.start_fresh, dish.id(), 1));
+            turn.offer("Keep my plate", "Meri plate rehne do", Action.of(ActionType.review));
         });
     }
 
     void startFresh(Turn turn, String dishId, int quantity) {
         Answer refused = setTo(turn, Map.of(dishId, quantity));
         if (refused != null) {
-            turn.say(refused.message() + " Your plate is as it was.");
+            turn.say(refused.message());
+            turn.say("Your plate is as it was.", "Aapki plate waisi hi hai.");
             wayOut(turn, refused, dishId);
         } else {
-            turn.say("Fresh plate.");
+            turn.say("Fresh plate.", "Nayi plate.");
             question.preview(turn);
         }
     }
@@ -88,9 +89,10 @@ class CartMoves {
     void putOnPlate(Turn turn, Map<String, Integer> dishes) {
         Answer refused = setTo(turn, dishes);
         if (refused != null) {
-            turn.say(refused.message() + " Your plate is as it was.");
+            turn.say(refused.message());
+            turn.say("Your plate is as it was.", "Aapki plate waisi hi hai.");
         } else {
-            turn.say("It's all on your plate.");
+            turn.say("It's all on your plate.", "Sab plate mein aa gaya.");
             question.preview(turn);
         }
     }
@@ -98,26 +100,26 @@ class CartMoves {
     void undo(Turn turn) {
         Map<String, Integer> before = turn.chat().cartBefore();
         if (before == null) {
-            turn.say("There is nothing to undo.");
+            turn.say("There is nothing to undo.", "Wapas karne ko kuch nahi hai.");
             return;
         }
         Answer refused = setTo(turn, before);
         if (refused != null) {
-            turn.say("I can't bring that back: " + refused.message());
+            turn.say("I can't bring that back: %s", "Yeh wapas nahi aa sakta: %s", refused.message());
         } else if (before.isEmpty()) {
-            sayItIsEmpty(turn, "Undone. Your plate is empty again.");
+            sayItIsEmpty(turn, "Undone. Your plate is empty again.", "Wapas kar diya. Plate phir se khaali hai.");
         } else {
-            turn.say("Undone.");
+            turn.say("Undone.", "Wapas kar diya.");
             question.preview(turn);
         }
     }
 
     void empty(Turn turn) {
         if (contents(turn.userId()).isEmpty()) {
-            turn.say("Your plate is already empty. What would you like?");
+            turn.say("Your plate is already empty. What would you like?", "Aapki plate pehle se khaali hai. Kya khana hai?");
         } else {
             setTo(turn, Map.of());
-            sayItIsEmpty(turn, "Your plate is empty now.");
+            sayItIsEmpty(turn, "Your plate is empty now.", "Aapki plate ab khaali hai.");
         }
     }
 
@@ -125,24 +127,30 @@ class CartMoves {
     void orderAgain(Turn turn, @Nullable String orderId) {
         Answer last = turn.tools().call("track_order", orderId == null ? Map.of() : Map.of("order_id", orderId));
         if (last.refused()) {
-            turn.say(orderId != null ? last.message() : "You haven't ordered here yet, so I don't know your usual. What would you like today?");
+            if (orderId != null) {
+                turn.say(last.message());
+            } else {
+                turn.say("You haven't ordered here yet, so I don't know your usual. What would you like today?",
+                        "Aapne yahan abhi tak kuch order nahi kiya, toh aapka usual pata nahi. Aaj kya khana hai?");
+            }
             return;
         }
         Map<String, Integer> dishes = new LinkedHashMap<>();
         last.json().path("items").forEach(line -> dishes.put(line.path("dish_id").asString(), line.path("quantity").asInt()));
         Answer refused = setTo(turn, dishes);
         if (refused != null) {
-            turn.say("I can't repeat that order: " + refused.message());
+            turn.say("I can't repeat that order: %s", "Yeh order dobara nahi ho sakta: %s", refused.message());
         } else {
-            turn.say((orderId == null ? "Same as last time" : "The same again") + ", from " + last.json().path("restaurant_name").asString() + ".");
+            String same = orderId == null ? turn.in("Same as last time", "Pichhli baar wala") : turn.in("The same again", "Wahi dobara");
+            turn.say("%s, from %s.", "%s, %s se.", same, last.json().path("restaurant_name").asString());
             question.preview(turn);
         }
     }
 
-    private void sayItIsEmpty(Turn turn, String words) {
+    private void sayItIsEmpty(Turn turn, String english, String hinglish) {
         turn.chat().forgetOrder();
-        turn.say(words);
-        turn.offer("Undo", Action.of(ActionType.undo));
+        turn.say(english, hinglish);
+        turn.offer("Undo", "Wapas karo", Action.of(ActionType.undo));
     }
 
     /** Makes the cart hold exactly this. When a rule says no to one dish, the old cart comes back and we return the refusal. */

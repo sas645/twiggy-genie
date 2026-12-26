@@ -90,6 +90,15 @@ public class AccountService {
         return users.findById(userId).orElseThrow().name();
     }
 
+    public Language languageOf(Long userId) {
+        return users.findById(userId).orElseThrow().language();
+    }
+
+    @Transactional      // the changed user is saved when this method ends
+    public void speak(Long userId, Language language) {
+        users.findById(userId).orElseThrow().speak(language);
+    }
+
     AccountView view(Long userId) {
         return AccountView.of(users.findById(userId).orElseThrow(), profiles.of(userId));
     }

@@ -45,7 +45,8 @@ class MoreDishes {
     void menu(Turn turn, @Nullable String restaurantId) {
         String id = restaurantId == null ? carts.view(turn.userId()).restaurantId() : restaurantId;
         if (id == null) {
-            turn.say("Your plate is empty, so there is no restaurant yet. What would you like?");
+            turn.say("Your plate is empty, so there is no restaurant yet. What would you like?",
+                    "Plate khaali hai, toh abhi koi restaurant nahi hai. Kya khana hai?");
             return;
         }
         Answer menu = turn.tools().call("get_menu", Map.of("restaurant_id", id));
@@ -56,11 +57,16 @@ class MoreDishes {
         List<ObjectNode> dishes = turn.tools().fitting(menu.json());
         String name = menu.json().path("name").asString();
         if (!menu.json().path("is_open").asBoolean()) {
-            turn.say(name + " is closed right now, so you can look but not order.");
+            turn.say("%s is closed right now, so you can look but not order.",
+                    "%s abhi band hai: dekh sakte hain, order nahi kar sakte.", name);
         }
-        turn.say(dishes.isEmpty() ? "Nothing at " + name + " fits your food rules."
-                : name + " has " + dishes.size() + (dishes.size() == 1 ? " dish" : " dishes") + " you can eat.");
-        show(turn, "Menu of " + name, dishes);
+        if (dishes.isEmpty()) {
+            turn.say("Nothing at %s fits your food rules.", "%s mein aapke food rules ke hisaab se kuch nahi hai.", name);
+        } else {
+            turn.say("%s has %d " + (dishes.size() == 1 ? "dish" : "dishes") + " you can eat.",
+                    "%s mein %d dishes hain jo aap kha sakte hain.", name, dishes.size());
+        }
+        show(turn, turn.in("Menu of %s", "%s ka menu", name), dishes);
     }
 
     /** The cart belongs to one restaurant, so after a dish the next thing somebody wants is on the same menu. */
@@ -75,15 +81,15 @@ class MoreDishes {
                 .filter(dish -> dish.path("price").asInt() <= left)
                 .filter(dish -> names.add(plainName(dish.path("name").asString())))     // each dish once, not in all its sizes
                 .limit(SUGGESTIONS).toList();
-        show(turn, "More from " + cart.restaurantName(), picked);
-        turn.offer("Whole menu", Action.menu(cart.restaurantId()));
+        show(turn, turn.in("More from %s", "%s se aur bhi", cart.restaurantName()), picked);
+        turn.offer("Whole menu", "Poora menu", Action.menu(cart.restaurantId()));
     }
 
     /** A menu the AI opened to answer a question: then the person sees it too. */
     void menuTheAiOpened(Turn turn) {
         JsonNode menu = turn.tools().menu();
         if (menu != null) {
-            show(turn, "Menu of " + menu.path("name").asString(), turn.tools().fitting(menu));
+            show(turn, turn.in("Menu of %s", "%s ka menu", menu.path("name").asString()), turn.tools().fitting(menu));
         }
     }
 
@@ -107,7 +113,7 @@ class MoreDishes {
                 .flatMap(restaurant -> turn.tools().fitting(JSON.valueToTree(catalog.menu(restaurant, profiles.of(turn.userId())))).stream())
                 .filter(dish -> dish.path("dish_id").asString().equals(id))).toList();
         if (!dishes.isEmpty()) {
-            turn.say("Here are the dishes from before.");
+            turn.say("Here are the dishes from before.", "Yeh rahi pehle wali dishes.");
             turn.tools().showAgain(dishes);
             turn.events().send("options", dishes);
         }
@@ -120,10 +126,10 @@ class MoreDishes {
         if (found.refused()) {
             turn.say(found.message());
         } else if (turn.tools().dishes().isEmpty()) {
-            turn.say("Nothing fits that either.");
+            turn.say("Nothing fits that either.", "Ismein bhi kuch nahi mila.");
             nearMisses(turn);
         } else {
-            turn.say("Here is what fits.");
+            turn.say("Here is what fits.", "Yeh mila.");
             turn.events().send("options", turn.tools().dishes());
         }
     }
@@ -142,11 +148,13 @@ class MoreDishes {
             return false;
         }
         boolean nothing = turn.tools().dishes().isEmpty();
-        turn.say("My free AI answers are used up for the moment, so I searched for your words myself. "
-                + (nothing ? "Nothing fits." : "Tap Add on what you like."));
+        turn.say("My free AI answers are used up for the moment, so I searched for your words myself.",
+                "Free AI answers abhi khatam ho gaye, isliye aapke shabdon se seedha search kiya.");
         if (nothing) {
+            turn.say("Nothing fits.", "Kuch nahi mila.");
             nearMisses(turn);
         } else {
+            turn.say("Tap Add on what you like.", "Jo pasand aaye, us par Add dabaiye.");
             turn.events().send("options", turn.tools().dishes());
         }
         return true;
@@ -160,9 +168,9 @@ class MoreDishes {
             Map<String, Object> filters = new HashMap<>(turn.tools().lastSearch());
             filters.put(argument, value);
             turn.offer(switch (argument) {
-                case "max_eta_minutes" -> "In " + value + " min instead";
-                case "max_price" -> "From " + OrderQuestion.rupees(value) + " instead";
-                default -> value == 0 ? "Not spicy instead" : "Less spicy instead";
+                case "max_eta_minutes" -> turn.in("In %d min instead", "%d min mein chalega", value);
+                case "max_price" -> turn.in("From %s instead", "%s se chalega", OrderQuestion.rupees(value));
+                default -> value == 0 ? turn.in("Not spicy instead", "Bina teekha chalega") : turn.in("Less spicy instead", "Kam teekha chalega");
             }, Action.search(filters));
         }
     }

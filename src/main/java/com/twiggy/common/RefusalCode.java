@@ -8,6 +8,7 @@ public enum RefusalCode {
 
     // the request itself is wrong
     INVALID_REQUEST(400, "Send numbers as 300 and yes or no as true or false."),
+    INVALID_LANGUAGE(400, "Use english or hinglish."),
     INVALID_DIET(400, "Use veg, jain, eggetarian or nonveg."),
     UNSUPPORTED_CITY(400, "Use Bengaluru, Chennai, Delhi, Hyderabad, Mumbai or Pune."),
     INVALID_BUDGET(400, "The budget is a whole number of rupees, 1 or more."),

@@ -21,7 +21,7 @@ enum ShortAnswer {
 
     /** The end of a text that already asks for the yes. */
     private static final Pattern ORDER_QUESTION = Pattern.compile(
-            "(?s).*\\bplace (the|this|your) order\\?\\s*", Pattern.CASE_INSENSITIVE);
+            "(?s).*\\b(place (the|this|your) order|order (place |confirm )?kar (doon|dun|du|dein|de))\\?\\s*", Pattern.CASE_INSENSITIVE);
 
     static ShortAnswer in(String message) {
         return YES_WORDS.matcher(message).matches() ? YES : NO_WORDS.matcher(message).matches() ? NO : OTHER;

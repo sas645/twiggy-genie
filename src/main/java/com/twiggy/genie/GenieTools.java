@@ -1,5 +1,6 @@
 package com.twiggy.genie;
 
+import com.twiggy.account.Language;
 import com.twiggy.catalog.Catalog;
 import com.twiggy.catalog.Dish;
 import com.twiggy.catalog.DishSafety;
@@ -61,6 +62,7 @@ class GenieTools implements AutoCloseable {
     private final McpSyncClient mcp;
     private final Catalog catalog;
     private final SaidLimits said;
+    private final Language language;
     private final ChatEvents events;
     private final Reply reply;
 
@@ -76,7 +78,8 @@ class GenieTools implements AutoCloseable {
     private Map<String, Object> lastSearch = Map.of();
     private List<JsonNode> closest = List.of();
 
-    GenieTools(int port, String token, Catalog catalog, SaidLimits said, ChatEvents events, Reply reply) {
+    GenieTools(int port, String token, Catalog catalog, SaidLimits said, Language language, ChatEvents events, Reply reply) {
+        this.language = language;
         var transport = HttpClientStreamableHttpTransport.builder("http://localhost:" + port).endpoint("/mcp")
                 .requestBuilder(HttpRequest.newBuilder().header("Authorization", "Bearer " + token))
                 .openConnectionOnStartup(false)
@@ -355,7 +358,7 @@ class GenieTools implements AutoCloseable {
     private final class ModelTool implements ToolCallback {
 
         private static final String CARD = "The app shows this preview as a card and waits for the user's yes. Don't list it "
-                + "again: ask \"Shall I place the order?\".";
+                + "again: ask \"%s\".";
         private static final String OVER_THE_LIMIT = "The total is above the ₹%d the user asked for in this chat. The app asks "
                 + "them about it now. Add nothing.";
         private static final String ENOUGH = "{\"error\":{\"code\":\"TOO_MANY_STEPS\",\"message\":\"No more tools in this "
@@ -387,7 +390,7 @@ class GenieTools implements AutoCloseable {
             }
             if (definition.name().equals("preview_order")) {
                 return ((ObjectNode) answer.json()).deepCopy()
-                        .put("next_step", said.isAboveMoney(answer.total()) ? OVER_THE_LIMIT.formatted(said.money()) : CARD)
+                        .put("next_step", said.isAboveMoney(answer.total()) ? OVER_THE_LIMIT.formatted(said.money()) : CARD.formatted(OrderQuestion.inWords(language)))
                         .toString();
             }
             return answer.json().toString();

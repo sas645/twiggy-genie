@@ -25,6 +25,8 @@ class User {
     @Enumerated(EnumType.STRING)
     private Kind kind;
     private Instant createdAt;
+    @Enumerated(EnumType.STRING)
+    private Language language = Language.english;
 
     /** Only for JPA, which builds an empty object and then fills the fields. */
     protected User() {}
@@ -48,4 +50,8 @@ class User {
     Kind kind() { return kind; }
 
     Instant createdAt() { return createdAt; }
+
+    Language language() { return language; }
+
+    void speak(Language newLanguage) { language = newLanguage; }
 }

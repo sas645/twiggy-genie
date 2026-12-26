@@ -1,6 +1,7 @@
 package com.twiggy.genie;
 
 import com.twiggy.account.AccountService;
+import com.twiggy.account.Language;
 import com.twiggy.cart.CartService;
 import com.twiggy.cart.CartView;
 import com.twiggy.catalog.Catalog;
@@ -55,6 +56,13 @@ class Genie {
     private final Catalog catalog;
     private final Environment env;
     private final Clock clock;
+    private static final String FOLLOW_THE_PERSON = """
+            Reply in the language of the user's last message: English gets plain English without Hindi words, Hinglish gets Hinglish.
+              A Hindi dish name in an English message doesn't make it Hinglish.""";
+    private static final String HINGLISH = """
+            The user chose Hinglish: always reply in simple Hinglish, also when they write English. Hinglish is everyday Hindi in
+              Latin letters with common English words. Say "aap". Keep dish, restaurant and allergen names exactly as the tools give
+              them. Instead of "Shall I place the order?" ask "Order place kar doon?".""";
     private final String prompt;
 
     Genie(Gemini gemini, ConversationRepository conversations, ChatMessageRepository messages, AiQuota quota,
@@ -97,12 +105,13 @@ class Genie {
                 request.action() == null ? request.message() : describe(request.action()), Gemini.Usage.NONE, clock.instant()));
 
         Reply reply = new Reply(events);
+        Language language = accounts.languageOf(userId);
         Gemini.Usage used;
         Map<String, Integer> cartBefore = cartMoves.contents(userId);
         Map<String, Integer> friendsBefore = groups.fromFriends(userId);
         int port = env.getRequiredProperty("local.server.port", Integer.class);
-        try (GenieTools tools = new GenieTools(port, token, catalog, chat.said(), events, reply)) {
-            Turn turn = new Turn(userId, chat, tools, events, reply, new ArrayList<>());
+        try (GenieTools tools = new GenieTools(port, token, catalog, chat.said(), language, events, reply)) {
+            Turn turn = new Turn(userId, language, chat, tools, events, reply, new ArrayList<>());
             if (request.action() != null) {
                 press(turn, request.action());
                 used = Gemini.Usage.NONE;
@@ -146,7 +155,8 @@ class Genie {
         } else if (command != Command.NONE) {
             obey(turn, command, history);
         } else if (history.isEmpty() && ShortAnswer.pointsBack(message) && carts.view(turn.userId()).items().isEmpty()) {
-            turn.say("Your cart is empty, so what would you like: a dosa, a biryani, or something light?");
+            turn.say("Your cart is empty, so what would you like: a dosa, a biryani, or something light?",
+                    "Cart khaali hai, toh kya khana hai: dosa, biryani, ya kuch halka?");
         } else {
             return think(turn, history, message);
         }
@@ -160,12 +170,13 @@ class Genie {
                     question.no(turn);
                 }
                 if (!moreDishes.lastPicturesAgain(turn, history) && turn.reply().isEmpty()) {
-                    turn.say("Okay. What would you like?");
+                    turn.say("Okay. What would you like?", "Theek hai. Kya khana hai?");
                 }
             }
             case SHOW_AGAIN -> {
                 if (!moreDishes.lastPicturesAgain(turn, history)) {
-                    turn.say("I haven't shown you any dishes that still fit. What would you like?");
+                    turn.say("I haven't shown you any dishes that still fit. What would you like?",
+                            "Pehle dikhayi koi dish ab fit nahi hoti. Kya khana hai?");
                 }
             }
             case UNDO -> cartMoves.undo(turn);
@@ -229,7 +240,8 @@ class Genie {
             used = askTheAi(turn, history, message);
         } catch (Refusal busy) {
             if (turn.tools().cartChanged()) {       // it stopped half way: the person has to see what is on the plate
-                turn.say("I had to stop half way, so have a look before you say yes.");
+                turn.say("I had to stop half way, so have a look before you say yes.",
+                        "Beech mein rukna pada, isliye haan bolne se pehle ek baar dekh lijiye.");
             } else if (moreDishes.searchByWords(turn, message)) {
                 return used;
             } else {
@@ -263,8 +275,11 @@ class Genie {
     private static void warnAboutUncheckedAllergies(Turn turn, String message) {
         List<String> unchecked = SaidLimits.uncheckedAllergies(message);
         if (!unchecked.isEmpty()) {
-            turn.say("I can't check dishes for %s: restaurants only tell us about milk, egg, wheat, peanut, tree nuts, soy and shellfish. Please ask the restaurant before you eat."
-                    .formatted(String.join(" or ", unchecked)));
+            turn.say("I can't check dishes for %s: restaurants only tell us about milk, egg, wheat, peanut, tree nuts, soy and shellfish. "
+                            + "Please ask the restaurant before you eat.",
+                    "%s ke liye dishes check nahi ho sakti: restaurants sirf milk, egg, wheat, peanut, tree nuts, soy aur shellfish ke "
+                            + "baare mein batate hain. Khane se pehle restaurant se zaroor poochhiye.",
+                    String.join(turn.in(" or ", " ya "), unchecked));
             turn.reply().keep();
         }
     }
@@ -273,7 +288,7 @@ class Genie {
     private void changedWithoutPreview(Turn turn) {
         if (carts.view(turn.userId()).items().isEmpty()) {
             turn.chat().forgetOrder();
-            turn.offer("Undo", ChatRequest.Action.of(ChatRequest.ActionType.undo));
+            turn.offer("Undo", "Wapas karo", ChatRequest.Action.of(ChatRequest.ActionType.undo));
         } else {
             question.preview(turn);
         }
@@ -290,8 +305,11 @@ class Genie {
             moreDishes.nearMisses(turn);
         }
         if (turn.reply().isEmpty()) {
-            turn.say(tools.dishes().isEmpty() && tools.plan() == null ? "I didn't get that. What would you like to eat?"
-                    : "Here is what I found.");
+            if (tools.dishes().isEmpty() && tools.plan() == null) {
+                turn.say("I didn't get that. What would you like to eat?", "Yeh samajh nahi aaya. Kya khana hai?");
+            } else {
+                turn.say("Here is what I found.", "Yeh mila.");
+            }
         }
         if (tools.otherKitchen() != null) {
             cartMoves.offerToStartFresh(turn);
@@ -302,8 +320,8 @@ class Genie {
             question.offerToTakeOff(turn);
         } else if (chat.stage() != null && tools.plan() == null && !turn.reply().endsWithAQuestion()) {
             turn.reply().breakLine();
-            turn.reply().add("Your cart is still ready: %s. Shall I place the order?"
-                    .formatted(OrderQuestion.rupees(carts.view(turn.userId()).total())));
+            turn.reply().add(turn.in("Your cart is still ready: %s.", "Aapka cart abhi bhi ready hai: %s.",
+                    OrderQuestion.rupees(carts.view(turn.userId()).total())) + " " + OrderQuestion.inWords(turn.language()));
             chat.reopenQuestion();
         }
     }
@@ -312,7 +330,7 @@ class Genie {
         turn.events().send("plan", plan);
         List<ChatRequest.Item> items = plan.path("dishes").valueStream()
                 .map(dish -> new ChatRequest.Item(dish.path("dish_id").asString(), dish.path("quantity").asInt())).toList();
-        turn.offer("Put it on my plate", new ChatRequest.Action(ChatRequest.ActionType.put_on_plate, null, null, null, null, items, null,
+        turn.offer("Put it on my plate", "Meri plate mein daalo", new ChatRequest.Action(ChatRequest.ActionType.put_on_plate, null, null, null, null, items, null,
                 null));
     }
 
@@ -329,7 +347,8 @@ class Genie {
                 Map.entry("{cart}", describe(carts.view(turn.userId()))),
                 Map.entry("{order}", latest(past)),
                 Map.entry("{usual}", usual(past)),
-                Map.entry("{meal}", mealTime()));
+                Map.entry("{meal}", mealTime()),
+                Map.entry("{language}", turn.language().pick(FOLLOW_THE_PERSON, HINGLISH)));
         String text = prompt;
         for (var fact : facts.entrySet()) {
             text = text.replace(fact.getKey(), fact.getValue().toString());

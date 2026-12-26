@@ -13,24 +13,28 @@ class AfterOrder {
     void track(Turn turn) {
         Answer order = turn.tools().call("track_order", Map.of());
         if (order.refused()) {
-            turn.say("You have no orders yet. What would you like?");
+            turn.say("You have no orders yet. What would you like?", "Abhi tak koi order nahi hai. Kya khana hai?");
             return;
         }
         turn.events().send("tracked", order.json());      // the plate shows it too
         String restaurant = order.json().path("restaurant_name").asString();
         int minutes = order.json().path("minutes_remaining").asInt();
-        turn.say(switch (order.json().path("status").asString()) {
-            case "PLACED" -> "%s has your order and will accept it in a moment. About %d min.".formatted(restaurant, minutes);
-            case "ACCEPTED" -> "%s accepted your order and starts cooking soon. About %d min.".formatted(restaurant, minutes);
-            case "PREPARING" -> "%s is cooking your food. About %d min.".formatted(restaurant, minutes);
-            case "OUT_FOR_DELIVERY" -> "Your food from %s is on its way. About %d min.".formatted(restaurant, minutes);
-            case "DELIVERED" -> "Your last order, from %s, was delivered.".formatted(restaurant);
-            default -> "Your last order, from %s, was cancelled.".formatted(restaurant);
-        });
+        switch (order.json().path("status").asString()) {
+            case "PLACED" -> turn.say("%s has your order and will accept it in a moment. About %d min.",
+                    "Order %s ke paas hai, abhi accept hoga. Lagbhag %d min.", restaurant, minutes);
+            case "ACCEPTED" -> turn.say("%s accepted your order and starts cooking soon. About %d min.",
+                    "%s ne order accept kar liya, khana jaldi banna shuru hoga. Lagbhag %d min.", restaurant, minutes);
+            case "PREPARING" -> turn.say("%s is cooking your food. About %d min.", "%s aapka khana bana raha hai. Lagbhag %d min.",
+                    restaurant, minutes);
+            case "OUT_FOR_DELIVERY" -> turn.say("Your food from %s is on its way. About %d min.",
+                    "%s se aapka khana nikal chuka hai. Lagbhag %d min.", restaurant, minutes);
+            case "DELIVERED" -> turn.say("Your last order, from %s, was delivered.", "%s wala pichhla order deliver ho chuka hai.", restaurant);
+            default -> turn.say("Your last order, from %s, was cancelled.", "%s wala pichhla order cancel ho gaya tha.", restaurant);
+        }
         if (canBeCancelled(order)) {
-            turn.offer("Cancel the order", Action.of(ActionType.cancel_order));
+            turn.offer("Cancel the order", "Order cancel karo", Action.of(ActionType.cancel_order));
         } else if (minutes == 0) {
-            turn.offer("Order the same again", Action.of(ActionType.reorder));
+            turn.offer("Order the same again", "Wahi order dobara", Action.of(ActionType.reorder));
         }
     }
 
@@ -38,22 +42,25 @@ class AfterOrder {
     void cancel(Turn turn) {
         Answer order = turn.tools().call("track_order", Map.of());
         if (order.refused()) {
-            turn.say("Nothing is ordered, so there is nothing to cancel.");
+            turn.say("Nothing is ordered, so there is nothing to cancel.", "Kuch order hi nahi hua, toh cancel karne ko kuch nahi hai.");
             return;
         }
         Answer cancelled = turn.tools().call("cancel_order", Map.of("order_id", order.json().path("order_id").asString()));
         if (!cancelled.refused()) {
-            turn.say("Cancelled. Nothing will be delivered.");
-            turn.offer("Order the same again", Action.of(ActionType.reorder));
+            turn.say("Cancelled. Nothing will be delivered.", "Cancel ho gaya. Kuch deliver nahi hoga.");
+            turn.offer("Order the same again", "Wahi order dobara", Action.of(ActionType.reorder));
             return;
         }
-        turn.say(switch (order.json().path("status").asString()) {
-            case "PREPARING" -> "It's too late to cancel: the kitchen is already cooking.";
-            case "OUT_FOR_DELIVERY" -> "It's too late to cancel: your food is on its way.";
-            case "DELIVERED" -> "Your last order is already delivered, so there is nothing to cancel.";
-            case "CANCELLED" -> "Your last order is already cancelled.";
-            default -> cancelled.message();
-        });
+        switch (order.json().path("status").asString()) {
+            case "PREPARING" -> turn.say("It's too late to cancel: the kitchen is already cooking.",
+                    "Ab cancel nahi ho sakta: khana ban raha hai.");
+            case "OUT_FOR_DELIVERY" -> turn.say("It's too late to cancel: your food is on its way.",
+                    "Ab cancel nahi ho sakta: khana raaste mein hai.");
+            case "DELIVERED" -> turn.say("Your last order is already delivered, so there is nothing to cancel.",
+                    "Pichhla order deliver ho chuka hai, toh cancel karne ko kuch nahi hai.");
+            case "CANCELLED" -> turn.say("Your last order is already cancelled.", "Pichhla order pehle hi cancel ho chuka hai.");
+            default -> turn.say(cancelled.message());
+        }
     }
 
     private static boolean canBeCancelled(Answer order) {
