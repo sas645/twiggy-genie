@@ -45,9 +45,11 @@ record SaidLimits(@Nullable Integer money, @Nullable String diet, SortedSet<Alle
 
     // Hinglish: "doodh ke bina", "anda nahi chahiye", "mungfali se allergy hai". A bare "nahi" counts only at the end:
     // "paneer nahi hai kya?" asks for paneer
-    private static final String HAS_ALLERGY = "\\b([a-z]+) (?:se|ki|ka) allerg(?:y|ic)\\b(?! na?hi)";
-    private static final Pattern HINGLISH_WITHOUT = Pattern.compile(HAS_ALLERGY + "|\\b([a-z]+) ke bina\\b|\\bbina ([a-z]+)\\b"
-            + "|\\b([a-z]+)(?: wal[aie](?: [a-z]+)?)? (?:na?hin?|mat)\\b(?= chahiye| chaleg| kha| da?al|\\s*[.!,]?\\s*$)");
+    private static final String FOODS = "((?:[a-z]+(?:,| aur| ya| and) )*[a-z]+)";      // "doodh, anda aur mungfali"
+    private static final String HAS_ALLERGY = "\\b" + FOODS + " (?:se|ki|ka) allerg(?:y|ic)\\b(?! na?hi)"
+            + "|\\ballerg(?:y|ic) hai " + FOODS + " (?:se|ki|ka)\\b";
+    private static final Pattern HINGLISH_WITHOUT = Pattern.compile(HAS_ALLERGY + "|\\b" + FOODS + " ke bina\\b|\\bbina " + FOODS
+            + "\\b|\\b" + FOODS + "(?: wal[aie](?: [a-z]+)?)? (?:na?hin?|mat)\\b(?= chahiye| chaleg| kha| da?al|\\s*[.!,]?\\s*$)");
 
     private static final Pattern ALLERGY = Pattern.compile(
             "(?<!not )\\b(?:allergic|allergy|allergies) to\\s+([^.;!?]+)"
@@ -55,7 +57,7 @@ record SaidLimits(@Nullable Integer money, @Nullable String diet, SortedSet<Alle
                     + " allerg(?:y|ies)\\b(?! to)|" + HAS_ALLERGY);
     private static final Pattern END_OF_LIST = Pattern.compile("\\b(?:show|give|get|find|order|i|we|what|which|is|are|can|but|so)\\b");
     private static final String SEPARATORS =
-            "\\s*(?:,|&|/|\\b(?:and|or|but|so|please|under|below|in|for|give|show|get|find|i|which|what)\\b)\\s*";
+            "\\s*(?:,|&|/|\\b(?:and|or|aur|ya|but|so|please|under|below|in|for|give|show|get|find|i|which|what)\\b)\\s*";
 
     static SaidLimits in(String message) {
         String text = message.toLowerCase(Locale.ROOT).replace('’', '\'');
@@ -87,7 +89,7 @@ record SaidLimits(@Nullable Integer money, @Nullable String diet, SortedSet<Alle
         }
         Matcher hinglish = HINGLISH_WITHOUT.matcher(text);
         while (hinglish.find()) {
-            allergens.addAll(asProfile(null, List.of(wordsIn(hinglish))).allergens());
+            allergens.addAll(asProfile(null, List.of(wordsIn(hinglish).split(SEPARATORS))).allergens());
         }
         return new SaidLimits(money, diet, allergens);
     }

@@ -42,6 +42,9 @@ class SaidLimitsTest {
             doodh wali cheez nahi chalegi, kuch healthy do                                          | -   | -    | [dairy]
             anda nahi chahiye, 200 ke andar                                                         | 200 | -    | [egg]
             kaju ke bina kuch meetha                                                                | -   | -    | [tree_nut]
+            doodh aur mungfali se allergy hai                                                       | -   | -    | [dairy, peanut]
+            mujhe allergy hai mungfali se                                                           | -   | -    | [peanut]
+            anda, kaju ya soya nahi chahiye                                                         | -   | -    | [egg, soy, tree_nut]
             paneer nahi hai kya?                                                                    | -   | -    | []
             pyaaz lehsun ke bina khana chahiye                                                      | -   | -    | []
             """)
@@ -65,6 +68,8 @@ class SaidLimitsTest {
             no onion please                          | []
             mujhe mungfali se allergy hai            | []
             til se allergy hai                       | [til]
+            til aur mungfali se allergy hai          | [til]
+            mujhe allergy hai til se                 | [til]
             mujhe koi allergy nahi hai               | []
             """)
     void noticesAllergiesThatNoDishHasDataFor(String message, String unchecked) {
