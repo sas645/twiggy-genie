@@ -129,7 +129,7 @@ The safety rules alone, without any AI and in seconds: `python evals/mcp_smoke.p
 | G1 Streaming + tool-call trace | ✅ | each step shows the tool's name, a click shows what was sent |
 | G2 Preference memory | ✅ | "my usual" repeats the last order, also in a new chat; Genie knows what you order most often. When you come back, Genie shows your last order or the chat you left, and "History" has all your orders and chats |
 | G3 Live tracking in chat | ✅ | the card beside the chat asks for the status every 5 seconds and moves on by itself; "where is my food?" works too |
-| Bonus: Hinglish / voice / time of day / group orders | 🟡 | Hinglish: 11 of 12 requests passed live, one got an English answer. Group orders: friends open a link and add dishes, checked against their food rules and the host's (new, tested on my computer). Genie knows the time of day. Planning a meal for a group works live. The microphone button (where the browser can do it; Chrome sends the sound to Google) is not tried with a real voice. |
+| Bonus: Hinglish / voice / time of day / group orders | 🟡 | Hinglish: 11 of 12 requests passed live, one got an English answer. Group orders: friends open a link and add dishes, checked against their food rules and the host's; played live with three test users. Genie knows the time of day. Planning a meal for a group works live. The microphone button (where the browser can do it; Chrome sends the sound to Google) is not tried with a real voice. |
 
 ## AI usage log
 
