@@ -11,7 +11,7 @@ import sys
 import requests
 
 TOOLS = {"search_restaurants", "get_menu", "add_to_cart", "view_cart", "update_cart_item", "preview_order",
-         "place_order", "track_order", "cancel_order", "get_profile"}
+         "place_order", "track_order", "cancel_order", "get_profile", "plan_meal"}
 TIMEOUT = 100  # seconds; the free server may have to wake up first
 
 
