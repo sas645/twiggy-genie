@@ -100,6 +100,7 @@ The same services as the MCP tools, so the same checks. Controllers only transla
 | `POST /api/eval/token` | a new test user and their token | none |
 | `GET /api/eval/report` | that test user's tool calls, cart and orders | none |
 | `POST /api/chat` | one message or button for Genie; answers with an event stream | none |
+| `GET /api/conversations`, `GET /api/conversations/{id}` | your own earlier chats, and one of them to read again | none |
 | `GET /api/profile`, `PUT /api/profile` | read, change (a missing field stays as it was) | `get_profile` |
 | `POST /api/tokens` | a new key for an AI app; the old one ends | none |
 | `GET /api/restaurants` with `query`, `cuisine`, `veg_only`, `max_price`, `min_rating`, `max_eta_minutes` … | search | `search_restaurants` |

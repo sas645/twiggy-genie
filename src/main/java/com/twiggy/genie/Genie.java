@@ -104,8 +104,11 @@ class Genie {
             } else {
                 used = read(turn, history, request.message(), orderQuestionWasLast);
             }
-            if (tools.cartChanged() && !cartBefore.equals(cartMoves.contents(userId))) {
-                chat.rememberCart(cartBefore);
+            if (!cartBefore.equals(cartMoves.contents(userId))) {
+                conversations.forgetUndoInOtherChats(userId, chat.id());
+                if (tools.cartChanged()) {
+                    chat.rememberCart(cartBefore);
+                }
             }
             turn.showNextSteps();
             save(chat, ChatMessage.Role.assistant, reply + shownDishes(tools) + shownPlan(tools), used);

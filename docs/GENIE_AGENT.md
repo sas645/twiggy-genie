@@ -127,6 +127,10 @@ them. Genie says that she did this herself. If the AI stopped after it had chang
 
 **Allergies we have no data for** ("allergic to mustard"): a fixed sentence says that Genie can't check them.
 
+**Old chats** ("History"): `PastChat` turns the saved lines into text for people, without the notes for the AI. A chat can go on where
+it stopped. There is one cart for all chats, so a cart change in one chat clears "undo" in the others, and a yes in an old chat only
+counts if its order card is still valid for the cart of today. Otherwise Genie shows a new card.
+
 **What Genie remembers across chats:** the latest order and the three dishes ordered most often go into the prompt.
 
 ## Limits typed in the message (code, not the model)

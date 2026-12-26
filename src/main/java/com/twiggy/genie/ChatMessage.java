@@ -41,7 +41,11 @@ class ChatMessage {
         this.createdAt = now;
     }
 
+    Long conversationId() { return conversationId; }
+
     Role role() { return role; }
 
     String content() { return content; }
+
+    Instant createdAt() { return createdAt; }
 }
