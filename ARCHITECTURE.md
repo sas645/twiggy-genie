@@ -100,7 +100,7 @@ The same services as the MCP tools, so the same checks. Controllers only transla
 | `POST /api/eval/token` | a new test user and their token | none |
 | `GET /api/eval/report` | that test user's tool calls, cart and orders | none |
 | `POST /api/chat` | one message or button for Genie; answers with an event stream | none |
-| `GET /api/conversations`, `GET /api/conversations/{id}` | your own earlier chats, and one of them to read again | none |
+| `GET /api/conversations`, `GET /api/conversations/{id}` | your own earlier chats with the orders placed in them, and one of them to read again | none |
 | `GET /api/profile`, `PUT /api/profile` | read, change (a missing field stays as it was) | `get_profile` |
 | `POST /api/tokens` | a new key for an AI app; the old one ends | none |
 | `GET /api/restaurants` with `query`, `cuisine`, `veg_only`, `max_price`, `min_rating`, `max_eta_minutes` … | search | `search_restaurants` |
@@ -148,7 +148,7 @@ conversations(id pk, user_id fk, pending_confirmation_id null, pending_stage nul
               pending_reconfirmation_token null, question_open boolean, spending_limit int null,
               said_diet varchar null, said_allergens varchar null, created_at)      -- limits typed in this chat
 chat_messages(id pk, conversation_id fk, role varchar, content text, model varchar null, tokens_in int null,
-              tokens_out int null, created_at)      -- daily chat cap, eval cost
+              tokens_out int null, created_at, order_id fk null)      -- daily chat cap, eval cost, the order this line placed
 tool_calls(id pk, user_id fk, source check(mcp|genie), tool varchar, args text, result_code varchar,
            latency_ms int, created_at)        -- audit trail, eval checks, safety log
 ```

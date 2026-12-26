@@ -17,8 +17,9 @@ import tools.jackson.databind.annotation.JsonNaming;
 @Component
 class PastChat {
 
+    /** Title: the first thing that was said. Order ids: what was ordered in this chat, empty for a chat without an order. */
     @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
-    record Title(Long conversationId, String title, Instant startedAt) {}
+    record Summary(Long conversationId, String title, String lastWords, Instant lastAt, List<String> orderIds) {}
 
     /** Dishes: what was shown as pictures, or the plan for a group, one short text for each dish. */
     record Line(ChatMessage.Role role, String text, List<String> dishes) {}
@@ -33,8 +34,9 @@ class PastChat {
         this.catalog = catalog;
     }
 
-    Title title(ChatMessage first) {
-        return new Title(first.conversationId(), said(first.content()), first.createdAt());
+    Summary summary(ChatEnds chat, List<String> orderIds) {
+        return new Summary(chat.first().conversationId(), line(chat.first()).text(), line(chat.last()).text(), chat.last().createdAt(),
+                orderIds);
     }
 
     Line line(ChatMessage saved) {

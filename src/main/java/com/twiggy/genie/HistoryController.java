@@ -3,6 +3,8 @@ package com.twiggy.genie;
 import com.twiggy.common.Refusal;
 import com.twiggy.common.RefusalCode;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 import org.springframework.data.domain.Limit;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/conversations")
 class HistoryController {
 
-    private static final Limit NEWEST = Limit.of(30);
+    private static final Limit NEWEST = Limit.of(50);
 
     private final ConversationRepository conversations;
     private final ChatMessageRepository messages;
@@ -28,8 +30,12 @@ class HistoryController {
     }
 
     @GetMapping
-    List<PastChat.Title> all(Authentication user) {
-        return messages.firstLines((Long) user.getPrincipal(), NEWEST).stream().map(pastChat::title).toList();
+    List<PastChat.Summary> all(Authentication user) {
+        Long userId = (Long) user.getPrincipal();
+        Map<Long, List<String>> orders = messages.linesWithAnOrder(userId).stream().collect(Collectors.groupingBy(
+                ChatMessage::conversationId, Collectors.mapping(ChatMessage::orderId, Collectors.toList())));
+        return messages.newestChats(userId, NEWEST).stream()
+                .map(chat -> pastChat.summary(chat, orders.getOrDefault(chat.first().conversationId(), List.of()))).toList();
     }
 
     @GetMapping("/{id}")

@@ -72,6 +72,7 @@ class GenieTools implements AutoCloseable {
     private @Nullable JsonNode menu;            // the last menu that was opened
     private @Nullable JsonNode plan;            // a meal for a group that waits for "put it on my plate"
     private @Nullable String otherKitchen;      // a dish that wasn't added because the cart has another restaurant
+    private @Nullable String placedOrder;
     private Map<String, Object> lastSearch = Map.of();
     private List<JsonNode> closest = List.of();
 
@@ -249,6 +250,9 @@ class GenieTools implements AutoCloseable {
 
     // ---- what the turn has to know afterwards ----
 
+    /** The id of the order that this turn placed, or null. */
+    @Nullable String placedOrder() { return placedOrder; }
+
     private void remember(String tool, Map<String, Object> args, Answer answer) {
         if (answer.refused()) {
             if (answer.code().equals(RefusalCode.CART_HAS_OTHER_RESTAURANT.name())) {
@@ -264,7 +268,11 @@ class GenieTools implements AutoCloseable {
                 events.send("cart", answer.json());
             }
             case "preview_order" -> preview = answer;
-            case "place_order", "cancel_order" -> events.send("order", answer.json());
+            case "place_order" -> {
+                placedOrder = answer.json().path("order_id").asString();
+                events.send("order", answer.json());
+            }
+            case "cancel_order" -> events.send("order", answer.json());
             case "search_restaurants" -> {
                 lastSearch = args;
                 pickDishes(answer);

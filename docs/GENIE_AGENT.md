@@ -132,9 +132,12 @@ it stopped. There is one cart for all chats, so a cart change in one chat clears
 counts if its order card is still valid for the cart of today. Otherwise Genie shows a new card.
 
 **Coming back:** `Welcome.jsx` asks for the user's own orders and chats. The last order that wasn't cancelled comes with "Order again"
-(or "Where is my food?" while it is on its way), and a chat that started after it with "Go on with it". Someone new gets the
+(or "Where is my food?" while it is on its way). If the chat used last has no order, it comes with "Continue". Someone new gets the
 introduction. "Order again" sends `reorder` with that `order_id`: code reads the order, fills the cart with today's prices and rules, and
 asks for a yes.
+
+**Which chat led to which order:** the line that placed an order keeps its id (`chat_messages.order_id`). So "History" shows a chat
+with an order on the card of that order, and only the others as chats. An order from another AI app has no chat with us.
 
 **What Genie remembers across chats:** the latest order and the three dishes ordered most often go into the prompt.
 

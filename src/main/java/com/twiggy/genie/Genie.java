@@ -89,8 +89,8 @@ class Genie {
             }
         }
         conversations.save(chat);       // now already: if the AI is busy, what was said must still count
-        save(chat, ChatMessage.Role.user, request.action() == null ? request.message() : describe(request.action()),
-                Gemini.Usage.NONE);
+        messages.save(new ChatMessage(chat.id(), ChatMessage.Role.user,
+                request.action() == null ? request.message() : describe(request.action()), Gemini.Usage.NONE, clock.instant()));
 
         Reply reply = new Reply(events);
         Gemini.Usage used;
@@ -111,7 +111,12 @@ class Genie {
                 }
             }
             turn.showNextSteps();
-            save(chat, ChatMessage.Role.assistant, reply + shownDishes(tools) + shownPlan(tools), used);
+            ChatMessage answer = new ChatMessage(chat.id(), ChatMessage.Role.assistant, reply + shownDishes(tools) + shownPlan(tools), used,
+                    clock.instant());
+            if (tools.placedOrder() != null) {
+                answer.placed(tools.placedOrder());
+            }
+            messages.save(answer);
         }
         conversations.save(chat);
         return used;
@@ -372,9 +377,5 @@ class Genie {
         return tools.plan().path("dishes").valueStream()
                 .map(dish -> dish.path("dish_id").asString() + " x" + dish.path("quantity").asInt())
                 .collect(Collectors.joining(", ", "\n[plan: ", "]"));
-    }
-
-    private void save(Conversation chat, ChatMessage.Role role, String content, Gemini.Usage used) {
-        messages.save(new ChatMessage(chat.id(), role, content, used, clock.instant()));
     }
 }

@@ -12,14 +12,21 @@ interface ChatMessageRepository extends JpaRepository<ChatMessage, Long> {
 
     List<ChatMessage> findByConversationIdOrderById(Long conversationId);
 
-    /** The first line of each of this person's chats, the newest chat first. */
+    /** The first and the last line of each of this person's chats. The chat that was used last comes first. */
     @Query("""
-            select m from ChatMessage m where m.id in (
-                select min(f.id) from ChatMessage f
-                where f.conversationId in (select c.id from Conversation c where c.userId = :userId)
-                group by f.conversationId)
-            order by m.conversationId desc""")
-    List<ChatMessage> firstLines(Long userId, Limit limit);
+            select new com.twiggy.genie.ChatEnds(f, l) from ChatMessage f, ChatMessage l
+            where f.conversationId = l.conversationId
+            and f.conversationId in (select c.id from Conversation c where c.userId = :userId)
+            and f.id = (select min(m.id) from ChatMessage m where m.conversationId = f.conversationId)
+            and l.id = (select max(m.id) from ChatMessage m where m.conversationId = l.conversationId)
+            order by l.id desc""")
+    List<ChatEnds> newestChats(Long userId, Limit limit);
+
+    /** The lines that placed an order, the oldest first. */
+    @Query("""
+            select m from ChatMessage m where m.orderId is not null
+            and m.conversationId in (select c.id from Conversation c where c.userId = :userId) order by m.id""")
+    List<ChatMessage> linesWithAnOrder(Long userId);
 
     /** Answers that needed the AI. */
     long countByModelIsNotNullAndCreatedAtAfter(Instant since);

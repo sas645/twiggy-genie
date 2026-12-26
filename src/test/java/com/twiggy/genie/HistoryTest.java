@@ -24,7 +24,40 @@ class HistoryTest extends PlayedChat {
         assertThat(chats.valueStream().map(one -> one.get("title").asString()))
                 .containsExactly("Add Mysore Masala Dosa", "empty my cart");
         assertThat(chats.get(1).get("conversation_id").asLong()).isEqualTo(first);
-        assertThat(chats.get(0).get("started_at").asString()).isNotBlank();
+        assertThat(chats.get(0).get("last_at").asString()).isNotBlank();
+        assertThat(chats.get(0).get("last_words").asString()).endsWith("Shall I place the order?");
+
+        chat = first;
+        say("empty my cart");
+        assertThat(get("/api/conversations").get(0).get("conversation_id").asLong()).as("it was used last").isEqualTo(first);
+    }
+
+    @Test
+    void aChatKnowsTheOrdersThatWerePlacedInIt() throws Exception {
+        press("add", Map.of("dish_id", DOSA));
+        assertThat(get("/api/conversations").get(0).get("order_ids")).as("a card is no order").isEmpty();
+        String first = say("yes").first("order").get("order_id").asString();
+        press("add", Map.of("dish_id", DOSA));
+        String second = say("yes").first("order").get("order_id").asString();
+        say("cancel my order");
+        Long ordered = chat;
+        chat = null;
+        say("undo");
+
+        JsonNode chats = get("/api/conversations");
+        assertThat(chats.get(0).get("order_ids")).isEmpty();
+        assertThat(chats.get(1).get("conversation_id").asLong()).isEqualTo(ordered);
+        assertThat(chats.get(1).get("order_ids").valueStream().map(JsonNode::asString)).containsExactly(first, second);
+        assertThat(get("/api/orders").valueStream().map(order -> order.get("order_id").asString())).containsExactly(second, first);
+    }
+
+    @Test
+    void anOrderAbove2000BelongsToItsChatOnlyAfterTheSecondYes() throws Exception {
+        press("add", Map.of("dish_id", DOSA, "quantity", 7));
+        say("yes");
+        assertThat(get("/api/conversations").get(0).get("order_ids")).isEmpty();
+        say("yes");
+        assertThat(get("/api/conversations").get(0).get("order_ids")).hasSize(1);
     }
 
     @Test
