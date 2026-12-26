@@ -141,7 +141,11 @@ button.from:hover { color: #1D4F91; }
 .chats .order { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; padding: 12px 0; }
 .order .plate { width: 72px; }
 .order > div { display: flex; flex-direction: column; gap: 2px; }
-.chats .order button { width: auto; min-height: 42px; padding: 6px 16px; border: 1.5px solid #1D4F91; color: #1D4F91; }
+.chats .actions { align-items: center; }
+.chats .actions button { width: auto; min-height: 42px; padding: 6px 16px; border: 1.5px solid #1D4F91; color: #1D4F91; }
+.chats .actions .link { min-height: 36px; padding: 6px 2px; border: 0; }
+.left-off { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border: 1.5px solid #1D4F91; border-radius: 12px; }
+.last-words { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .last { display: flex; align-items: center; gap: 14px; }
 .last .plate { flex: none; width: 84px; }
 .hello .answer { max-width: 560px; }
@@ -241,6 +245,6 @@ input::-ms-reveal { display: none; }
   .left nav { gap: 11px; font-size: 15px; }
   .chats .order { grid-template-columns: 60px minmax(0, 1fr); }
   .order .plate { width: 60px; align-self: start; }
-  .chats .order button { grid-column: 2; justify-self: start; margin-top: 6px; }
+  .chats .actions { grid-column: 2; flex-direction: row; gap: 16px; margin-top: 6px; }
   .brand { font-size: 24px; }
 }
