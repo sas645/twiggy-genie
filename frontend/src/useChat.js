@@ -40,14 +40,21 @@ export function useChat() {
   const [card, setCard] = useState(null) // the preview or the second question that waits for a yes
   const [order, setOrder] = useState(null)
   const [busy, setBusy] = useState(false)
+  const answering = useRef(false) // the same as busy, but a timer sees today's value and not the one from when it started
+  const turnCount = useRef(0)
   const chatId = useRef(savedChat().chatId)
 
   const shown = useRef('') // the dishes on the page, to notice when a friend adds one
   shown.current = JSON.stringify(cart?.items)
 
-  async function loadCart() {
+  const loadCart = () => ask('GET', '/api/cart').then(setCart).catch(() => {})
+
+  /** The cart may have changed outside the chat, for example by a friend. Not in the middle of an answer: that brings its own. */
+  async function refreshCart() {
+    if (answering.current) return
+    const turnsBefore = turnCount.current
     const now = await ask('GET', '/api/cart').catch(() => null)
-    if (!now) return
+    if (!now || answering.current || turnCount.current !== turnsBefore) return
     if (JSON.stringify(now.items) !== shown.current) setCard(null) // the question was about another cart
     setCart(now)
   }
@@ -110,6 +117,8 @@ export function useChat() {
   async function send(said, request) {
     if (busy) return
     setBusy(true)
+    answering.current = true
+    turnCount.current++
     setTurns((all) => [...all, newTurn(said)])
     try {
       await chat({ conversation_id: chatId.current, ...request }, (name, data) => on[name]?.(data))
@@ -119,6 +128,7 @@ export function useChat() {
     }
     add({ isDone: true })
     setBusy(false)
+    answering.current = false
   }
 
   async function cancelOrder() {
@@ -138,7 +148,7 @@ export function useChat() {
 
   return {
     startAgain,
-    turns, cart, card, order, busy, cancelOrder, loadCart,
+    turns, cart, card, order, busy, cancelOrder, refreshCart,
     say: (message) => send(message, { message }),
     press: (said, action) => {
       if (action.type === 'confirm') setCard(null) // the answer brings the order, a new card or the second question

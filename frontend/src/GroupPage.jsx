@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Button from '@mui/material/Button'
 import { ask } from './api.js'
 import Band from './Band.jsx'
@@ -50,12 +50,22 @@ export default function GroupPage({ person, code, onSignOut }) {
   const [name, setName] = useState(() => localStorage.getItem(NAME) ?? (person.kind === 'guest' ? '' : person.name.split(' ')[0]))
   const [problem, setProblem] = useState('')
   const [busy, setBusy] = useState(false)
+  const changes = useRef(0) // an answer that was asked for before our own change is out of date
   const path = '/api/group-orders/' + code
 
   // the others add dishes too, so look again every 5 seconds while the page is in front
   useEffect(() => {
-    const load = () => document.hidden || ask('GET', path).then(setGroup).catch((refusal) => setProblem(refusal.message))
-    load()
+    async function load(isFirst) {
+      if (document.hidden && !isFirst) return
+      const before = changes.current
+      try {
+        const now = await ask('GET', path)
+        if (changes.current === before) setGroup(now)
+      } catch (refusal) {
+        if (isFirst) setProblem(refusal.message) // later: the next try comes in 5 seconds
+      }
+    }
+    load(true)
     const timer = setInterval(load, 5000)
     return () => clearInterval(timer)
   }, [path])
@@ -67,6 +77,7 @@ export default function GroupPage({ person, code, onSignOut }) {
       return
     }
     setBusy(true)
+    changes.current++
     setProblem('')
     try {
       setGroup(await ask('PUT', `${path}/dishes/${dish.dish_id}`, { quantity, person: name.trim() }))
